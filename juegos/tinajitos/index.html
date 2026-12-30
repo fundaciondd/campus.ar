@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tinajitos</title>
+<meta name="claude:search" content="Juego de puntería y física real con tres secciones de 200 niveles: demolición de edificios con catapulta, ballesta y trebuchet; choque elástico de esferas midiendo la fuerza en newtons; y circuitos de poleas donde hay que romper la traba correcta para liberar un animal. Paisajes pintados, estrellas y puntaje. Se parece a los juegos de tirar castillos, al billar y a los rompecabezas de cuerdas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Mali:wght@500;600;700&display=swap">
+<style>
+:root{--tinta:#12383f;--hondo:#174a52;--medio:#24666d;--papel:#fff8e4;--rojo:#e2492c;--sol:#ffd35c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{color-scheme:light;background:#7cc3ee;color:var(--papel);font:500 16px/1.4 Mali,"Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+h1,h2,.num{font-family:"Darumadrop One",Mali,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:600 16px/1.15 Mali,"Trebuchet MS",sans-serif;color:inherit;background:var(--medio);border:0;border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.rojo{background:var(--rojo);color:#fff}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Campo de juego. Arrastrá para apuntar."></canvas>
+
+<style>
+#hud{position:fixed;top:0;left:0;right:0;padding:10px 12px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#hud button{pointer-events:auto;background:var(--hondo);width:44px;padding:0;display:grid;place-items:center;flex:none}
+#hud svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#info{flex:1;color:var(--tinta);background:rgba(255,248,228,.88);border-radius:12px;padding:6px 12px;max-width:430px;margin-right:auto}
+#info h2{font-size:21px}
+@media(max-width:560px){#hud{flex-wrap:wrap}#bMenu{margin-right:auto}#info{order:9;flex:1 0 100%}}
+#aviso{position:fixed;left:50%;transform:translateX(-50%);top:var(--hh,70px);width:max-content;max-width:min(92vw,520px);background:var(--papel);color:var(--tinta);border-radius:14px;padding:9px 16px;font-weight:700;font-size:15px;line-height:1.3;text-align:center;pointer-events:none;box-shadow:0 4px 0 rgba(18,56,63,.4)}
+#info p{margin:1px 0 0;font-size:14px;line-height:1.3;font-weight:600}
+</style>
+<div id="hud" hidden>
+  <button id="bMenu" aria-label="Volver a los niveles"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button>
+  <div id="info"><h2 id="nNivel"></h2><p id="nDatos"></p></div>
+  <button id="bPista" aria-label="Pedir una pista"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg></button>
+  <button id="bZoom" aria-label="Acercar o alejar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5M10.5 8v5"/></svg></button>
+  <button id="bRe" aria-label="Empezar de nuevo el nivel"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"/></svg></button>
+  <button class="bSon" aria-label="Sonido"></button>
+</div>
+
+<div id="aviso" role="status" hidden></div>
+
+<style>
+#panel{position:fixed;left:0;right:0;bottom:0;background:var(--hondo);padding:10px 12px 12px;display:grid;gap:8px 12px;grid-template:"m m" "a f" "p f" "d d"/minmax(0,1fr) 104px}
+#mun{grid-area:m;display:flex;gap:6px}
+#mun button{flex:1;font-size:14px;padding:4px 6px}
+#mun small{display:block;font-size:13px;font-weight:500;opacity:.85}
+#mun div{flex:1;font-size:14px;font-weight:700;background:#0f363c;border-radius:10px;padding:5px 8px;line-height:1.2}#mun div small{font-weight:600}
+.fijo{opacity:.55}
+#mun [aria-pressed=true]{background:var(--papel);color:var(--tinta)}
+.ctl{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;gap:6px;white-space:nowrap}
+.ctl button{padding:0;font-size:22px}
+.ctl input{width:100%;margin:0;height:24px;-webkit-appearance:none;appearance:none;background:none;touch-action:none}
+input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#0f363c}
+input::-moz-range-track{height:8px;border-radius:4px;background:#0f363c}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--sol);border:3px solid var(--papel)}
+input::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--sol);border:3px solid var(--papel)}
+#cA{grid-area:a}#cP{grid-area:p}
+#fuego{grid-area:f;padding:4px;font-size:18px;border-radius:18px}
+#dat{grid-area:d;font-size:14px;margin:0;text-align:center;font-weight:600;color:#cfe9e2}
+@media (min-width:860px),(max-height:500px){#panel{grid-template:"m a p f" "d d d f"/minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) 120px;gap:4px 14px;padding:8px 14px}}
+@media (max-height:500px) and (max-width:859px){#panel{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 88px;gap:4px 10px}.ctl{grid-template-columns:36px minmax(0,1fr) 36px;gap:4px}.ctl label{font-size:13px}#fuego{font-size:16px}#mun button{padding:4px 2px;font-size:13px}}
+@media (max-height:500px) and (min-width:560px){.lado #panel{left:auto;top:0;width:262px;grid-template:"m" "a" "p" "f" "d"/minmax(0,1fr);align-content:center;gap:10px;padding:10px 12px}.lado #hud{right:262px}.lado #info{flex:1 1 0}.lado #mun{flex-wrap:wrap}.lado #mun div{flex:1 1 40%;font-size:13px;padding:4px 7px}.lado #fuego{min-height:54px}.lado #aviso{left:calc(50% - 131px);max-width:calc(100vw - 290px)}}
+</style>
+<div id="panel" hidden>
+  <div id="mun" role="group" aria-label="Munición"></div>
+  <div class="ctl" id="cA"><button data-d="a-" aria-label="Bajar ángulo">−</button><div><label for="rA"><span>Ángulo</span><span id="vA"></span></label><input id="rA" type="range" step="1"></div><button data-d="a+" aria-label="Subir ángulo">+</button></div>
+  <div class="ctl" id="cP"><button data-d="p-" aria-label="Menos potencia">−</button><div><label for="rP"><span id="lP"></span><span id="vP"></span></label><input id="rP" type="range" step="1"></div><button data-d="p+" aria-label="Más potencia">+</button></div>
+  <button id="fuego" class="rojo">Disparar</button>
+  <p id="dat"></p>
+</div>
+
+<style>
+#menu{position:fixed;left:0;right:0;bottom:0;height:56%;background:var(--hondo);overflow-y:auto;padding:16px max(16px,calc(50vw - 560px)) 24px;-webkit-overflow-scrolling:touch}
+#titulo{position:fixed;left:0;right:0;top:0;padding:18px max(16px,calc(50vw - 560px));color:var(--papel);pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start}
+#titulo h1{font-size:clamp(46px,11vw,76px);text-shadow:0 3px 0 var(--tinta),0 0 14px rgba(18,56,63,.55)}
+#titulo p{margin:4px 0 0;font-weight:700;text-shadow:0 1px 3px var(--tinta),0 0 10px var(--tinta);max-width:19em}
+#titulo button{pointer-events:auto;background:var(--hondo);width:44px;padding:0;display:grid;place-items:center;flex:none}
+#titulo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#secs{display:flex;gap:8px;margin-bottom:12px}#secs button{flex:1;min-height:58px;padding:6px 4px;background:#0f363c;font:400 19px/1.1 "Darumadrop One",Mali,sans-serif}#secs small{display:block;font:500 13px/1.3 Mali,sans-serif;color:#bfe0d8}#secs [aria-pressed=true]{background:var(--papel);color:var(--tinta)}#secs [aria-pressed=true] small{color:var(--medio)}
+#comoes{margin:12px 0 0;font-size:15px;color:#e6f3ec;max-width:70ch}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+.fila button{flex:1 1 150px;min-height:52px;font-size:18px}
+#regs{display:grid;gap:18px 34px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+#regs h2{font-size:23px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+#regs h2 span{font:500 14px Mali,sans-serif;color:#bfe0d8}
+.niv{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px}
+.niv button{padding:4px 0 5px;min-height:56px;font:400 22px/1 "Darumadrop One",Mali,sans-serif;background:var(--c);color:#fff}
+.est{display:block;height:13px;margin-top:3px}
+.est svg{width:13px;height:13px}
+#pie{color:#bfe0d8;font-size:14px;margin:18px 0 0}
+@media (max-height:500px){#menu{height:62%}#titulo{padding-top:8px}#titulo h1{font-size:42px}#titulo p{font-size:14px;max-width:none}}
+</style>
+<div id="titulo"><div><h1>Tinajitos</h1><p id="lema">Tirá abajo la obra entera con la menor cantidad de tiros.</p></div><button class="bSon" aria-label="Sonido"></button></div>
+<main id="menu">
+  <div id="secs" role="group" aria-label="Secciones"><button data-s="0">Demolición<small></small></button><button data-s="1">Choque<small></small></button><button data-s="2">Poleas<small></small></button></div>
+  <div class="fila"><button id="bJugar" class="rojo"></button><button id="bAzar">Obra al azar</button></div>
+  <p id="comoes"></p>
+  <div id="regs"></div>
+  <p id="pie">Con teclado: flechas para apuntar y barra espaciadora para disparar. La pista ayuda, pero deja el nivel en dos estrellas como máximo. Versión 2.</p>
+</main>
+
+<style>
+#fin{position:fixed;inset:0;display:grid;place-items:center;padding:16px;pointer-events:none}
+#fin>div{pointer-events:auto;background:var(--papel);color:var(--tinta);border-radius:22px;padding:20px 22px;width:min(100%,370px);text-align:center;box-shadow:0 8px 0 rgba(18,56,63,.45);animation:sube .35s ease-out}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+#fin h2{font-size:34px}
+#fin .est svg{width:46px;height:46px}#fin .est{height:48px;margin:8px 0}
+#fPts{font-size:44px}
+#fin dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;text-align:left;margin:10px 0 16px;font-weight:600;font-size:15px}
+#fin dd{margin:0;text-align:right}
+#fin button{color:#fff}
+</style>
+<div id="fin" hidden><div role="dialog" aria-labelledby="fTit"><h2 id="fTit"></h2><div class="est" id="fEst"></div><div class="num" id="fPts"></div><dl id="fDet"></dl><div class="fila"><button id="fRe">Repetir</button><button id="fSig" class="rojo">Siguiente</button></div></div></div>
+
+<script src="planck.min.js"></script>
+<script src="fisica.js"></script>
+<script src="niveles.js"></script>
+<script src="choque.js"></script>
+<script src="poleas.js"></script>
+<script src="semillas.js"></script>
+<script src="arte.js"></script>
+<script src="secciones.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

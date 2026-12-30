@@ -1,0 +1,79 @@
+// LISTA DE JUEGOS
+// Para sumar uno, copiá un bloque completo, de { hasta },  y cambiá los textos entre comillas.
+// El primero de la lista aparece destacado, en grande.
+//   enlace: la carpeta del juego ("juegos/mi-juego/") o una dirección completa ("https://...")
+//   imagen: opcional. Una captura apaisada guardada en la carpeta "imagenes".
+//   boton: opcional. El texto del botón; si no lo ponés, dice "Jugar".
+const JUEGOS = [
+  {
+    nombre: "Tinajitos",
+    tema: "Física",
+    descripcion: "Derribá la obra con catapulta, ballesta o trebuchet. También hay choques de esferas y circuitos de poleas.",
+    enlace: "juegos/tinajitos/",
+    imagen: "imagenes/tinajitos.jpg",
+  },
+  {
+    nombre: "A toda vela",
+    tema: "Náutica",
+    descripcion: "Vela ligera y kitesurf en 27 temas: primero ves la maniobra y después la hacés vos.",
+    enlace: "https://monkeyhorde-cloud.github.io/atodavela/",
+    imagen: "imagenes/a-toda-vela.jpg",
+  },
+  {
+    nombre: "Ejercicios náuticos",
+    tema: "Náutica",
+    descripcion: "Once recorridos para mirar, pensar y navegar en pantalla antes de salir al agua.",
+    enlace: "juegos/ejercicios-nauticos/",
+    imagen: "imagenes/ejercicios-nauticos.jpg",
+  },
+  {
+    nombre: "Detectives de la colmena",
+    tema: "Apicultura",
+    descripcion: "Veinte desafíos para distinguir a la reina, las obreras y los zánganos.",
+    enlace: "https://www.fundaciondd.org.ar/apps/apicultura/juego-1-detectives-de-la-colmena",
+    imagen: "imagenes/detectives-de-la-colmena.svg",
+  },
+  {
+    nombre: "Misión Apiario",
+    tema: "Apicultura",
+    descripcion: "Elegí entre cinco terrenos dónde poner una colmena y mirá cómo le va en las cuatro estaciones.",
+    enlace: "https://www.fundaciondd.org.ar/apps/apicultura/juego-2-misi%C3%B3n-apiario",
+    imagen: "imagenes/mision-apiario.svg",
+  },
+  {
+    nombre: "El viaje del néctar",
+    tema: "Apicultura",
+    descripcion: "Seguí el néctar desde la flor hasta la miel madura y decidí cuándo cosechar.",
+    enlace: "https://www.fundaciondd.org.ar/apps/apicultura/juego-3-el-viaje-del-n%C3%A9ctar",
+    imagen: "imagenes/viaje-del-nectar.svg",
+  },
+  {
+    nombre: "Guardianes del microclima",
+    tema: "Apicultura",
+    descripcion: "Ocho situaciones para entender cómo las abejas regulan la temperatura de la colmena.",
+    enlace: "https://www.fundaciondd.org.ar/apps/apicultura/juego-4-guardianes-del-microclima",
+    imagen: "imagenes/guardianes-del-microclima.svg",
+  },
+  {
+    nombre: "Miel en equilibrio",
+    tema: "Apicultura",
+    descripcion: "Manejá un apiario durante cuatro estaciones: producción, precios, envases y ventas.",
+    enlace: "https://www.fundaciondd.org.ar/apps/apicultura/juego-5-miel-en-equilibrio",
+    imagen: "imagenes/miel-en-equilibrio.svg",
+  },
+  {
+    nombre: "Circuito de Ingenio 2026",
+    tema: "Lógica",
+    descripcion: "Cinco desafíos seguidos y contra reloj: sujiko, sudoku, kenken, lógica y pensamiento lateral.",
+    enlace: "https://www.fundaciondd.org.ar/apps/circuito-de-ingenio-2026",
+    imagen: "imagenes/circuito-de-ingenio.svg",
+  },
+  {
+    nombre: "Fórmulas",
+    tema: "Herramientas",
+    descripcion: "Elegí una fórmula de secundaria, cargá los datos y mirá el procedimiento paso a paso.",
+    enlace: "https://www.fundaciondd.org.ar/apps/formulas",
+    imagen: "imagenes/formulas.svg",
+    boton: "Abrir",
+  },
+];

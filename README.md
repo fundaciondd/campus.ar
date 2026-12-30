@@ -1,0 +1,23 @@
+# Juegos de Campus.ar
+
+Página con el catálogo de juegos, para publicar en GitHub Pages e insertar en Google Sites.
+
+## Sumar un juego
+
+1. Subí la carpeta del juego dentro de `juegos/`. El archivo principal tiene que llamarse `index.html`. Si el juego ya está publicado en otra dirección, salteá este paso.
+2. Opcional: subí una captura apaisada a `imagenes/`.
+3. Abrí `juegos.js` en GitHub, tocá el lápiz, copiá un bloque de `{` a `},` y cambiá los textos.
+4. Tocá **Commit changes**. En unos minutos aparece en Campus.ar, sin tocar Google Sites.
+
+Usá nombres de carpetas y archivos en minúscula, sin espacios ni acentos.
+
+## Archivos
+
+- `index.html`: la página.
+- `juegos.js`: la lista de juegos. Es lo único que se edita para sumar uno.
+- `juegos/`: los juegos.
+- `imagenes/`: capturas, ilustraciones y símbolo de Campus.ar.
+
+Misión Colmena, Circuito de Ingenio y Fórmulas no están copiados acá: los botones abren sus páginas en fundaciondd.org.ar.
+
+Tinajitos usa la biblioteca de física Planck.js (licencia MIT, incluida en su carpeta).
