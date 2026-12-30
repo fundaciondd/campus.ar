@@ -17,7 +17,9 @@ Usá nombres de carpetas y archivos en minúscula, sin espacios ni acentos.
 - `juegos.js`: la lista de juegos. Es lo único que se edita para sumar uno.
 - `juegos/`: los juegos.
 - `imagenes/`: capturas, ilustraciones y símbolo de Campus.ar.
+- `juegos/envios.js`: la dirección de la planilla de Google que recibe los resultados. Vacía, no se envía nada.
+- `planilla/`: el código de esa planilla y los pasos para activarla.
 
-Misión Colmena, Circuito de Ingenio y Fórmulas no están copiados acá: los botones abren sus páginas en fundaciondd.org.ar.
+`juegos/` incluye las copias de los juegos y apps que estaban en Netlify: Misión Colmena (5), Circuito de Ingenio, Fórmulas, Dislexia y Discalculia. En `juegos.js`, los botones de Misión Colmena y Circuito de Ingenio todavía abren sus páginas en fundaciondd.org.ar.
 
 Tinajitos usa la biblioteca de física Planck.js (licencia MIT, incluida en su carpeta).

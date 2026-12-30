@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circuito de ingenio</title>
+<meta name="description" content="Cinco pruebas de lógica contra reloj: sujiko, sudoku, kenken, problemas lógicos y pensamiento lateral.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#E9EBE4;
+  --tinta:#17263F;
+  --grafito:#5D6674;
+  --lapiz-rojo:#CE3B2B;
+  --verde:#1E7A5A;
+  --linea:rgba(23,38,63,.10);
+  --caja:#FDFDFB;
+  --radio:10px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background-color:var(--papel);
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size:26px 26px;
+  color:var(--tinta);
+  font-family:Karla, ui-sans-serif, system-ui, sans-serif;
+  font-size:17px;
+  line-height:1.5;
+  min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+h1,h2,h3,.num{font-family:'Bricolage Grotesque', Karla, sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,10vw,52px)}
+#logo{display:block;width:min(80%,320px);height:auto;margin:4px auto 0}
+.solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h2{font-size:clamp(24px,6.5vw,32px)}
+p{margin:.6em 0}
+main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+
+/* barra superior */
+header{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:10px;
+  max-width:560px;margin:0 auto;padding:10px 16px;
+  background:rgba(233,235,228,.92);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--linea);
+}
+header.oculto{display:none}
+#etapa{font-weight:700;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#reloj{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;
+  background:var(--tinta);color:var(--papel);padding:2px 10px;border-radius:6px}
+.pastilla{font-size:13px;color:var(--grafito);border:1px solid var(--linea);border-radius:99px;padding:2px 9px;background:var(--caja)}
+
+/* botones */
+button{font-family:inherit;font-size:16px;cursor:pointer;border-radius:var(--radio)}
+button:focus-visible{outline:3px solid var(--lapiz-rojo);outline-offset:2px}
+.b{border:1.5px solid var(--tinta);background:var(--tinta);color:var(--papel);padding:13px 18px;font-weight:700}
+.b.fantasma{background:transparent;color:var(--tinta)}
+.b.rojo{background:var(--lapiz-rojo);border-color:var(--lapiz-rojo);color:#fff}
+.b:active{transform:translateY(1px)}
+.fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.fila .b{flex:1;min-width:130px}
+
+/* pantallas */
+.pantalla{display:none;padding-top:18px}
+.pantalla.activa{display:block;animation:entra .25s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pantalla.activa{animation:none}}
+
+.instruccion{background:var(--caja);border:1px solid var(--linea);border-left:4px solid var(--lapiz-rojo);
+  padding:12px 14px;border-radius:0 var(--radio) var(--radio) 0;font-size:15px;color:var(--grafito);margin:14px 0}
+.instruccion b{color:var(--tinta)}
+
+/* teclado */
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px}
+.pad button{background:var(--caja);border:1.5px solid var(--tinta);color:var(--tinta);
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;padding:12px 0}
+.pad button.chico{font-size:14px;font-family:Karla,sans-serif}
+.pad button.on{background:var(--tinta);color:var(--papel)}
+
+/* sujiko */
+.suji{position:relative;width:min(84vw,330px);aspect-ratio:1;margin:26px auto 6px}
+.suji .celda{position:absolute;width:33.333%;height:33.333%;padding:5px}
+.suji .celda>span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  background:var(--caja);border:1.5px solid var(--tinta);border-radius:var(--radio);
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(22px,7vw,30px)}
+.suji .celda.dada>span{background:var(--tinta);color:var(--papel)}
+.suji .celda.sel>span{border-color:var(--lapiz-rojo);box-shadow:0 0 0 3px rgba(206,59,43,.25)}
+.suji .circulo{position:absolute;transform:translate(-50%,-50%);z-index:3;
+  width:clamp(38px,12vw,46px);aspect-ratio:1;border-radius:50%;
+  background:var(--lapiz-rojo);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15px}
+.suji .circulo.ok{background:var(--verde)}
+
+/* sudoku */
+.sud{display:grid;grid-template-columns:repeat(9,1fr);width:min(94vw,420px);margin:20px auto 6px;
+  border:2.5px solid var(--tinta);background:var(--caja);border-radius:6px;overflow:hidden}
+.sud div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;
+  border-right:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(16px,4.6vw,23px);color:var(--grafito)}
+.sud div.fija{font-weight:800;color:var(--tinta)}
+.sud div.b3{border-right:2.5px solid var(--tinta)}
+.sud div.b3v{border-bottom:2.5px solid var(--tinta)}
+.sud div.par{background:rgba(23,38,63,.05)}
+.sud div.igual{background:rgba(30,122,90,.16)}
+.sud div.sel{background:rgba(206,59,43,.18);box-shadow:inset 0 0 0 2px var(--lapiz-rojo)}
+.sud div.mal{color:var(--lapiz-rojo)}
+.sud .notas{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);
+  font-size:9px;font-family:Karla,sans-serif;color:var(--grafito);line-height:1}
+.sud .notas span{display:flex;align-items:center;justify-content:center}
+
+/* kenken */
+.ken{display:grid;width:min(88vw,360px);margin:20px auto 6px;background:var(--caja);
+  border:2.5px solid var(--tinta);border-radius:6px;overflow:hidden}
+.ken div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;
+  border-right:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(20px,6vw,28px)}
+.ken div.gr{border-right-color:var(--tinta);border-right-width:2.5px}
+.ken div.gb{border-bottom-color:var(--tinta);border-bottom-width:2.5px}
+.ken div.sel{background:rgba(206,59,43,.18);box-shadow:inset 0 0 0 2px var(--lapiz-rojo)}
+.ken div.mal{color:var(--lapiz-rojo)}
+.ken .jaula{position:absolute;top:2px;left:4px;font-family:Karla,sans-serif;font-size:11px;font-weight:700;color:var(--lapiz-rojo)}
+
+/* tarjetas de preguntas */
+.tarjeta{background:var(--caja);border:1.5px solid var(--tinta);border-radius:var(--radio);padding:16px;margin-top:16px}
+.enunciado{font-size:18px;margin:0 0 4px}
+.opcion{display:block;width:100%;text-align:left;background:transparent;border:1.5px solid var(--linea);
+  padding:12px 14px;margin-top:9px;color:var(--tinta)}
+.opcion.elegida{border-color:var(--tinta)}
+.opcion.buena{border-color:var(--verde);background:rgba(30,122,90,.12);font-weight:700}
+.opcion.mala{border-color:var(--lapiz-rojo);background:rgba(206,59,43,.10)}
+.explica{margin-top:14px;padding-top:12px;border-top:1px dashed var(--linea);font-size:15px;color:var(--grafito)}
+.explica b{color:var(--tinta)}
+.progreso{font-size:14px;color:var(--grafito);margin-top:18px}
+.campo{display:block;width:100%;font-family:inherit;font-size:17px;padding:12px 14px;margin-top:10px;
+  background:var(--caja);border:1.5px solid var(--tinta);border-radius:var(--radio);color:var(--tinta)}
+.campo::placeholder{color:var(--grafito)}
+.campo:focus{outline:3px solid var(--lapiz-rojo);outline-offset:1px}
+.error{color:var(--lapiz-rojo);font-size:15px;font-weight:700;margin-top:12px}
+.jugador{font-size:15px;color:var(--grafito);margin-top:2px}
+.jugador b{color:var(--tinta)}
+.marcador{background:var(--tinta);color:var(--papel);border-radius:var(--radio);padding:18px;margin-top:18px;text-align:center}
+.marcador .cifra{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(46px,15vw,68px);line-height:1;font-variant-numeric:tabular-nums}
+.marcador .de{opacity:.7;font-size:16px;margin-top:2px}
+.marcador .nivel{color:#fff;background:var(--lapiz-rojo);display:inline-block;padding:5px 14px;border-radius:99px;font-weight:700;margin-top:12px;font-size:16px}
+.estado{display:block;font-size:13px;color:var(--grafito);font-family:Karla,sans-serif;font-weight:400}
+tr.total .estado{color:rgba(233,235,228,.7)}
+td.pts{text-align:right;white-space:nowrap}
+td.pts .seg{display:block;font-size:13px;color:var(--grafito);font-family:Karla,sans-serif;font-weight:400}
+tr.total td.pts .seg{color:rgba(233,235,228,.7)}
+
+/* resultados */
+table{width:100%;border-collapse:collapse;margin-top:18px;background:var(--caja);border:1.5px solid var(--tinta);border-radius:var(--radio);overflow:hidden}
+td{padding:11px 13px;border-bottom:1px solid var(--linea);font-size:16px}
+tr:last-child td{border-bottom:0}
+td:last-child{text-align:right;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+tr.total td{background:var(--tinta);color:var(--papel)}
+
+/* pie de página */
+footer{max-width:560px;margin:0 auto;padding:26px 16px 34px;border-top:1px solid var(--linea);
+  text-align:center;font-size:14px;color:var(--grafito);line-height:1.6}
+footer .proyecto{font-weight:700;color:var(--tinta);font-size:15px}
+footer a{color:var(--lapiz-rojo);text-decoration:underline;text-underline-offset:2px}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(23,38,63,.55)}
+#modal.abierto{display:flex}
+.hoja{background:var(--papel);border:2px solid var(--tinta);border-radius:14px;padding:20px;max-width:380px;width:100%;text-align:center}
+#qr{display:flex;justify-content:center;margin:16px 0;min-height:40px}
+#qr img,#qr canvas{background:#fff;padding:10px;border-radius:8px}
+.link{font-size:13px;color:var(--grafito);word-break:break-all;background:var(--caja);border:1px solid var(--linea);padding:9px;border-radius:8px}
+.aviso{display:none;font-size:14px;color:var(--lapiz-rojo);margin-top:10px}
+.aviso.ver{display:block}
+</style>
+</head>
+<body>
+
+<header id="hud" class="oculto">
+  <span id="etapa">Sujiko</span>
+  <span id="reloj">00:00</span>
+  <button class="pastilla" id="btnCompartir" type="button">Compartir</button>
+</header>
+
+<main>
+
+<!-- INTRO -->
+<section class="pantalla activa" id="p-intro">
+  <p class="pastilla" style="display:inline-block">5 juegos · cronometrado</p>
+  <svg
+  
+  
+   viewBox="0 0 1200 1200"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="logo"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <title
+     id="title">Circuito de Ingenio 2026</title>
+  <desc
+     id="desc">Logo educativo con un circuito circular, cuatro estaciones, una flecha y una estrella de llegada.</desc>
+  <defs
+     id="defs14">
+    <linearGradient
+       id="turquoise"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#18C7C9"
+         id="stop4" />
+      <stop
+         offset="1"
+         stop-color="#00A5B8"
+         id="stop6" />
+    </linearGradient>
+    <linearGradient
+       id="coral"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#FF665A"
+         id="stop9" />
+      <stop
+         offset="1"
+         stop-color="#F44336"
+         id="stop11" />
+    </linearGradient>
+  </defs>
+  <!-- Emblema -->
+  <g
+     transform="translate(0,8)"
+     id="g46">
+    <path
+       id="circle16"
+       transform="rotate(24,600,368)"
+       style="fill:none;stroke:#052e76;stroke-width:54;stroke-linecap:round;stroke-dasharray:1085, 130, 130, 130"
+       d="M 863,368 A 263,263 0 0 1 600,631 263,263 0 0 1 337,368 263,263 0 0 1 600,105 263,263 0 0 1 863,368 Z" />
+    <path
+       d="M 447,271 A 192,192 0 1 1 427,480"
+       fill="none"
+       stroke="url(#turquoise)"
+       stroke-width="55"
+       stroke-linecap="round"
+       id="path18" />
+    <path
+       d="m 417,477 c 0,-87 70,-156 158,-156 V 260 L 714,365 575,469 v -60 c -44,0 -78,35 -78,78"
+       fill="none"
+       stroke="#052e76"
+       stroke-width="44"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       id="path20" />
+    <path
+       d="m 403,373 h 77 a 102,102 0 0 1 102,102 v 81 h 94"
+       fill="none"
+       stroke="url(#coral)"
+       stroke-width="54"
+       stroke-linecap="round"
+       id="path22" />
+    <path
+       d="M 582,556 H 737"
+       fill="none"
+       stroke="#ffc400"
+       stroke-width="54"
+       stroke-linecap="round"
+       id="path24" />
+    <!-- Estaciones -->
+    <g
+       stroke="#ffffff"
+       stroke-width="15"
+       id="g34">
+      <path
+         id="circle26"
+         style="fill:#ff4d46"
+         d="m 403,373 a 48,48 0 0 1 -48,48 48,48 0 0 1 -48,-48 48,48 0 0 1 48,-48 48,48 0 0 1 48,48 z" />
+      <path
+         id="circle28"
+         style="fill:#ffc400"
+         d="m 628,558 a 48,48 0 0 1 -48,48 48,48 0 0 1 -48,-48 48,48 0 0 1 48,-48 48,48 0 0 1 48,48 z" />
+      <path
+         id="circle30"
+         style="fill:#08a9e6"
+         d="m 893,457 a 48,48 0 0 1 -48,48 48,48 0 0 1 -48,-48 48,48 0 0 1 48,-48 48,48 0 0 1 48,48 z" />
+      <path
+         id="circle32"
+         style="fill:#ffc400"
+         d="m 779,170 a 48,48 0 0 1 -48,48 48,48 0 0 1 -48,-48 48,48 0 0 1 48,-48 48,48 0 0 1 48,48 z" />
+    </g>
+    <!-- Meta -->
+    <path
+       d="m 731,64 21,44 49,7 -35,34 8,49 -43,-23 -43,23 8,-49 -35,-34 49,-7 z"
+       fill="#ffc400"
+       stroke="#ffffff"
+       stroke-width="15"
+       stroke-linejoin="round"
+       id="path36" />
+    <g
+       stroke="#ffc400"
+       stroke-width="15"
+       stroke-linecap="round"
+       id="g44">
+      <path
+         d="M 731,33 V 12"
+         id="path38" />
+      <path
+         d="M 674,50 660,32"
+         id="path40" />
+      <path
+         d="M 788,50 802,32"
+         id="path42" />
+    </g>
+  </g>
+  <!-- Nombre -->
+  <g
+     fill="#052e76"
+     text-anchor="middle"
+     font-family="Montserrat, Poppins, Arial, sans-serif"
+     font-weight="900"
+     id="g52">
+    <g
+       aria-label="CIRCUITO DE"
+       id="text48"
+       style="font-size:100px;letter-spacing:1">
+      <path
+         d="m 302.61719,755.99609 q -5.17578,2.68555 -10.79102,4.05274 -5.61523,1.36719 -11.71875,1.36719 -18.21289,0 -28.85742,-10.15625 -10.64453,-10.20508 -10.64453,-27.63672 0,-17.48047 10.64453,-27.63672 10.64453,-10.20508 28.85742,-10.20508 6.10352,0 11.71875,1.36719 5.61524,1.36718 10.79102,4.05273 v 15.08789 q -5.22461,-3.56445 -10.30274,-5.22461 -5.07812,-1.66015 -10.69336,-1.66015 -10.05859,0 -15.82031,6.44531 -5.76172,6.44531 -5.76172,17.77344 0,11.27929 5.76172,17.72461 5.76172,6.44531 15.82031,6.44531 5.61524,0 10.69336,-1.66016 5.07813,-1.66015 10.30274,-5.22461 z"
+         id="path83" />
+      <path
+         d="m 319.19336,687.09961 h 18.79883 V 760 h -18.79883 z"
+         id="path85" />
+      <path
+         d="m 384.10937,719.42383 q 5.90821,0 8.44727,-2.19727 2.58789,-2.19726 2.58789,-7.22656 0,-4.98047 -2.58789,-7.12891 -2.53906,-2.14843 -8.44727,-2.14843 h -7.91015 v 18.70117 z m -7.91015,12.98828 V 760 h -18.79883 v -72.90039 h 28.71094 q 14.40429,0 21.09375,4.83398 6.73828,4.83399 6.73828,15.28321 0,7.22656 -3.51563,11.86523 -3.46679,4.63867 -10.49804,6.83594 3.85742,0.8789 6.88476,4.0039 3.07617,3.07618 6.20117,9.375 L 423.2207,760 h -20.01953 l -8.88672,-18.11523 q -2.68554,-5.46875 -5.46875,-7.47071 -2.73437,-2.00195 -7.32422,-2.00195 z"
+         id="path87" />
+      <path
+         d="m 493.21484,755.99609 q -5.17578,2.68555 -10.79101,4.05274 -5.61524,1.36719 -11.71875,1.36719 -18.21289,0 -28.85742,-10.15625 -10.64454,-10.20508 -10.64454,-27.63672 0,-17.48047 10.64454,-27.63672 10.64453,-10.20508 28.85742,-10.20508 6.10351,0 11.71875,1.36719 5.61523,1.36718 10.79101,4.05273 v 15.08789 q -5.22461,-3.56445 -10.30273,-5.22461 -5.07813,-1.66015 -10.69336,-1.66015 -10.05859,0 -15.82031,6.44531 -5.76172,6.44531 -5.76172,17.77344 0,11.27929 5.76172,17.72461 5.76172,6.44531 15.82031,6.44531 5.61523,0 10.69336,-1.66016 5.07812,-1.66015 10.30273,-5.22461 z"
+         id="path89" />
+      <path
+         d="m 509.79102,687.09961 h 18.79882 v 43.70117 q 0,9.0332 2.92969,12.93945 2.97852,3.85743 9.66797,3.85743 6.73828,0 9.66797,-3.85743 2.97851,-3.90625 2.97851,-12.93945 v -43.70117 h 18.79883 v 43.70117 q 0,15.47852 -7.76367,23.04688 -7.76367,7.56836 -23.68164,7.56836 -15.86914,0 -23.63281,-7.56836 -7.76367,-7.56836 -7.76367,-23.04688 z"
+         id="path91" />
+      <path
+         d="m 591.99219,687.09961 h 18.79883 V 760 h -18.79883 z"
+         id="path93" />
+      <path
+         d="m 621.50781,687.09961 h 67.1875 v 14.20898 H 664.52539 V 760 h -18.79883 v -58.69141 h -24.21875 z"
+         id="path95" />
+      <path
+         d="m 732.71289,699.4043 q -8.59375,0 -13.33008,6.34765 -4.73633,6.34766 -4.73633,17.8711 0,11.47461 4.73633,17.82226 4.73633,6.34766 13.33008,6.34766 8.64258,0 13.37891,-6.34766 4.73632,-6.34765 4.73632,-17.82226 0,-11.52344 -4.73632,-17.8711 -4.73633,-6.34765 -13.37891,-6.34765 z m 0,-13.62305 q 17.57813,0 27.53906,10.05859 9.96094,10.0586 9.96094,27.78321 0,17.67578 -9.96094,27.73437 -9.96093,10.0586 -27.53906,10.0586 -17.5293,0 -27.53906,-10.0586 -9.96094,-10.05859 -9.96094,-27.73437 0,-17.72461 9.96094,-27.78321 10.00976,-10.05859 27.53906,-10.05859 z"
+         id="path97" />
+      <path
+         d="m 840.03516,701.30859 v 44.48243 h 6.73828 q 11.52343,0 17.57812,-5.7129 6.10352,-5.71289 6.10352,-16.60156 0,-10.83984 -6.05469,-16.5039 -6.05469,-5.66407 -17.62695,-5.66407 z m -18.79883,-14.20898 h 19.82422 q 16.60156,0 24.70703,2.39258 8.15429,2.34375 13.96484,8.00781 5.12695,4.93164 7.61719,11.37695 2.49023,6.44532 2.49023,14.59961 0,8.25196 -2.49023,14.7461 -2.49024,6.44531 -7.61719,11.37695 -5.85937,5.66406 -14.0625,8.05664 Q 857.4668,760 841.06055,760 h -19.82422 z"
+         id="path99" />
+      <path
+         d="m 905.24414,687.09961 h 50.73242 v 14.20898 h -31.93359 v 13.57422 h 30.0293 v 14.20899 h -30.0293 v 16.69922 h 33.00781 V 760 h -51.80664 z"
+         id="path101" />
+    </g>
+    <g
+       aria-label="INGENIO"
+       id="text50"
+       style="font-size:175px;letter-spacing:-5">
+      <path
+         d="m 213.51685,792.42432 h 32.89794 V 920 h -32.89794 z"
+         id="path104" />
+      <path
+         d="m 273.62915,792.42432 h 36.74316 l 46.39893,87.5 v -87.5 h 31.18897 V 920 H 351.21704 L 304.81812,832.5 V 920 h -31.18897 z"
+         id="path106" />
+      <path
+         d="m 529.76196,910.51514 q -12.30468,5.98144 -25.54931,8.97216 -13.24463,2.99073 -27.34375,2.99073 -31.87256,0 -50.50049,-17.77344 -18.62793,-17.85889 -18.62793,-48.36426 0,-30.84717 18.96973,-48.53515 18.96972,-17.68799 51.95312,-17.68799 12.73193,0 24.35303,2.39258 11.70654,2.39257 22.0459,7.09228 v 26.40381 q -10.68116,-6.0669 -21.27686,-9.05762 -10.51025,-2.99072 -21.10596,-2.99072 -19.65332,0 -30.33447,11.02295 -10.5957,10.9375 -10.5957,31.35986 0,20.25147 10.2539,31.27442 10.25391,11.02295 29.13819,11.02295 5.12695,0 9.48486,-0.59815 4.44336,-0.68359 7.94678,-2.05078 V 871.2085 h -20.08057 v -22.0459 h 51.26953 z"
+         id="path108" />
+      <path
+         d="m 553.72925,792.42432 h 88.78174 v 24.86572 H 586.6272 v 23.75488 h 52.55127 v 24.86572 H 586.6272 v 29.22364 h 57.76367 V 920 h -90.66162 z"
+         id="path110" />
+      <path
+         d="m 668.27271,792.42432 h 36.74316 l 46.39892,87.5 v -87.5 h 31.18897 V 920 H 745.8606 L 699.46167,832.5 V 920 h -31.18896 z"
+         id="path112" />
+      <path
+         d="m 809.73267,792.42432 h 32.89795 V 920 h -32.89795 z"
+         id="path114" />
+      <path
+         d="m 928.12134,813.95752 q -15.03906,0 -23.32764,11.1084 -8.28857,11.1084 -8.28857,31.27441 0,20.08057 8.28857,31.18897 8.28858,11.1084 23.32764,11.1084 15.12451,0 23.41308,-11.1084 8.28858,-11.1084 8.28858,-31.18897 0,-20.16601 -8.28858,-31.27441 -8.28857,-11.1084 -23.41308,-11.1084 z m 0,-23.84033 q 30.76172,0 48.19336,17.60254 17.43164,17.60254 17.43164,48.6206 0,30.93262 -17.43164,48.53516 -17.43164,17.60254 -48.19336,17.60254 -30.67627,0 -48.19336,-17.60254 -17.43164,-17.60254 -17.43164,-48.53516 0,-31.01806 17.43164,-48.6206 17.51709,-17.60254 48.19336,-17.60254 z"
+         id="path116" />
+    </g>
+  </g>
+  <!-- Año -->
+  <g
+     transform="translate(0,8)"
+     id="g72">
+    <path
+       id="rect54"
+       style="fill:url(#coral)"
+       d="m 456,972 h 288 c 35.456,0 64,28.544 64,64 0,35.456 -28.544,64 -64,64 H 456 c -35.456,0 -64,-28.544 -64,-64 0,-35.456 28.544,-64 64,-64 z" />
+    <g
+       aria-label="2026"
+       id="text56"
+       style="font-weight:900;font-size:93px;font-family:Montserrat, Poppins, Arial, sans-serif;letter-spacing:5;text-anchor:middle;fill:#ffffff">
+      <path
+         d="m 489.87305,1051.1489 h 29.83447 V 1064 H 470.4375 v -12.8511 l 24.74854,-21.8423 q 3.31494,-2.997 4.90429,-5.8579 1.58936,-2.8608 1.58936,-5.9487 0,-4.7681 -3.22412,-7.6743 -3.17871,-2.9063 -8.4917,-2.9063 -4.08692,0 -8.9458,1.771 -4.85889,1.7256 -10.39893,5.1768 v -14.89454 q 5.90332,-1.95264 11.67041,-2.95166 5.76709,-1.04444 11.30713,-1.04444 12.16992,0 18.89062,5.35844 6.76612,5.3584 6.76612,14.9399 0,5.54 -2.86084,10.3535 -2.86084,4.7681 -12.03369,12.8057 z"
+         id="path120" />
+      <path
+         d="m 575.56689,1030.0332 q 0,-12.7148 -2.40673,-17.8916 -2.36133,-5.2222 -7.99219,-5.2222 -5.63086,0 -8.0376,5.2222 -2.40674,5.1768 -2.40674,17.8916 0,12.8511 2.40674,18.1187 2.40674,5.2675 8.0376,5.2675 5.58545,0 7.99219,-5.2675 2.40673,-5.2676 2.40673,-18.1187 z m 17.48291,0.1362 q 0,16.8472 -7.26562,26.0201 -7.26563,9.1274 -20.61621,9.1274 -13.396,0 -20.66162,-9.1274 -7.26563,-9.1729 -7.26563,-26.0201 0,-16.8925 7.26563,-26.02 7.26562,-9.17284 20.66162,-9.17284 13.35058,0 20.61621,9.17284 7.26562,9.1275 7.26562,26.02 z"
+         id="path122" />
+      <path
+         d="m 629.29199,1051.1489 h 29.83447 V 1064 h -49.27001 v -12.8511 l 24.74853,-21.8423 q 3.31494,-2.997 4.9043,-5.8579 1.58935,-2.8608 1.58935,-5.9487 0,-4.7681 -3.22412,-7.6743 -3.17871,-2.9063 -8.4917,-2.9063 -4.08691,0 -8.9458,1.771 -4.85889,1.7256 -10.39892,5.1768 v -14.89454 q 5.90332,-1.95264 11.67041,-2.95166 5.76709,-1.04444 11.30712,-1.04444 12.16993,0 18.89063,5.35844 6.76611,5.3584 6.76611,14.9399 0,5.54 -2.86084,10.3535 -2.86084,4.7681 -12.03369,12.8057 z"
+         id="path124" />
+      <path
+         d="m 705.8584,1030.5327 q -4.58643,0 -6.90235,2.9971 -2.2705,2.9516 -2.2705,8.9004 0,5.9487 2.2705,8.9458 2.31592,2.9516 6.90235,2.9516 4.63183,0 6.90234,-2.9516 2.31592,-2.9971 2.31592,-8.9458 0,-5.9488 -2.31592,-8.9004 -2.27051,-2.9971 -6.90234,-2.9971 z m 21.61523,-32.55907 v 12.53317 q -4.31396,-2.0434 -8.12842,-2.997 -3.81445,-0.9991 -7.44726,-0.9991 -7.81055,0 -12.16992,4.3594 -4.35938,4.314 -5.08594,12.8511 2.99707,-2.2251 6.49365,-3.315 3.49658,-1.1352 7.62891,-1.1352 10.39892,0 16.75635,6.085 6.40283,6.0849 6.40283,15.9389 0,10.8985 -7.1294,17.4829 -7.12939,6.5391 -19.11767,6.5391 -13.21436,0 -20.47998,-8.9004 -7.22022,-8.9458 -7.22022,-25.3389 0,-16.8017 8.44629,-26.3833 8.4917,-9.62692 23.25,-9.62692 4.67725,0 9.08203,0.72657 4.40479,0.72656 8.71875,2.17968 z"
+         id="path126" />
+    </g>
+    <g
+       stroke="#ffc400"
+       stroke-width="14"
+       stroke-linecap="round"
+       id="g70">
+      <path
+         d="M 351,1004 318,984"
+         id="path58" />
+      <path
+         d="M 345,1038 H 307"
+         id="path60" />
+      <path
+         d="m 351,1072 -33,20"
+         id="path62" />
+      <path
+         d="m 849,1004 33,-20"
+         id="path64" />
+      <path
+         d="m 855,1038 h 38"
+         id="path66" />
+      <path
+         d="m 849,1072 33,20"
+         id="path68" />
+    </g>
+  </g>
+</svg>
+  <h1 class="solo-lectores">Circuito de Ingenio 2026</h1>
+  <p>Sujiko, sudoku, kenken, seis problemas de lógica y cinco de pensamiento lateral. Cada prueba se cronometra por separado y al final ves el tiempo total.</p>
+  <div class="instruccion">¡Cada vez que lo abrís cambian los tableros! Y las preguntas se sortean de un banco de 100, así que a cada uno le tocan distintas.</div>
+  <h3 style="font-size:21px;margin-top:28px">Antes de empezar</h3>
+  <p class="jugador" id="avisoRegistro">Con estos datos se registra tu participación y tu tiempo.</p>
+  <input class="campo" id="fNombre" placeholder="Nombre" autocomplete="given-name" autocapitalize="words">
+  <input class="campo" id="fApellido" placeholder="Apellido" autocomplete="family-name" autocapitalize="words">
+  <input class="campo" id="fColegio" placeholder="Colegio" autocomplete="organization" autocapitalize="words">
+  <p class="error" id="errDatos" style="display:none"></p>
+  <p style="margin-top:26px;font-weight:700">Dificultad del sudoku</p>
+  <div class="pad" style="grid-template-columns:repeat(3,1fr)">
+    <button class="chico dif on" data-dif="35" type="button">Fácil</button>
+    <button class="chico dif" data-dif="46" type="button">Medio</button>
+    <button class="chico dif" data-dif="52" type="button">Difícil</button>
+  </div>
+  <div class="fila">
+    <button class="b" id="empezar" type="button">Empezar el circuito</button>
+    <button class="b fantasma" id="compartirIntro" type="button">Pasar por QR</button>
+  </div>
+</section>
+
+<!-- SUJIKO -->
+<section class="pantalla" id="p-sujiko">
+  <h2>1. Sujiko</h2>
+  <div class="instruccion">Poné los números del <b>1 al 9</b>, uno en cada casilla. Cada círculo rojo es la <b>suma de las cuatro casillas que lo rodean</b>. Se pone verde cuando esa suma cierra.</div>
+  <div class="suji" id="sujiTablero"></div>
+  <div class="pad" id="sujiPad"></div>
+  <div class="fila">
+    <button class="b" id="sujiVerificar" type="button">Verificar</button>
+    <button class="b fantasma" id="sujiRendirse" type="button">Ver solución</button>
+  </div>
+  <p class="progreso" id="sujiMsg"></p>
+</section>
+
+<!-- SUDOKU -->
+<section class="pantalla" id="p-sudoku">
+  <h2>2. Sudoku</h2>
+  <div class="instruccion">Del 1 al 9 sin repetir en cada fila, columna y cuadro de 3×3. Con <b>Notas</b> anotás candidatos chiquitos.</div>
+  <div class="sud" id="sudTablero"></div>
+  <div class="pad" id="sudPad"></div>
+  <div class="fila">
+    <button class="b" id="sudVerificar" type="button">Verificar</button>
+    <button class="b fantasma" id="sudRendirse" type="button">Ver solución</button>
+  </div>
+  <p class="progreso" id="sudMsg"></p>
+</section>
+
+<!-- KENKEN -->
+<section class="pantalla" id="p-kenken">
+  <h2>3. KenKen</h2>
+  <div class="instruccion">Del 1 al 5 sin repetir en cada fila y columna. Además, las casillas de cada <b>jaula</b> (el bloque de borde grueso) tienen que dar el resultado indicado con esa operación. En restas y divisiones el orden no importa.</div>
+  <div class="ken" id="kenTablero"></div>
+  <div class="pad" id="kenPad"></div>
+  <div class="fila">
+    <button class="b" id="kenVerificar" type="button">Verificar</button>
+    <button class="b fantasma" id="kenRendirse" type="button">Ver solución</button>
+  </div>
+  <p class="progreso" id="kenMsg"></p>
+</section>
+
+<!-- LÓGICA -->
+<section class="pantalla" id="p-logica">
+  <h2>4. Problemas lógicos</h2>
+  <div class="instruccion">Seis problemas. Elegí una respuesta y te muestro por qué.</div>
+  <div id="logicaCaja"></div>
+  <p class="progreso" id="logicaProg"></p>
+</section>
+
+<!-- LATERAL -->
+<section class="pantalla" id="p-lateral">
+  <h2>5. Pensamiento lateral</h2>
+  <div class="instruccion">Acá no hay opciones: pensá una explicación que encaje con todos los datos. Si te trabás, hay una pista. Después vos decís si le habías acertado.</div>
+  <div id="lateralCaja"></div>
+  <p class="progreso" id="lateralProg"></p>
+</section>
+
+<!-- FINAL -->
+<section class="pantalla" id="p-final">
+  <h2>Terminaste el circuito</h2>
+  <p class="jugador" id="quienJugo"></p>
+  <div class="marcador" id="marcador"></div>
+  <table id="tablaTiempos"></table>
+  <p class="progreso" id="estadoEnvio"></p>
+  <div class="fila">
+    <button class="b" id="compartirFinal" type="button">Pasar el juego por QR</button>
+    <button class="b fantasma" id="compartirTexto" type="button">Compartir mi tiempo</button>
+  </div>
+  <div class="fila">
+    <button class="b fantasma" id="devuelta" type="button">Jugar de nuevo</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="proyecto">Un proyecto de la Fundación Darío Donolo</p>
+  <p><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Licencia CC BY-SA 4.0</a>: podés copiarlo, adaptarlo y compartirlo citando la fuente y manteniendo la misma licencia.</p>
+</footer>
+
+<div id="modal">
+  <div class="hoja">
+    <h3 style="font-size:22px">Escaneá para jugar</h3>
+    <div id="qr"></div>
+    <div class="link" id="linkTexto"></div>
+    <p class="aviso" id="avisoLocal">Estás abriendo el archivo desde el celular, no desde una web. Subilo a un sitio (GitHub Pages, Netlify, tu propio dominio) y el QR va a llevar a esa dirección.</p>
+    <div class="fila">
+      <button class="b" id="copiar" type="button">Copiar el link</button>
+      <button class="b fantasma" id="cerrarModal" type="button">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../envios.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const mezclar = a => { for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = ms => { const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+
+/* ---------- registro del jugador ---------- */
+/* Los datos van a la planilla de Google indicada en juegos/envios.js. Sin dirección cargada, no se envía nada.
+   Poné ENVIAR_AL_INICIO en false si querés guardar solo a los que terminan. */
+const ENVIAR_AL_INICIO = true;
+let jugador = null;
+
+const HAY_REGISTRO = !!window.ENVIOS_URL;
+if(!HAY_REGISTRO) $("#avisoRegistro").textContent = "Estos datos aparecen en tu pantalla final. No se envían a ningún lado.";
+function enviar(datos){
+  if(!HAY_REGISTRO) return Promise.resolve(false);
+  return fetch(window.ENVIOS_URL, {
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(Object.assign({"form-name":"circuito"}, datos))
+  }).then(r => r.ok ? r.json() : {ok:false}).then(r => !!r.ok);
+}
+
+/* ---------- navegación y reloj ---------- */
+let etapaActual = "intro", t0 = 0, tic = null;
+const tiempos = {};
+const NOMBRES = {sujiko:"Sujiko", sudoku:"Sudoku", kenken:"KenKen", logica:"Problemas lógicos", lateral:"Pensamiento lateral"};
+
+function ir(id){
+  $$(".pantalla").forEach(p=>p.classList.remove("activa"));
+  $("#p-"+id).classList.add("activa");
+  etapaActual = id;
+  window.scrollTo(0,0);
+  if(NOMBRES[id]){
+    $("#hud").classList.remove("oculto");
+    $("#etapa").textContent = NOMBRES[id];
+    arrancarReloj();
+  } else {
+    pararReloj(null);
+    $("#hud").classList.toggle("oculto", id !== "final");
+    if(id==="final"){ $("#etapa").textContent="Resultados"; $("#reloj").textContent=fmt(total()); }
+  }
+}
+function arrancarReloj(){ t0=Date.now(); if(tic) clearInterval(tic); tic=setInterval(pintarReloj,250); pintarReloj(); }
+function pintarReloj(){ $("#reloj").textContent = fmt(Date.now()-t0); }
+function pararReloj(clave, resuelto){
+  if(tic){ clearInterval(tic); tic=null; }
+  if(clave){ tiempos[clave] = {ms: Date.now()-t0, ok: !!resuelto}; }
+}
+const total = () => Object.values(tiempos).reduce((a,b)=>a+b.ms,0);
+
+/* ---------- teclado numérico ---------- */
+function pad(cont, max, extras, cb){
+  cont.innerHTML = "";
+  for(let n=1;n<=max;n++){
+    const b=document.createElement("button"); b.type="button"; b.textContent=n;
+    b.onclick=()=>cb(n); cont.appendChild(b);
+  }
+  extras.forEach(e=>{
+    const b=document.createElement("button"); b.type="button"; b.className="chico"; b.textContent=e.txt;
+    if(e.id) b.id=e.id;
+    b.onclick=()=>e.fn(b); cont.appendChild(b);
+  });
+}
+
+/* ================= 1. SUJIKO ================= */
+const ESQ = [[0,1,3,4],[1,2,4,5],[3,4,6,7],[4,5,7,8]];
+let suji = null;
+
+function nuevoSujiko(){
+  const sol = mezclar([1,2,3,4,5,6,7,8,9]);
+  const sumas = ESQ.map(g => g.reduce((a,i)=>a+sol[i],0));
+  const dadas = mezclar([0,1,2,3,4,5,6,7,8]).slice(0,2);
+  const val = new Array(9).fill(0);
+  dadas.forEach(i => val[i]=sol[i]);
+  suji = {sol, sumas, dadas, val, sel:-1};
+  pintarSujiko();
+}
+function pintarSujiko(){
+  const t = $("#sujiTablero"); t.innerHTML="";
+  for(let i=0;i<9;i++){
+    const r=(i/3|0), c=i%3;
+    const d=document.createElement("div");
+    d.className="celda"+(suji.dadas.includes(i)?" dada":"")+(suji.sel===i?" sel":"");
+    d.style.left=(c*33.333)+"%"; d.style.top=(r*33.333)+"%";
+    const s=document.createElement("span"); s.textContent = suji.val[i]||"";
+    d.appendChild(s);
+    if(!suji.dadas.includes(i)) d.onclick=()=>{ suji.sel=i; pintarSujiko(); };
+    t.appendChild(d);
+  }
+  ESQ.forEach((g,k)=>{
+    const r=(k/2|0), c=k%2;
+    const suma = g.reduce((a,i)=>a+(suji.val[i]||0),0);
+    const lleno = g.every(i=>suji.val[i]);
+    const o=document.createElement("div");
+    o.className="circulo"+(lleno && suma===suji.sumas[k] ? " ok":"");
+    o.style.left=((c+1)*33.333)+"%"; o.style.top=((r+1)*33.333)+"%";
+    o.textContent=suji.sumas[k];
+    t.appendChild(o);
+  });
+}
+function sujikoInput(n){
+  if(suji.sel<0 || suji.dadas.includes(suji.sel)) return;
+  suji.val[suji.sel]=n; pintarSujiko(); $("#sujiMsg").textContent="";
+}
+function verificarSujiko(){
+  const v = suji.val;
+  if(v.some(x=>!x)){ $("#sujiMsg").textContent="Todavía quedan casillas vacías."; return; }
+  const set = new Set(v);
+  if(set.size!==9){ $("#sujiMsg").textContent="Hay números repetidos: van del 1 al 9, una sola vez cada uno."; return; }
+  const malas = ESQ.filter((g,k)=>g.reduce((a,i)=>a+v[i],0)!==suji.sumas[k]).length;
+  if(malas){ $("#sujiMsg").textContent = malas===1 ? "Un círculo todavía no cierra." : malas+" círculos todavía no cierran."; return; }
+  pararReloj("sujiko", true);
+  festejo("Sujiko resuelto", ()=>ir("sudoku"));
+}
+
+/* ================= 2. SUDOKU ================= */
+let sud = null;
+const okSud = (g,i,n) => {
+  const r=(i/9|0), c=i%9, br=r-r%3, bc=c-c%3;
+  for(let k=0;k<9;k++) if(g[r*9+k]===n || g[k*9+c]===n) return false;
+  for(let a=0;a<3;a++) for(let b=0;b<3;b++) if(g[(br+a)*9+bc+b]===n) return false;
+  return true;
+};
+function completo(g,i){
+  if(i===81) return true;
+  for(const n of mezclar([1,2,3,4,5,6,7,8,9])) if(okSud(g,i,n)){ g[i]=n; if(completo(g,i+1)) return true; g[i]=0; }
+  return false;
+}
+function contar(g){
+  const i=g.indexOf(0);
+  if(i<0) return 1;
+  let c=0;
+  for(let n=1;n<=9;n++) if(okSud(g,i,n)){ g[i]=n; c+=contar(g); g[i]=0; if(c>1) break; }
+  return c;
+}
+function nuevoSudoku(huecos){
+  const sol=new Array(81).fill(0); completo(sol,0);
+  const puz=sol.slice();
+  let sacadas=0;
+  for(const i of mezclar([...Array(81).keys()])){
+    if(sacadas>=huecos) break;
+    const guardo=puz[i]; puz[i]=0;
+    if(contar(puz.slice())!==1) puz[i]=guardo; else sacadas++;
+  }
+  sud={sol, fijas:puz.map(v=>v!==0), val:puz.slice(), notas:Array.from({length:81},()=>new Set()), sel:-1, notaModo:false};
+  pintarSudoku();
+}
+function conflictosSud(){
+  const mal=new Set(), v=sud.val;
+  for(let i=0;i<81;i++){
+    if(!v[i]) continue;
+    const r=(i/9|0), c=i%9, br=r-r%3, bc=c-c%3;
+    for(let k=0;k<9;k++){
+      const a=r*9+k, b=k*9+c;
+      if(a!==i && v[a]===v[i]){ mal.add(i); mal.add(a); }
+      if(b!==i && v[b]===v[i]){ mal.add(i); mal.add(b); }
+    }
+    for(let a=0;a<3;a++) for(let b=0;b<3;b++){
+      const j=(br+a)*9+bc+b;
+      if(j!==i && v[j]===v[i]){ mal.add(i); mal.add(j); }
+    }
+  }
+  return mal;
+}
+function pintarSudoku(){
+  const t=$("#sudTablero"); t.innerHTML="";
+  const mal=conflictosSud();
+  const sel=sud.sel, valSel = sel>=0 ? sud.val[sel] : 0;
+  for(let i=0;i<81;i++){
+    const r=(i/9|0), c=i%9;
+    const d=document.createElement("div");
+    let cl="";
+    if(sud.fijas[i]) cl+=" fija";
+    if(c%3===2 && c!==8) cl+=" b3";
+    if(r%3===2 && r!==8) cl+=" b3v";
+    if(sel>=0 && i!==sel && valSel && sud.val[i]===valSel) cl+=" igual";
+    else if(sel>=0 && i!==sel && ((i/9|0)===(sel/9|0) || i%9===sel%9)) cl+=" par";
+    if(i===sel) cl+=" sel";
+    if(mal.has(i)) cl+=" mal";
+    d.className=cl.trim();
+    if(sud.val[i]) d.textContent=sud.val[i];
+    else if(sud.notas[i].size){
+      const n=document.createElement("div"); n.className="notas";
+      for(let k=1;k<=9;k++){ const s=document.createElement("span"); s.textContent=sud.notas[i].has(k)?k:""; n.appendChild(s); }
+      d.appendChild(n);
+    }
+    d.onclick=()=>{ sud.sel=i; pintarSudoku(); };
+    t.appendChild(d);
+  }
+}
+function sudokuInput(n){
+  const i=sud.sel;
+  if(i<0 || sud.fijas[i]) return;
+  if(sud.notaModo && n){
+    if(sud.notas[i].has(n)) sud.notas[i].delete(n); else sud.notas[i].add(n);
+    sud.val[i]=0;
+  } else {
+    sud.val[i]=n; if(n) sud.notas[i].clear();
+  }
+  $("#sudMsg").textContent="";
+  pintarSudoku();
+}
+function verificarSudoku(){
+  if(sud.val.some(x=>!x)){ $("#sudMsg").textContent="Faltan casillas por completar."; return; }
+  const mal=conflictosSud();
+  if(mal.size){ $("#sudMsg").textContent="Hay números repetidos, están marcados en rojo."; return; }
+  pararReloj("sudoku", true);
+  festejo("Sudoku resuelto", ()=>ir("kenken"));
+}
+
+/* ================= 3. KENKEN ================= */
+const N=5;
+let ken=null;
+function latino(n){
+  const g=new Array(n*n).fill(0);
+  (function f(i){
+    if(i===n*n) return true;
+    const r=(i/n|0), c=i%n;
+    for(const v of mezclar([...Array(n).keys()].map(x=>x+1))){
+      let libre=true;
+      for(let k=0;k<n;k++) if(g[r*n+k]===v || g[k*n+c]===v){ libre=false; break; }
+      if(libre){ g[i]=v; if(f(i+1)) return true; g[i]=0; }
+    }
+    return false;
+  })(0);
+  return g;
+}
+const vecinos = (i,n) => {
+  const r=(i/n|0), c=i%n, v=[];
+  if(r>0) v.push(i-n); if(r<n-1) v.push(i+n);
+  if(c>0) v.push(i-1); if(c<n-1) v.push(i+1);
+  return v;
+};
+function nuevoKenken(){
+  const sol=latino(N);
+  const de=new Array(N*N).fill(-1), jaulas=[];
+  for(const inicio of mezclar([...Array(N*N).keys()])){
+    if(de[inicio]>=0) continue;
+    const r=Math.random();
+    const tam = r<0.07 ? 1 : (r<0.55 ? 2 : 3);
+    const celdas=[inicio]; de[inicio]=jaulas.length;
+    while(celdas.length<tam){
+      const cand=[];
+      celdas.forEach(c=>vecinos(c,N).forEach(v=>{ if(de[v]<0) cand.push(v); }));
+      if(!cand.length) break;
+      const p=cand[Math.random()*cand.length|0];
+      de[p]=jaulas.length; celdas.push(p);
+    }
+    celdas.sort((a,b)=>a-b);
+    jaulas.push({celdas});
+  }
+  jaulas.forEach(j=>{
+    const vals=j.celdas.map(i=>sol[i]).sort((a,b)=>b-a);
+    if(vals.length===1){ j.op="="; j.meta=vals[0]; }
+    else if(vals.length===2){
+      const [a,b]=vals, ops=[["−",a-b],["+",a+b]];
+      if(a%b===0 && a!==b) ops.push(["÷",a/b]);
+      if(a*b<=20) ops.push(["×",a*b]);
+      const e=ops[Math.random()*ops.length|0]; j.op=e[0]; j.meta=e[1];
+    } else {
+      const prod=vals.reduce((x,y)=>x*y,1);
+      if(Math.random()<0.6 || prod>60){ j.op="+"; j.meta=vals.reduce((x,y)=>x+y,0); }
+      else { j.op="×"; j.meta=prod; }
+    }
+  });
+  ken={sol, de, jaulas, val:new Array(N*N).fill(0), sel:-1};
+  pintarKenken();
+}
+function jaulaOk(j,v){
+  const vals=j.celdas.map(i=>v[i]);
+  if(vals.some(x=>!x)) return null;
+  const orden=vals.slice().sort((a,b)=>b-a);
+  switch(j.op){
+    case "=": return orden[0]===j.meta;
+    case "+": return orden.reduce((a,b)=>a+b,0)===j.meta;
+    case "×": return orden.reduce((a,b)=>a*b,1)===j.meta;
+    case "−": return orden[0]-orden[1]===j.meta;
+    case "÷": return orden[0]/orden[1]===j.meta;
+  }
+}
+function conflictosKen(){
+  const mal=new Set(), v=ken.val;
+  for(let i=0;i<N*N;i++){
+    if(!v[i]) continue;
+    const r=(i/N|0), c=i%N;
+    for(let k=0;k<N;k++){
+      const a=r*N+k, b=k*N+c;
+      if(a!==i && v[a]===v[i]){ mal.add(i); mal.add(a); }
+      if(b!==i && v[b]===v[i]){ mal.add(i); mal.add(b); }
+    }
+  }
+  ken.jaulas.forEach(j=>{ if(jaulaOk(j,v)===false) j.celdas.forEach(i=>mal.add(i)); });
+  return mal;
+}
+function pintarKenken(){
+  const t=$("#kenTablero");
+  t.style.gridTemplateColumns=`repeat(${N},1fr)`;
+  t.innerHTML="";
+  const mal=conflictosKen();
+  for(let i=0;i<N*N;i++){
+    const r=(i/N|0), c=i%N, id=ken.de[i];
+    const d=document.createElement("div");
+    let cl="";
+    if(c<N-1 && ken.de[i+1]!==id) cl+=" gr";
+    if(r<N-1 && ken.de[i+N]!==id) cl+=" gb";
+    if(i===ken.sel) cl+=" sel";
+    if(mal.has(i)) cl+=" mal";
+    d.className=cl.trim();
+    const j=ken.jaulas[id];
+    if(j.celdas[0]===i){
+      const e=document.createElement("span"); e.className="jaula";
+      e.textContent = j.op==="=" ? j.meta : j.meta+j.op;
+      d.appendChild(e);
+    }
+    if(ken.val[i]){ const s=document.createElement("span"); s.textContent=ken.val[i]; d.appendChild(s); }
+    d.onclick=()=>{ ken.sel=i; pintarKenken(); };
+    t.appendChild(d);
+  }
+}
+function kenkenInput(n){
+  if(ken.sel<0) return;
+  if(n>N) return;
+  ken.val[ken.sel]=n; $("#kenMsg").textContent=""; pintarKenken();
+}
+function verificarKenken(){
+  if(ken.val.some(x=>!x)){ $("#kenMsg").textContent="Faltan casillas por completar."; return; }
+  if(conflictosKen().size){ $("#kenMsg").textContent="Algo no cierra: mirá las casillas en rojo."; return; }
+  pararReloj("kenken", true);
+  festejo("KenKen resuelto", ()=>{ ir("logica"); pintarLogica(); });
+}
+
+/* ================= 4. LÓGICA ================= */
+const BANCO_LOGICA=[
+ {q:"Un hotel numera las habitaciones con el piso adelante y el número de habitación en dos cifras (104 = habitación 4 del 1.º piso). Tiene 12 habitaciones en el 1.º, 10 en el 2.º, 8 en el 3.º y 6 en el 4.º. ¿Cuánto da la suma de todos los números de habitación?", op:["8.190","7.980","8.460","9.120"], ok:0, ex:"Se suman las 12 del piso 1 (101 a 112), las 10 del piso 2, las 8 del 3 y las 6 del 4."},
+ {q:"Un dominó completo tiene 28 fichas. ¿Cuántos puntos hay en total sumando todas las fichas?", op:["168","144","182","156"], ok:0, ex:"Cada número del 0 al 6 aparece 8 veces: (0+1+2+3+4+5+6) x 8 = 168."},
+ {q:"¿Qué es más probable: sacar del dominó una ficha que sume 6 puntos, o sacar un 6 tirando un dado?", op:["Sacar el 6 en el dado","Sacar la ficha de dominó","Es lo mismo","No se puede comparar"], ok:0, ex:"En el dominó hay 4 fichas que suman 6 sobre 28 (1/7); en el dado la chance es 1/6, que es mayor."},
+ {q:"María entra al ascensor en planta baja para ir al 7.º piso, pero adentro hay una pareja que baja al 2.º subsuelo. Va con ellos y después sube. ¿Cuántos pisos recorrió en total?", op:["11","9","7","13"], ok:0, ex:"Baja 2 pisos y después sube 9 (del -2 al 7): 2 + 9 = 11."},
+ {q:"En un curso, 17 aprobaron Matemática, 21 aprobaron Inglés, 9 aprobaron las dos y 5 no aprobaron ninguna. ¿Cuántos alumnos hay?", op:["34","43","38","52"], ok:0, ex:"17 + 21 - 9 = 29 aprobaron al menos una, más los 5 que no aprobaron ninguna: 34."},
+ {q:"¿Cómo obtenés el número 2 usando solamente un 3, un 8 y un símbolo matemático?", op:["Raíz cúbica de 8","8 - 3","8 dividido 3","3 - 8"], ok:0, ex:"El 3 va como índice de la raíz: la raíz cúbica de 8 es 2."},
+ {q:"¿Cuál es el menor número natural divisible por cinco números primos distintos?", op:["2.310","1.155","30.030","210"], ok:0, ex:"Se multiplican los cinco primos más chicos: 2 x 3 x 5 x 7 x 11 = 2.310."},
+ {q:"Un hotel se ocupa al 92% durante los 3 meses de verano y al 40% los otros 9 meses. ¿Cuál es la ocupación promedio del año?", op:["53%","66%","48%","72%"], ok:0, ex:"(3 x 92 + 9 x 40) / 12 = 636 / 12 = 53%. No es el promedio simple de 92 y 40."},
+ {q:"¿Cuántos números capicúas de tres cifras existen?", op:["90","81","100","45"], ok:0, ex:"La primera cifra tiene 9 opciones (1 a 9) y la del medio 10; la última queda fija: 9 x 10 = 90."},
+ {q:"¿Cómo obtenés 10 usando solamente un 1, un 2, un 3 y un símbolo matemático?", op:["1 + 3 al cuadrado","12 - 3","13 - 2","3 x 2 + 1"], ok:0, ex:"El 2 se usa como exponente: 1 + 3² = 1 + 9 = 10."},
+ {q:"En un estante hay 10 libros con un promedio de 275 páginas. El primero tiene 185 páginas. ¿Cuál es el promedio de los otros 9?", op:["285","275","290","265"], ok:0, ex:"Total: 2.750. Restando 185 quedan 2.565, dividido 9 da 285."},
+ {q:"Al tirar un dado, ¿qué es más probable: sacar un número primo o sacar un número par?", op:["Es igual de probable","Primo","Par","Depende del dado"], ok:0, ex:"Primos: 2, 3 y 5. Pares: 2, 4 y 6. Tres casos cada uno, o sea 1/2 y 1/2."},
+ {q:"Apoyás una moneda sobre la mesa. ¿Cuántas monedas iguales se necesitan para rodearla, todas tocándola?", op:["6","5","7","8"], ok:0, ex:"Entran exactamente 6, y sus centros forman un hexágono regular."},
+ {q:"Una gaseosa de 250 ml sale $250, la de 350 ml sale $310 y la de litro y medio sale $1.350. ¿Cuál conviene?", op:["La de 1,5 litros","La de 250 ml","La de 350 ml","Todas igual"], ok:0, ex:"Por litro: $1.000, $886 y $900. La más grande es la más barata por litro."},
+ {q:"Un número tiene cuatro cifras distintas, todas divisibles por 3, y están ordenadas de mayor a menor. ¿Cuál es?", op:["9.630","9.963","9.876","6.930"], ok:0, ex:"Las cifras divisibles por 3 son 0, 3, 6 y 9. Ordenadas de mayor a menor: 9630."},
+ {q:"Un número de cinco cifras tiene todas sus cifras pares y distintas, ordenadas de mayor a menor. ¿Cuál es?", op:["86.420","97.531","24.680","88.642"], ok:0, ex:"Las cifras pares son 0, 2, 4, 6 y 8. De mayor a menor: 86420."},
+ {q:"Una prueba se puntúa del 1 al 5 y un alumno saca 3,2. ¿Cuánto sería esa nota en una escala del 0 al 10?", op:["5,5","6,4","3,2","7,5"], ok:0, ex:"La escala 1-5 tiene 4 puntos de recorrido: (3,2 - 1) / 4 x 10 = 5,5."},
+ {q:"Cortás un cubo de arcilla de 1 metro de arista en cubitos de 1 cm de arista y los ponés en fila. ¿Cuántos kilómetros mide la fila?", op:["10 km","1 km","100 km","1.000 km"], ok:0, ex:"Hay 1.000.000 de cubitos de 1 cm: 1.000.000 cm = 10.000 m = 10 km."},
+ {q:"Si escribís en números romanos todos los números del 1 al 50, ¿cuántas veces usás el símbolo X?", op:["75","70","60","50"], ok:0, ex:"Hay que contar también los X del 9 (IX), 19 (XIX), 29, 39 y 49 (XLIX)."},
+ {q:"En la baraja española, cada palo va del 1 al 7 más sota (10), caballo (11) y rey (12). ¿Cuánto suman los números de las 40 cartas?", op:["244","220","280","180"], ok:0, ex:"Cada palo suma 28 + 33 = 61, y hay cuatro palos: 61 x 4 = 244."},
+ {q:"¿Qué símbolo hay que poner entre un 4 y un 5 para obtener un número mayor que 4 y menor que 5?", op:["La coma decimal","El signo menos","El signo más","La barra de dividir"], ok:0, ex:"4,5 está justo entre 4 y 5."},
+ {q:"En un año no bisiesto que empieza un martes, se elige un día al azar. ¿Qué día de la semana es el más probable?", op:["Martes","Lunes","Domingo","Todos igual"], ok:0, ex:"El año tiene 52 semanas más un martes suelto: hay 53 martes y 52 de cada otro día."},
+ {q:"Cinco amigos se encuentran y se saludan todos con todos, una vez cada par. ¿Cuántos apretones de manos hubo?", op:["10","25","15","20"], ok:0, ex:"Cada uno saluda a 4, pero cada saludo se cuenta dos veces: 5 x 4 / 2 = 10."},
+ {q:"Elsa dice que Francis es mayor que ella. Francis dice que Silvia es mayor que ella. Laura dice que es mayor que Francis y menor que Silvia. ¿Cuál es el orden de mayor a menor?", op:["Silvia, Laura, Francis, Elsa","Silvia, Laura, Elsa, Francis","Laura, Silvia, Francis, Elsa","Elsa, Silvia, Laura, Francis"], ok:0, ex:"De los datos: Silvia > Laura > Francis > Elsa."},
+ {q:"Dos frascos tienen 20 ml de perfume cada uno. Pasás 10 ml del A al B, mezclás y devolvés 10 ml de la mezcla al A. ¿Qué hay más: perfume A en el frasco B, o B en el A?", op:["Hay la misma cantidad","Más A en B","Más B en A","El doble de A en B"], ok:0, ex:"Los dos frascos terminan con 20 ml. Lo que le falta a uno de su perfume original está en el otro, en la misma medida."},
+ {q:"En una carrera, Azúcar tiene el doble de chances que Babieca, y Babieca el doble que Crucero. ¿Qué probabilidad tiene Azúcar de ganar?", op:["4 de 7","2 de 7","1 de 7","3 de 7"], ok:0, ex:"Las chances están en proporción 4:2:1, sobre un total de 7 partes."},
+ {q:"En una caja hay 50 bolitas rojas y 50 azules, y no podés ver adentro. ¿Cuántas tenés que sacar como mínimo para asegurarte dos del mismo color?", op:["3","2","26","51"], ok:0, ex:"Con dos podés sacar una de cada color; con la tercera, sí o sí repetís alguno."},
+ {q:"Un gusano sube una pared de 20 metros: en cada intento avanza 5 metros y resbala 4. ¿Cuántos intentos necesita para llegar arriba?", op:["16","20","4","5"], ok:0, ex:"Avanza 1 metro neto por intento, pero en el intento 16 sube los 5 metros finales y llega antes de resbalar."},
+ {q:"A Luis le dieron una bolsa de bolitas. Le dio la mitad a Eva, Eva la mitad a Blas y Blas la mitad de lo suyo a José. Si José recibió 5, ¿cuántas tenía Luis?", op:["40","25","30","75"], ok:0, ex:"Se va para atrás duplicando: 5 x 2 x 2 x 2 = 40."},
+ {q:"Los colectivos a la ciudad A salen cada 4 horas y uno salió a las 22:00. Los que van a B salen cada 8 horas y uno salió a las 18:00. ¿Cuántas veces por día coinciden las salidas?", op:["3","1","2","4"], ok:0, ex:"A sale 22, 2, 6, 10, 14 y 18; B sale 18, 2 y 10. Coinciden a las 2, las 10 y las 18."},
+ {q:"¿De cuántas maneras distintas se pueden ordenar 5 libros en un estante?", op:["120","60","25","100"], ok:0, ex:"Es 5! = 5 x 4 x 3 x 2 x 1 = 120."},
+ {q:"Alguien tiene 9 pantalones, 16 camisas y 11 corbatas. ¿De cuántas maneras distintas puede vestirse?", op:["1.584","1.485","36","5.184"], ok:0, ex:"Se multiplican las opciones: 9 x 16 x 11 = 1.584."},
+ {q:"En un planeta el año dura 80 días y las semanas tienen 7 días, como acá. Si el primer día del año fue lunes, ¿qué día cae el primer día del año siguiente?", op:["Jueves","Martes","Viernes","Sábado"], ok:0, ex:"80 dividido 7 da 11 semanas y sobran 3 días: lunes + 3 = jueves."},
+ {q:"En un grupo de 200 pacientes, 3 de cada 4 tienen un problema con el alcohol y 4 de cada 5 fuman. ¿Cuántos son solamente fumadores?", op:["50","40","150","160"], ok:0, ex:"Fumadores: 160. Con problema de alcohol: 150. Como son 200 en total, al menos 110 tienen los dos, y quedan 160 - 110 = 50 solo fumadores."},
+ {q:"Inés compró 30 chocolates para repartir entre sus amigas: pensaba dar 5 a cada una, pero como faltaron algunas les dio 6. ¿Cuántas faltaron?", op:["1","2","3","4"], ok:0, ex:"30 entre 5 son 6 amigas; 30 entre 6 son 5. Faltó una."},
+ {q:"Una máquina llena una botella en 2 minutos y otra en 3. Trabajando juntas, ¿cuánto tardan en llenar una botella?", op:["1,2 minutos","2,5 minutos","1,5 minutos","5 minutos"], ok:0, ex:"Juntas llenan 1/2 + 1/3 = 5/6 de botella por minuto, así que tardan 6/5 = 1,2 minutos."},
+ {q:"Un reloj da una campanada por cada hora que marca. Si tarda 25 segundos en dar las 5, ¿cuánto tarda en dar las 10?", op:["56,25 segundos","50 segundos","25 segundos","60 segundos"], ok:0, ex:"Lo que se mide son los intervalos, no las campanadas: 4 intervalos en 25 s son 6,25 s cada uno, y para las 10 hay 9 intervalos."},
+ {q:"Mi edad más la tercera parte de mi edad, menos diez años, da 50. ¿Qué edad tengo?", op:["45","60","40","48"], ok:0, ex:"x + x/3 - 10 = 50, entonces 4x/3 = 60 y x = 45."},
+ {q:"Una balanza tiene un platillo A que pesa 20 g y un platillo B que pesa 10 g. En B hay tres esferas de 10 g. ¿Cuántas esferas hay que poner en A para equilibrarla?", op:["2","1","3","4"], ok:0, ex:"B pesa 10 + 30 = 40 g. A ya pesa 20, le faltan 20 g: dos esferas."},
+ {q:"Media pila de ladrillo más 6 libros pesan lo mismo que un ladrillo entero. ¿Qué fracción del ladrillo pesa cada libro?", op:["1/12","1/6","1/8","1/3"], ok:0, ex:"Los 6 libros equivalen a medio ladrillo, así que cada uno pesa 1/12."},
+ {q:"¿Qué número sigue en la serie 8, 11, 10, 9, 12, 7...?", op:["14 y 5","13 y 5","14 y 13","20 y 15"], ok:0, ex:"Son dos series entrelazadas: 8, 10, 12, 14 (sube de a 2) y 11, 9, 7, 5 (baja de a 2)."},
+ {q:"¿Qué número completa la serie 2, 3, 7, 13, 27...?", op:["53","50","43","33"], ok:0, ex:"Se alterna x2+1 y x2-1: 27 x 2 - 1 = 53."},
+ {q:"¿Qué letra sigue en la serie f, h, k, ñ...?", op:["s","r","m","t"], ok:0, ex:"Se saltea una letra más cada vez: +2, +3, +4 y ahora +5."},
+ {q:"Diana cumple años solo en los años bisiestos. El 29 de febrero de 1984 festejó su segundo cumpleaños. ¿Cuántos años cumplió realmente en el 2000?", op:["24","16","18","6"], ok:0, ex:"Si 1984 fue su segundo festejo, nació en 1976. En el 2000 cumplió 24."},
+ {q:"En una ruleta de casino hay 18 números rojos, 18 negros y el cero. ¿Cuál es la probabilidad de acertar apostando a un número solo?", op:["1 en 37","1 en 36","1 en 38","1 en 35"], ok:0, ex:"Hay 37 casillas en total contando el cero, todas con la misma chance."},
+ {q:"Apostando al rojo en la ruleta, ¿la probabilidad de ganar es del 50%?", op:["No, es 18 de 37 (48,6%)","Sí, es exactamente 50%","No, es 50,5%","Depende de la mesa"], ok:0, ex:"El cero no es rojo ni negro: por eso la banca siempre tiene una ventaja chiquita pero constante."},
+ {q:"La ruleta americana suma un doble cero además del cero. ¿A quién beneficia?", op:["Al casino","Al jugador","A nadie","A los dos igual"], ok:0, ex:"Con 38 casillas la chance del jugador baja de 1/37 a 1/38 y la ventaja de la banca casi se duplica."},
+ {q:"Se saca un as de un mazo de 52 cartas y no se repone. ¿Cuál es la probabilidad de que la siguiente carta también sea un as?", op:["3 en 51","4 en 52","1 en 13","3 en 52"], ok:0, ex:"Quedan 3 ases entre 51 cartas: la probabilidad cambia porque no hay reposición."},
+ {q:"Una tragamonedas tiene 3 ruedas con 6 figuras cada una. ¿Cuántas pantallas distintas pueden salir y cuál es la chance del premio mayor?", op:["216 pantallas, 1 en 216","18 pantallas, 1 en 18","36 pantallas, 1 en 36","729 pantallas, 1 en 729"], ok:0, ex:"6 x 6 x 6 = 216 combinaciones, y solo una es la de los tres sietes."},
+ {q:"En la quiniela se apuesta a un número de cuatro cifras a la cabeza. ¿Cuántos números distintos pueden salir?", op:["10.000","9.999","1.000","40.000"], ok:0, ex:"Del 0000 al 9999 hay 10.000 números, así que la chance de acertar es 1 en 10.000."},
+];
+const BANCO_LATERAL=[
+ {q:"Un hombre entra a un bar y pide un vaso de agua. El barman lo mira, saca un arma y le apunta. El hombre le agradece y se va sin tomar nada.", pista:"No tenía sed, y el barman lo ayudó.", sol:"Tenía hipo. El susto se lo cortó."},
+ {q:"Aparece un hombre muerto en medio del desierto, sin heridas, con un paquete cerrado al lado.", pista:"Venía de arriba, no caminando.", sol:"El paquete era su paracaídas y no abrió."},
+ {q:"Un hombre vive en el piso 10. Baja siempre en ascensor, pero al volver sube hasta el 7 y sigue por escalera. Salvo los días de lluvia o cuando hay alguien más en el ascensor.", pista:"El problema es el botón.", sol:"Es muy bajo y solo llega al botón del 7. Con paraguas alcanza el 10, y si hay alguien le pide que lo apriete."},
+ {q:"Antonio y Cleopatra aparecen sin vida en el piso de una habitación cerrada, rodeados de agua y vidrios rotos. Nadie entró ni salió.", pista:"Nunca estuvieron parados en ese piso.", sol:"Son peces: se rompió la pecera."},
+ {q:"Un hombre empuja su auto hasta la puerta de un hotel y en ese momento sabe que se quedó sin nada.", pista:"Nadie se queda sin nafta acá.", sol:"Está jugando al Monopoly y cayó en una propiedad con hotel."},
+ {q:"Un hombre sale corriendo de su casa, dobla tres veces a la izquierda y vuelve a su casa, donde lo esperan dos hombres enmascarados.", pista:"Hay público mirando.", sol:"Está jugando al béisbol: volvió al home, donde están el receptor y el árbitro con máscara."},
+ {q:"Una mujer le dispara a su marido, después lo mete bajo el agua un buen rato, y esa misma noche salen a cenar juntos y contentos.", pista:"Ella trabaja con imágenes.", sol:"Es fotógrafa: le sacó una foto, la reveló y la sumergió en el líquido de revelado."},
+ {q:"Encuentran a dos personas dentro de una cabaña cerrada en medio de la montaña nevada. No hay huellas alrededor.", pista:"La cabaña no llegó ahí caminando.", sol:"No es una cabaña: es el fuselaje de un avión que se estrelló."},
+ {q:"Encuentran el cuerpo de un buzo con traje completo en medio de un bosque incendiado, a kilómetros del mar.", pista:"Alguien lo movió sin darse cuenta.", sol:"Un avión hidrante cargó agua del mar con el buzo adentro y la soltó sobre el incendio."},
+ {q:"Un hombre camina bajo una lluvia torrencial sin paraguas ni gorro y no se le moja un solo pelo.", pista:"Mirale la cabeza.", sol:"Es pelado."},
+ {q:"Un hombre cae desde un edificio de treinta metros y no se lastima nada.", pista:"No cayó por afuera.", sol:"Cayó por adentro, desde el primer escalón de la escalera del edificio."},
+ {q:"Un chico llega herido a la guardia. El cirujano lo mira y dice: no puedo operarlo, es mi hijo. Pero el cirujano no es el padre.", pista:"Pensá quién más puede ser cirujano.", sol:"Es la madre."},
+ {q:"María y Juana nacieron el mismo día, del mismo padre y la misma madre, en el mismo parto. Pero no son mellizas.", pista:"Contá cuántas nacieron.", sol:"Son trillizas: hay una tercera hermana."},
+ {q:"Un hombre se afeita varias veces por día y sin embargo siempre tiene barba.", pista:"No se afeita a sí mismo.", sol:"Es peluquero: afeita a otros."},
+ {q:"En una habitación cerrada encuentran a un hombre colgado de una soga y, abajo, un charco de agua. No hay ninguna silla ni banco.", pista:"El charco antes era otra cosa.", sol:"Se paró sobre un bloque de hielo que después se derritió."},
+ {q:"Descubren a un tramposo en una partida de cartas porque en la sala había 53 bicicletas.", pista:"Bicycle es una marca.", sol:"Eran 53 cartas de la marca Bicycle: había una de más en el mazo."},
+ {q:"Dos personas juegan cinco partidas de ajedrez y cada una gana tres. No hubo empates ni trampas.", pista:"¿Quién dijo que jugaban entre ellas?", sol:"No jugaban una contra la otra: cada una jugaba contra otros rivales."},
+ {q:"Un hombre se sube todos los días al colectivo, se baja una parada antes y camina, aunque no le gusta caminar y siempre llega justo.", pista:"Fijate qué hay en esa parada.", sol:"Le queda de paso el kiosco donde compra el almuerzo, que en la parada de su casa no existe."},
+ {q:"Una mujer compra todos los días el mismo diario, lo mira dos segundos y lo tira sin leerlo.", pista:"Solo le interesa un dato.", sol:"Mira la fecha o el número de sorteo; con eso le alcanza."},
+ {q:"Un guardia de un museo apagó todas las luces y esa noche murieron treinta personas.", pista:"No trabajaba en un museo.", sol:"Trabajaba en un faro y los barcos se estrellaron."},
+ {q:"Un hombre pide una milanesa en un restaurante, la prueba, se pone pálido y sale corriendo.", pista:"No era la primera vez que la probaba.", sol:"La había comido antes en un naufragio, creyendo que era otra cosa; al probar la verdadera se dio cuenta."},
+ {q:"Un hombre entra a su casa, toca un botón y de golpe se queda sin nada de lo que tenía.", pista:"Estaba haciendo algo con tecnología.", sol:"Estaba trabajando en la computadora y borró todo sin haber guardado."},
+ {q:"Todas las mañanas un hombre saluda al mismo desconocido en la puerta de su casa, y el desconocido nunca le contesta.", pista:"¿Y si no es una persona?", sol:"Es su reflejo en el vidrio de la puerta."},
+ {q:"Un hombre está en una isla desierta con una radio y muere de miedo al escuchar una voz.", pista:"La voz no venía de la radio.", sol:"La voz venía de atrás: no estaba solo en la isla como creía."},
+ {q:"Dos chicos nacieron en la misma ciudad, el mismo día, la misma hora, del mismo padre y la misma madre, y no son hermanos.", pista:"No dije cuántos nacieron ese día.", sol:"Son dos de un parto de tres o más: sí son hermanos entre sí, pero la pregunta es una trampa; la versión limpia es que uno es hijo de crianza y el otro biológico."},
+ {q:"¿Cuántos animales de cada especie subió Moisés al arca?", pista:"Repasá quién construyó el arca.", sol:"Ninguno: el arca era de Noé, no de Moisés."},
+ {q:"Un avión se estrella justo sobre la línea que separa dos países. ¿Dónde se entierra a los sobrevivientes?", pista:"Prestá atención a la palabra clave.", sol:"A los sobrevivientes no se los entierra: están vivos."},
+ {q:"¿Cuántos meses del año tienen 28 días?", pista:"No preguntó cuál tiene solo 28.", sol:"Los doce: todos tienen al menos 28 días."},
+ {q:"Un gallo se sube al techo de dos aguas y pone un huevo. ¿Para qué lado rueda el huevo?", pista:"Pensá quién pone huevos.", sol:"Para ningún lado: los gallos no ponen huevos."},
+ {q:"Si estás corriendo una carrera y pasás al que va segundo, ¿en qué puesto quedás?", pista:"No estás pasando al primero.", sol:"Segundo: ocupás el lugar del que pasaste."},
+ {q:"Tengo dos monedas que suman 30 pesos, y una de ellas no es de 10. ¿Cuáles son?", pista:"Dije una, no las dos.", sol:"Una de 20 y una de 10: la que no es de 10 es la de 20."},
+ {q:"¿Cuántas veces se le puede restar 5 al número 25?", pista:"Después de la primera resta ya no tenés 25.", sol:"Una sola vez: a partir de ahí el número es 20."},
+ {q:"¿Cuánta tierra hay en un pozo de 2 metros de ancho por 3 de largo y 2 de profundidad?", pista:"Un pozo es un agujero.", sol:"Nada: si tuviera tierra adentro no sería un pozo."},
+ {q:"Un tren eléctrico va de norte a sur y el viento sopla del oeste. ¿Hacia dónde va el humo?", pista:"Fijate qué tipo de tren es.", sol:"Un tren eléctrico no hace humo."},
+ {q:"¿Qué pesa más: un kilo de plomo o un kilo de plumas?", pista:"Leé de nuevo las cantidades.", sol:"Pesan lo mismo: un kilo es un kilo."},
+ {q:"¿Cuál es la palabra que está mal escrita en todos los diccionarios del mundo?", pista:"La respuesta está en la pregunta.", sol:"La palabra mal, que se escribe m-a-l."},
+ {q:"Un hombre se casa con muchas mujeres distintas cada mes y nadie lo acusa de nada.", pista:"No se casa él.", sol:"Es el que celebra los casamientos."},
+ {q:"¿Cuántos cumpleaños tiene una persona de ochenta años?", pista:"El día en que nació fue uno solo.", sol:"Uno: el día en que nació. Los demás son aniversarios."},
+ {q:"Dos padres y dos hijos fueron a pescar y se llevaron tres cañas, y a cada uno le tocó una.", pista:"Contá cuántas personas hay en realidad.", sol:"Son tres personas: un abuelo, su hijo y su nieto."},
+ {q:"Una mujer sale de su casa con las manos vacías y vuelve con las manos vacías, pero trae algo.", pista:"No todo se lleva en las manos.", sol:"Lo trae puesto, o en un bolsillo, o en la mochila."},
+ {q:"Un hombre mira una foto y dice: hermanos y hermanas no tengo, pero el padre de ese hombre es hijo de mi padre. ¿A quién mira?", pista:"Reescribí la última frase.", sol:"A su propio hijo: el hijo de su padre es él mismo."},
+ {q:"En una carrera, si sos el último y pasás a todos menos a uno, ¿en qué puesto terminás?", pista:"Solo queda uno adelante.", sol:"Segundo."},
+ {q:"Un hombre se pierde en el campo y encuentra dos caminos y dos personas: una siempre miente y la otra siempre dice la verdad, pero no sabe cuál es cuál. Con una sola pregunta encuentra el camino correcto.", pista:"Preguntá por lo que diría el otro.", sol:"Le pregunta a cualquiera qué camino le señalaría el otro, y toma el contrario."},
+ {q:"Un hombre entra a un negocio, se lleva algo sin pagar, todos lo ven y nadie dice nada.", pista:"Fijate de quién es el negocio.", sol:"El negocio es suyo."},
+ {q:"Está lloviendo a las doce de la noche. ¿Es posible que dentro de setenta y dos horas haya sol?", pista:"Contá de a veinticuatro.", sol:"No: setenta y dos horas después vuelve a ser medianoche."},
+ {q:"Una mujer entra a un ascensor con un espejo y sale sabiendo algo que antes no sabía.", pista:"Se miró.", sol:"Vio en el espejo algo suyo que no había notado, como una mancha o una cana."},
+ {q:"Un chico llega tarde al colegio todos los martes, aunque sale a la misma hora que los otros días.", pista:"Fijate qué pasa los martes en el camino.", sol:"Los martes hay feria en la cuadra y el colectivo desvía."},
+ {q:"Un panadero mide 1,80 m, calza 44 y usa camisa talle L. ¿Cuánto pesa?", pista:"Fijate en qué trabaja.", sol:"Pesa pan."},
+ {q:"Un hombre apaga la luz de su habitación y llega a la cama antes de que quede oscuro.", pista:"¿Cuándo se apaga la luz sin que oscurezca?", sol:"Es de día, o el velador está lejos y la habitación tiene ventana."},
+ {q:"Un preso está en una celda con dos puertas y dos guardias: una puerta lleva a la libertad y la otra no. Puede hacer una sola pregunta.", pista:"Es el mismo truco del camino.", sol:"Le pregunta a un guardia qué puerta le indicaría el otro, y elige la contraria."},
+];
+let LOGICA=[], LATERAL=[];
+const CANT_LOGICA=6, CANT_LATERAL=5;
+function sortear(banco,n){ return mezclar(banco.slice()).slice(0,n); }
+function mezclarOpciones(p){
+  const correcta=p.op[p.ok], op=mezclar(p.op.slice());
+  return {q:p.q, op, ok:op.indexOf(correcta), ex:p.ex};
+}
+function nuevasPreguntas(){
+  LOGICA = sortear(BANCO_LOGICA, CANT_LOGICA).map(mezclarOpciones);
+  LATERAL = sortear(BANCO_LATERAL, CANT_LATERAL);
+}
+let logIdx=0, logAciertos=0;
+function pintarLogica(){
+  const p=LOGICA[logIdx], c=$("#logicaCaja");
+  c.innerHTML="";
+  const t=document.createElement("div"); t.className="tarjeta";
+  const h=document.createElement("p"); h.className="enunciado"; h.textContent=p.q; t.appendChild(h);
+  p.op.forEach((txt,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="opcion"; b.textContent=txt;
+    b.onclick=()=>responderLogica(i,t,p); t.appendChild(b);
+  });
+  c.appendChild(t);
+  $("#logicaProg").textContent = `Problema ${logIdx+1} de ${LOGICA.length} · ${logAciertos} bien hasta acá`;
+}
+function responderLogica(i,t,p){
+  const bs=Array.from(t.querySelectorAll(".opcion"));
+  if(t.querySelector(".explica")) return;
+  bs.forEach((b,k)=>{ b.disabled=true; if(k===p.ok) b.classList.add("buena"); else if(k===i) b.classList.add("mala"); });
+  if(i===p.ok) logAciertos++;
+  const e=document.createElement("div"); e.className="explica";
+  e.innerHTML = (i===p.ok ? "<b>Bien.</b> " : "<b>No era esa.</b> ") + p.ex;
+  t.appendChild(e);
+  const b=document.createElement("button"); b.type="button"; b.className="b"; b.style.marginTop="14px"; b.style.width="100%";
+  b.textContent = logIdx===LOGICA.length-1 ? "Ir a pensamiento lateral" : "Siguiente problema";
+  b.onclick=()=>{
+    if(logIdx===LOGICA.length-1){ pararReloj("logica", true); ir("lateral"); pintarLateral(); }
+    else { logIdx++; pintarLogica(); }
+  };
+  t.appendChild(b);
+  $("#logicaProg").textContent = `Problema ${logIdx+1} de ${LOGICA.length} · ${logAciertos} bien hasta acá`;
+}
+
+/* ================= 5. LATERAL ================= */
+let latIdx=0, latAciertos=0, latPuntos=0, pistaUsada=false;
+function pintarLateral(){
+  const p=LATERAL[latIdx], c=$("#lateralCaja");
+  c.innerHTML=""; pistaUsada=false;
+  const t=document.createElement("div"); t.className="tarjeta";
+  const h=document.createElement("p"); h.className="enunciado"; h.textContent=p.q; t.appendChild(h);
+  const acc=document.createElement("div"); acc.className="fila";
+  const bp=document.createElement("button"); bp.type="button"; bp.className="b fantasma"; bp.textContent="Ver la pista";
+  bp.onclick=()=>{ pistaUsada=true; bp.remove(); const e=document.createElement("div"); e.className="explica"; e.innerHTML="<b>Pista.</b> "+p.pista; t.insertBefore(e,acc); };
+  const bs=document.createElement("button"); bs.type="button"; bs.className="b"; bs.textContent="Ver la respuesta";
+  bs.onclick=()=>revelarLateral(t,p);
+  acc.appendChild(bp); acc.appendChild(bs); t.appendChild(acc);
+  c.appendChild(t);
+  $("#lateralProg").textContent = `Caso ${latIdx+1} de ${LATERAL.length}`;
+}
+function revelarLateral(t,p){
+  t.querySelector(".fila").remove();
+  const e=document.createElement("div"); e.className="explica"; e.innerHTML="<b>La explicación.</b> "+p.sol; t.appendChild(e);
+  const pr=document.createElement("p"); pr.style.marginTop="14px"; pr.style.fontWeight="700"; pr.textContent="¿Le habías acertado?"; t.appendChild(pr);
+  const f=document.createElement("div"); f.className="fila";
+  const si=document.createElement("button"); si.type="button"; si.className="b"; si.textContent="Sí, era eso";
+  const no=document.createElement("button"); no.type="button"; no.className="b fantasma"; no.textContent="No, ni cerca";
+  const seguir=(acerto)=>{
+    if(acerto){ latAciertos++; latPuntos += pistaUsada ? 12 : 20; }
+    if(latIdx===LATERAL.length-1){ pararReloj("lateral", true); mostrarFinal(); }
+    else { latIdx++; pintarLateral(); }
+  };
+  si.onclick=()=>seguir(true); no.onclick=()=>seguir(false);
+  f.appendChild(si); f.appendChild(no); t.appendChild(f);
+}
+
+/* ================= festejo ================= */
+function festejo(titulo, sigue){
+  const ms = tiempos[etapaActual] ? tiempos[etapaActual].ms : 0;
+  const c = $("#p-"+etapaActual);
+  const p = document.createElement("p");
+  p.className="progreso";
+  p.innerHTML = `<b>${titulo}</b> en ${fmt(ms)}.`;
+  const cont = c.querySelector(".progreso");
+  cont.innerHTML = `<b>${titulo}</b> en ${fmt(ms)}.`;
+  const b = document.createElement("button");
+  b.type="button"; b.className="b rojo"; b.style.width="100%"; b.style.marginTop="12px";
+  b.textContent="Continuar";
+  b.onclick=sigue;
+  cont.appendChild(b);
+  b.scrollIntoView({block:"center", behavior:"smooth"});
+}
+function rendirse(clave, pintar, sigue){
+  pararReloj(clave, false);
+  pintar();
+  const cont = $("#p-"+clave+" .progreso");
+  cont.innerHTML = "Prueba salteada. Queda anotada como no resuelta.";
+  const b=document.createElement("button");
+  b.type="button"; b.className="b rojo"; b.style.width="100%"; b.style.marginTop="12px"; b.textContent="Continuar";
+  b.onclick=sigue; cont.appendChild(b);
+}
+
+/* ================= puntaje ================= */
+const ESCALA=[[90,"Fuera de serie"],[75,"Excelente"],[60,"Muy bien"],[45,"Bien"],[30,"Se puede mejorar"],[0,"Para volver a intentar"]];
+function metas(){
+  const obj = HUECOS<=35 ? 300 : HUECOS<=46 ? 420 : 600;
+  const lim = HUECOS<=35 ? 1200 : HUECOS<=46 ? 1500 : 1800;
+  return {
+    sujiko: {base:100, obj:90,  lim:420, piso:.35},
+    sudoku: {base:200, obj:obj, lim:lim, piso:.35},
+    kenken: {base:150, obj:300, lim:900, piso:.35},
+    logica: {base:150, obj:240, lim:900, piso:.60},
+    lateral:{base:100, obj:300, lim:1200,piso:.60}
+  };
+}
+function factor(ms,m){
+  const s=ms/1000;
+  if(s<=m.obj) return 1;
+  return Math.max(m.piso, 1-(1-m.piso)*(s-m.obj)/(m.lim-m.obj));
+}
+function calcular(){
+  const M=metas(), det=[];
+  let obtenido=0, maximo=0;
+  ["sujiko","sudoku","kenken"].forEach(k=>{
+    const m=M[k]; maximo+=m.base;
+    const t=tiempos[k];
+    if(!t){ det.push({k, estado:"No jugado", ms:0, pts:0, max:m.base}); return; }
+    const pts = t.ok ? Math.round(m.base*factor(t.ms,m)) : 0;
+    obtenido+=pts;
+    det.push({k, estado: t.ok ? "Resuelto" : "Sin resolver", ms:t.ms, pts, max:m.base});
+  });
+  const ml=M.logica; maximo+=ml.base;
+  if(tiempos.logica){
+    const pts=Math.round(logAciertos*(ml.base/LOGICA.length)*factor(tiempos.logica.ms,ml));
+    obtenido+=pts;
+    det.push({k:"logica", estado:`${logAciertos} de ${LOGICA.length} correctas`, ms:tiempos.logica.ms, pts, max:ml.base});
+  }
+  const mt=M.lateral; maximo+=mt.base;
+  if(tiempos.lateral){
+    const pts=Math.round(latPuntos*factor(tiempos.lateral.ms,mt));
+    obtenido+=pts;
+    det.push({k:"lateral", estado:`${latAciertos} de ${LATERAL.length} acertados`, ms:tiempos.lateral.ms, pts, max:mt.base});
+  }
+  const porc = maximo ? Math.round(100*obtenido/maximo) : 0;
+  const nivel = ESCALA.find(e=>porc>=e[0])[1];
+  return {det, obtenido, maximo, porc, nivel};
+}
+
+/* ================= final ================= */
+function mostrarFinal(){
+  ir("final");
+  const r = calcular();
+
+  $("#marcador").innerHTML =
+    `<div class="cifra">${r.obtenido}</div>
+     <div class="de">puntos sobre ${r.maximo} · ${r.porc}%</div>
+     <div class="nivel">${r.nivel}</div>`;
+
+  const t=$("#tablaTiempos"); t.innerHTML="";
+  r.det.forEach(d=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML = `<td>${NOMBRES[d.k]}<span class="estado">${d.estado}</span></td>` +
+                   `<td class="pts">${d.pts}<span class="seg">${fmt(d.ms)}</span></td>`;
+    t.appendChild(tr);
+  });
+  const tr=document.createElement("tr"); tr.className="total";
+  tr.innerHTML=`<td>Total<span class="estado">tiempo y puntos</span></td>` +
+               `<td class="pts">${r.obtenido}<span class="seg">${fmt(total())}</span></td>`;
+  t.appendChild(tr);
+
+  if(jugador){
+    $("#quienJugo").innerHTML = `<b>${jugador.nombre} ${jugador.apellido}</b> · ${jugador.colegio}`;
+    const est=$("#estadoEnvio");
+    est.textContent="Guardando tu resultado...";
+    const paso = k => tiempos[k] ? fmt(tiempos[k].ms) + (tiempos[k].ok ? "" : " (sin resolver)") : "-";
+    enviar({
+      tipo:"resultado",
+      nombre:jugador.nombre, apellido:jugador.apellido, colegio:jugador.colegio,
+      sujiko:paso("sujiko"), sudoku:paso("sudoku"), kenken:paso("kenken"),
+      logica:paso("logica"), lateral:paso("lateral"), total:fmt(total()),
+      aciertos:`lógica ${logAciertos}/${LOGICA.length} · lateral ${latAciertos}/${LATERAL.length}`,
+      puntaje:`${r.obtenido}/${r.maximo} (${r.porc}%)`, nivel:r.nivel,
+      dificultad:String(HUECOS)
+    }).then(ok=>{
+      est.textContent = !HAY_REGISTRO ? "Este resultado queda solo en esta pantalla." : ok ? "Resultado guardado." : "No se pudo guardar el resultado. Mostrale esta pantalla a quien organiza.";
+    }).catch(()=>{
+      est.textContent = "No se pudo guardar el resultado. Mostrale esta pantalla a quien organiza.";
+    });
+  }
+}
+
+/* ================= compartir / QR ================= */
+function abrirModal(){
+  const url = location.href.split("#")[0];
+  $("#linkTexto").textContent = url;
+  $("#avisoLocal").classList.toggle("ver", location.protocol==="file:");
+  const caja=$("#qr"); caja.innerHTML="";
+  if(window.QRCode){
+    new QRCode(caja, {text:url, width:200, height:200, colorDark:"#17263F", colorLight:"#ffffff"});
+  } else {
+    caja.textContent="No se pudo generar el QR sin conexión. Igual podés copiar el link.";
+  }
+  $("#modal").classList.add("abierto");
+}
+$("#btnCompartir").onclick = abrirModal;
+$("#compartirIntro").onclick = abrirModal;
+$("#compartirFinal").onclick = abrirModal;
+$("#cerrarModal").onclick = ()=>$("#modal").classList.remove("abierto");
+$("#modal").onclick = e => { if(e.target.id==="modal") $("#modal").classList.remove("abierto"); };
+$("#copiar").onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(location.href.split("#")[0]); $("#copiar").textContent="Link copiado"; }
+  catch(e){ $("#copiar").textContent="Copialo a mano de arriba"; }
+};
+$("#compartirTexto").onclick = ()=>{
+  const r = calcular();
+  const txt = `Circuito de Ingenio 2026: ${r.obtenido} puntos sobre ${r.maximo} (${r.nivel}) en ${fmt(total())}. ${location.href.split("#")[0]}`;
+  if(navigator.share) navigator.share({text:txt}).catch(()=>{});
+  else navigator.clipboard.writeText(txt).then(()=>$("#compartirTexto").textContent="Copiado, pegalo donde quieras");
+};
+
+/* ================= arranque ================= */
+let HUECOS=35;
+$$(".dif").forEach(b=>b.onclick=()=>{
+  $$(".dif").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); HUECOS=+b.dataset.dif;
+});
+
+pad($("#sujiPad"), 9, [{txt:"Borrar", fn:()=>sujikoInput(0)}], sujikoInput);
+pad($("#sudPad"), 9, [
+  {txt:"Notas", id:"btnNotas", fn:(b)=>{ sud.notaModo=!sud.notaModo; b.classList.toggle("on", sud.notaModo); }},
+  {txt:"Borrar", fn:()=>{ if(sud.sel>=0 && !sud.fijas[sud.sel]){ sud.val[sud.sel]=0; sud.notas[sud.sel].clear(); pintarSudoku(); } }}
+], sudokuInput);
+pad($("#kenPad"), N, [{txt:"Borrar", fn:()=>kenkenInput(0)}], kenkenInput);
+
+$("#sujiVerificar").onclick = verificarSujiko;
+$("#sujiRendirse").onclick = ()=>rendirse("sujiko", ()=>{ suji.val=suji.sol.slice(); pintarSujiko(); }, ()=>ir("sudoku"));
+$("#sudVerificar").onclick = verificarSudoku;
+$("#sudRendirse").onclick = ()=>rendirse("sudoku", ()=>{ sud.val=sud.sol.slice(); pintarSudoku(); }, ()=>ir("kenken"));
+$("#kenVerificar").onclick = verificarKenken;
+$("#kenRendirse").onclick = ()=>rendirse("kenken", ()=>{ ken.val=ken.sol.slice(); pintarKenken(); }, ()=>{ ir("logica"); pintarLogica(); });
+
+document.addEventListener("keydown", e=>{
+  const n = /^[1-9]$/.test(e.key) ? +e.key : ((e.key==="Backspace"||e.key==="Delete"||e.key==="0") ? 0 : null);
+  if(n===null) return;
+  if(etapaActual==="sujiko") sujikoInput(n);
+  else if(etapaActual==="sudoku") sudokuInput(n);
+  else if(etapaActual==="kenken") kenkenInput(n);
+});
+
+$("#empezar").onclick = ()=>{
+  const n=$("#fNombre").value.trim(), a=$("#fApellido").value.trim(), c=$("#fColegio").value.trim();
+  const err=$("#errDatos");
+  if(n.length<2 || a.length<2 || c.length<2){
+    err.style.display="block";
+    err.textContent="Completá nombre, apellido y colegio para empezar.";
+    (n.length<2 ? $("#fNombre") : a.length<2 ? $("#fApellido") : $("#fColegio")).focus();
+    return;
+  }
+  err.style.display="none";
+  jugador = {nombre:n, apellido:a, colegio:c};
+  if(ENVIAR_AL_INICIO) enviar({tipo:"registro", nombre:n, apellido:a, colegio:c, dificultad:String(HUECOS)}).catch(()=>{});
+  $("#empezar").textContent="Armando los tableros...";
+  setTimeout(()=>{
+    nuevoSujiko(); nuevoSudoku(HUECOS); nuevoKenken(); nuevasPreguntas();
+    logIdx=0; logAciertos=0; latIdx=0; latAciertos=0; latPuntos=0;
+    ["sujiMsg","sudMsg","kenMsg"].forEach(id=>$("#"+id).innerHTML="");
+    ir("sujiko");
+    $("#empezar").textContent="Empezar el circuito";
+  }, 40);
+};
+$("#devuelta").onclick = ()=>{
+  Object.keys(tiempos).forEach(k=>delete tiempos[k]);
+  ir("intro");
+  $("#hud").classList.add("oculto");
+};
+</script>
+</body>
+</html>

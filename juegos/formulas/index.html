@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fórmulas — Secundaria PBA</title>
+
+<!-- Tipografías -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- KaTeX (fórmulas) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
+<style>
+  :root{
+    --paper:#F4F6F9;
+    --panel:#FFFFFF;
+    --ink:#16213A;
+    --ink-2:#5B6577;
+    --line:#E1E6EE;
+    --line-2:#EDF0F5;
+    --accent:#F2A100;
+    --accent-ink:#7A5400;
+    --danger:#C0392B;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(22,33,58,.05), 0 6px 24px rgba(22,33,58,.06);
+    --mono:'Space Grotesk',ui-monospace,monospace;
+    --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    /* motivo papel cuadriculado, muy sutil */
+    background-image:
+      linear-gradient(var(--line-2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+    background-size:26px 26px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 56px}
+
+  /* Encabezado */
+  header.app{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  header.app h1{
+    font-family:var(--mono);font-weight:700;font-size:clamp(22px,3.4vw,30px);
+    letter-spacing:-.01em;margin:0;
+  }
+  header.app p{margin:0;color:var(--ink-2);font-size:14px}
+
+  /* Layout maestro/detalle */
+  .grid{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+  @media (max-width:820px){ .grid{grid-template-columns:1fr} }
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  /* Navegador */
+  nav.browser{padding:16px}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .buscar{margin-bottom:12px}
+  .buscar input{background:var(--line-2);border-color:transparent}
+  .buscar input:focus{background:var(--panel)}
+  label.field{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px}
+  select,input[type=text]{
+    width:100%;font-family:var(--sans);font-size:15px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 10px;
+  }
+  select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+
+  .tema-group{margin-top:6px}
+  .tema-title{
+    font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2);
+    padding:12px 2px 6px;border-top:1px solid var(--line-2);
+  }
+  .tema-group:first-child .tema-title{border-top:0;padding-top:2px}
+  button.formula-item{
+    display:block;width:100%;text-align:left;cursor:pointer;
+    background:transparent;border:1px solid transparent;border-radius:9px;
+    padding:9px 10px;margin:2px 0;color:var(--ink);font-size:15px;font-family:var(--sans);
+    transition:background .12s,border-color .12s;
+  }
+  button.formula-item:hover{background:var(--line-2)}
+  button.formula-item.active{background:#FFF7E4;border-color:var(--accent)}
+  button.formula-item small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:1px}
+  .empty-list{color:var(--ink-2);font-size:14px;padding:10px 2px}
+
+  /* Espacio de trabajo */
+  .workspace{padding:20px}
+  .ws-empty{display:flex;flex-direction:column;justify-content:center;align-items:center;
+    min-height:340px;text-align:center;color:var(--ink-2);padding:30px}
+  .ws-empty .big{font-family:var(--mono);font-size:44px;color:var(--line);line-height:1;margin-bottom:14px}
+
+  .ws-meta{font-size:12.5px;color:var(--ink-2);font-family:var(--mono)}
+  .ws-title{font-family:var(--mono);font-weight:600;font-size:20px;margin:2px 0 0}
+
+  .formula-plate{
+    margin:16px 0;padding:22px 16px;border:1px solid var(--line);border-radius:12px;
+    background:
+      linear-gradient(var(--line-2) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line-2) 1px,transparent 1px),
+      var(--panel);
+    background-size:22px 22px;
+    display:flex;justify-content:center;font-size:clamp(20px,3vw,26px);overflow-x:auto;
+  }
+
+  .section-label{font-size:13px;color:var(--ink-2);margin:18px 0 8px}
+  .targets{display:flex;flex-wrap:wrap;gap:8px}
+  button.target{
+    cursor:pointer;font-family:var(--sans);font-size:14px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+  }
+  button.target:hover{border-color:var(--ink-2)}
+  button.target.active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:4px}
+  .in-unit{position:relative}
+  .in-unit .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);
+    color:var(--ink-2);font-size:13px;pointer-events:none}
+  .in-unit input{padding-right:46px}
+  .in-unit.long input{padding-right:10px}
+  .in-unit.long .unit{position:static;transform:none;display:block;margin-top:3px;font-size:12px}
+
+  /* Leyenda "¿Qué es cada cosa?" */
+  .legend{display:flex;flex-wrap:wrap;gap:8px}
+  button.chip{display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-align:left;
+    font-family:var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:7px 12px 7px 10px;transition:background .12s,border-color .12s}
+  button.chip:hover,button.chip.active{background:#FFF7E4;border-color:var(--accent)}
+  .chip-sym{font-size:17px;min-width:1.5em;text-align:center;color:var(--ink)}
+  button.chip:hover .chip-sym,button.chip.active .chip-sym{color:var(--accent-ink)}
+  .chip-txt{display:flex;flex-direction:column;line-height:1.25}
+  .chip-txt b{font-weight:600;font-size:14px}
+  .chip-txt small{color:var(--ink-2);font-size:12px}
+  .katex .var{transition:color .12s,background .12s;border-radius:4px}
+  .katex .var.on{color:var(--accent-ink);background:#FFF3D6;box-shadow:0 0 0 4px #FFF3D6}
+
+  .calc-row{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button.calc{
+    cursor:pointer;font-family:var(--sans);font-weight:600;font-size:15px;color:#fff;
+    background:var(--ink);border:1px solid var(--ink);border-radius:10px;padding:11px 22px;
+  }
+  button.calc:hover{background:#0e1730}
+  button.calc.secondary{background:var(--panel);color:var(--ink)}
+  button.calc.secondary:hover{background:var(--line-2)}
+  button.calc.ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}
+  button.calc.ghost:hover{background:var(--line-2);color:var(--ink)}
+
+  .example-note{display:none;margin-top:16px;padding:12px 14px;border-left:3px solid var(--accent);
+    background:#FFFBF0;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink);line-height:1.5}
+  .example-note.show{display:block}
+  .example-note b{font-weight:600}
+
+  .result{background:#FFF7E4;border:1px solid var(--accent);border-radius:11px;
+    padding:14px 16px;margin-top:16px;display:none}
+  .result.show{display:block}
+  .result .r-val{font-family:var(--mono);font-weight:700;font-size:26px;color:var(--ink);letter-spacing:-.01em}
+  .result .r-val .u{font-size:16px;color:var(--accent-ink);font-weight:600;margin-left:4px}
+  .result .r-steps{margin-top:8px;color:var(--ink-2);font-size:13.5px;font-family:var(--mono);
+    word-break:break-word}
+  .msg-error{color:var(--danger);font-size:14px;margin-top:12px;display:none}
+  .msg-error.show{display:block}
+
+  .graph-block{margin-top:20px;display:none}
+  .graph-block.show{display:block}
+  .graph-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .graph-head .section-label{margin:0}
+  .graph-head .xsel{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2)}
+  .graph-head select{width:auto;padding:6px 8px;font-size:13px}
+  canvas#plot{width:100%;height:270px;display:block;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+
+  .fs-btn{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 13px}
+  .fs-btn:hover{background:var(--line-2)}
+  .fs-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:820px){ .fs-btn{margin-left:0} }
+
+  footer.site-footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);
+    text-align:center;color:var(--ink-2);font-size:12.5px;line-height:1.6}
+  footer.site-footer p{margin:2px 0}
+  footer.site-footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+  footer.site-footer a:hover{color:var(--ink)}
+
+  /* Teoría */
+  .badge{display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.02em;
+    color:var(--accent-ink);background:#FFF3D6;border:1px solid #F3D07A;border-radius:999px;padding:1px 7px;margin-left:7px;vertical-align:middle}
+  .badge-lg{font-size:12px;padding:2px 9px}
+  .t-body{margin-top:14px}
+  .t-h{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--ink);margin:20px 0 6px}
+  .t-h:first-child{margin-top:4px}
+  .t-p{margin:9px 0;color:var(--ink);font-size:15px}
+  .t-ul{margin:9px 0;padding-left:20px;color:var(--ink);font-size:15px}
+  .t-ul li{margin:5px 0}
+  .t-plate{font-size:clamp(17px,2.6vw,22px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app">
+    <h1>Fórmulas</h1>
+    <p>Buscá la fórmula, cargá los datos y mirá el resultado. Secundaria · Provincia de Buenos Aires.</p>
+    <button class="fs-btn" id="fs-btn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <span id="fs-label">Pantalla completa</span>
+    </button>
+  </header>
+
+  <div class="grid">
+
+    <!-- MAESTRO: navegador -->
+    <nav class="browser card">
+      <div class="filters">
+        <div>
+          <label class="field" for="f-materia">Materia</label>
+          <select id="f-materia"></select>
+        </div>
+        <div>
+          <label class="field" for="f-anio">Año</label>
+          <select id="f-anio"></select>
+        </div>
+      </div>
+      <div class="buscar">
+        <input type="text" id="f-buscar" placeholder="Buscar fórmula…" autocomplete="off" aria-label="Buscar fórmula">
+      </div>
+      <div id="lista"></div>
+    </nav>
+
+    <!-- DETALLE: espacio de trabajo -->
+    <section class="workspace card" id="workspace">
+      <div class="ws-empty" id="ws-empty">
+        <div class="big">ƒ</div>
+        <div>Elegí la fórmula para comenzar.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">
+    <p>Un proyecto de la <a href="https://fundaciondd.org.ar" target="_blank" rel="noopener">Fundación Darío Donolo</a>.</p>
+    <p><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Licencia CC BY-SA 4.0</a>: podés copiarlo, adaptarlo y compartirlo citando la fuente y manteniendo la misma licencia.</p>
+  </footer>
+</div>
+
+<!-- Librerías -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.min.js"></script>
+
+<script>
+/* =========================================================================
+   1) CONTENIDO — el corazón de la app. Agregar una fórmula = agregar un objeto.
+   ---------------------------------------------------------------------------
+   Campos:
+     id        identificador único
+     materia   "Matemática" | "Física" | "Físico-Química" ...
+     anio      número de año (1..6)
+     tema      agrupador dentro de la materia/año
+     nombre    título que ve el alumno
+     latex     la fórmula "linda" (sintaxis KaTeX)
+     variables [{ simbolo (ASCII, se usa en el cálculo), nombre, unidad }]
+     despejes  { simbolo: "expresión que devuelve ese símbolo" }
+               -> se escribe una expresión por cada variable que se pueda calcular
+     graficable true si tiene sentido graficar el resultado vs una variable
+   ========================================================================= */
+const FORMULAS = [
+  // ---------- MATEMÁTICA · 1º año · Números ----------
+  {
+    id:"conjuntos-numericos", materia:"Matemática", anio:1, tema:"Conjuntos numéricos",
+    nombre:"Naturales, enteros y racionales", tipo:"teoria",
+    contenido:[
+      {p:"Los números naturales $\\mathbb{N}_0 = \\{0, 1, 2, 3, \\dots\\}$ sirven para contar y se extienden al infinito positivo."},
+      {p:"Los enteros $\\mathbb{Z}$ agregan los negativos: $\\dots, -3, -2, -1, 0, 1, 2, 3, \\dots$ Se ubican sobre la recta numérica, con el cero en el centro."},
+      {p:"Los racionales $\\mathbb{Q}$ son los que se pueden escribir como una fracción $\\frac{a}{b}$ con $b \\neq 0$ (a es el numerador y b el denominador)."},
+      {latex:"\\mathbb{N}_0 \\subset \\mathbb{Z} \\subset \\mathbb{Q}"}
+    ]
+  },
+  {
+    id:"suma-resta-enteros", materia:"Matemática", anio:1, tema:"Operaciones con enteros",
+    nombre:"Suma y resta de enteros", tipo:"teoria",
+    contenido:[
+      {p:"Si los dos números tienen el mismo signo, se suman sus valores y se conserva el signo:"},
+      {latex:"+a + b = +(a+b) \\qquad -a - b = -(a+b)"},
+      {p:"Si tienen distinto signo, se restan sus valores y el resultado lleva el signo del de mayor valor absoluto:"},
+      {latex:"|b|>|a| \\;\\Rightarrow\\; -(b-a) \\qquad |a|>|b| \\;\\Rightarrow\\; +(a-b)"}
+    ]
+  },
+  {
+    id:"regla-signos", materia:"Matemática", anio:1, tema:"Operaciones con enteros",
+    nombre:"Regla de los signos (× y ÷)", tipo:"teoria",
+    contenido:[
+      {p:"Al multiplicar o dividir dos enteros: signos iguales dan positivo y signos distintos dan negativo."},
+      {latex:"(+)\\cdot(+)=+ \\qquad (-)\\cdot(-)=+"},
+      {latex:"(+)\\cdot(-)=- \\qquad (-)\\cdot(+)=-"}
+    ]
+  },
+  {
+    id:"valor-absoluto-teoria", materia:"Matemática", anio:1, tema:"Valor absoluto",
+    nombre:"Qué es el valor absoluto", tipo:"teoria",
+    contenido:[
+      {p:"El valor absoluto (o módulo) de un número es su distancia al cero en la recta numérica. Por eso siempre es positivo o cero."},
+      {p:"Se escribe entre barras. Por ejemplo:"},
+      {latex:"|-3| = 3 \\qquad |5| = 5"}
+    ]
+  },
+  {
+    id:"valor-absoluto", materia:"Matemática", anio:1, tema:"Valor absoluto",
+    nombre:"Calcular el valor absoluto", latex:"r = |x|",
+    variables:[
+      {simbolo:"r", nombre:"Valor absoluto", unidad:"", desc:"Distancia del número al cero; nunca es negativo"},
+      {simbolo:"x", nombre:"Número", unidad:"", desc:"Puede ser positivo o negativo"}
+    ],
+    despejes:{ r:"abs(x)" },
+    graficable:true, ejeX:"x",
+    ejemplo:{ target:"r", valores:{x:-3},
+      texto:"|−3| = 3: el −3 está a 3 unidades del cero. En el gráfico, la función forma una V con vértice en el origen." }
+  },
+  {
+    id:"clasificacion-fracciones", materia:"Matemática", anio:1, tema:"Fracciones",
+    nombre:"Clasificación de fracciones", tipo:"teoria",
+    contenido:[
+      {p:"En una fracción $\\frac{a}{b}$, a es el numerador y b el denominador ($b \\neq 0$)."},
+      {ul:[
+        "Propia: el numerador es menor que el denominador ($a < b$). Vale menos que 1.",
+        "Impropia: el numerador es mayor que el denominador ($a > b$). Vale más que 1 y puede escribirse como número mixto.",
+        "Aparente: el numerador es múltiplo del denominador, así que equivale a un número entero (por ejemplo $\\frac{6}{3} = 2$)."
+      ]}
+    ]
+  },
+  {
+    id:"mixto-a-impropia", materia:"Matemática", anio:1, tema:"Fracciones",
+    nombre:"Número mixto a fracción impropia", latex:"c\\,\\dfrac{a}{b} = \\dfrac{b \\cdot c + a}{b}",
+    variables:[
+      {simbolo:"N", nombre:"Numerador de la impropia", unidad:"", tex:"b \\cdot c + a", desc:"Lo que queda arriba en la fracción impropia (el denominador no cambia)"},
+      {simbolo:"c", nombre:"Parte entera", unidad:"", desc:"El número entero del mixto"},
+      {simbolo:"a", nombre:"Numerador", unidad:"", desc:"Numerador de la parte fraccionaria"},
+      {simbolo:"b", nombre:"Denominador", unidad:"", desc:"Denominador de la parte fraccionaria"}
+    ],
+    despejes:{ N:"b*c + a" },
+    graficable:false,
+    ejemplo:{ target:"N", valores:{c:2, a:3, b:4},
+      texto:"2 ¾ se convierte en 11/4: se multiplica 4 · 2 = 8, se suma 3 y queda 11 arriba; el denominador 4 se mantiene." }
+  },
+
+  // ---------- MATEMÁTICA ----------
+  {
+    id:"pitagoras", materia:"Matemática", anio:2, tema:"Geometría",
+    nombre:"Teorema de Pitágoras", latex:"c = \\sqrt{a^{2}+b^{2}}",
+    variables:[
+      {simbolo:"c", nombre:"Hipotenusa", unidad:"", desc:"El lado más largo, opuesto al ángulo recto"},
+      {simbolo:"a", nombre:"Cateto a", unidad:"", desc:"Uno de los lados que forman el ángulo recto"},
+      {simbolo:"b", nombre:"Cateto b", unidad:"", desc:"El otro lado que forma el ángulo recto"},
+    ],
+    despejes:{ c:"sqrt(a^2 + b^2)", a:"sqrt(c^2 - b^2)", b:"sqrt(c^2 - a^2)" },
+    graficable:false,
+    ejemplo:{ target:"c", valores:{a:3, b:4},
+      texto:"Un triángulo rectángulo con catetos de 3 y 4 tiene hipotenusa 5, porque √(9 + 16) = √25 = 5." }
+  },
+  {
+    id:"area-circulo", materia:"Matemática", anio:1, tema:"Geometría",
+    nombre:"Área del círculo", latex:"A = \\pi \\, r^{2}",
+    variables:[
+      {simbolo:"A", nombre:"Área", unidad:"m²", desc:"Superficie que ocupa el círculo"},
+      {simbolo:"r", nombre:"Radio", unidad:"m", desc:"Distancia del centro al borde"},
+    ],
+    despejes:{ A:"pi * r^2", r:"sqrt(A / pi)" },
+    graficable:true, ejeX:"r",
+    ejemplo:{ target:"A", valores:{r:2},
+      texto:"Un círculo de radio 2 tiene área π · 2² ≈ 12,57. El gráfico muestra que el área crece con el cuadrado del radio." }
+  },
+  {
+    id:"perimetro-circulo", materia:"Matemática", anio:1, tema:"Geometría",
+    nombre:"Perímetro de la circunferencia", latex:"P = 2 \\, \\pi \\, r",
+    variables:[
+      {simbolo:"P", nombre:"Perímetro", unidad:"m", desc:"Cuánto mide la vuelta completa"},
+      {simbolo:"r", nombre:"Radio", unidad:"m", desc:"Distancia del centro al borde"},
+    ],
+    despejes:{ P:"2 * pi * r", r:"P / (2 * pi)" },
+    graficable:true, ejeX:"r",
+    ejemplo:{ target:"P", valores:{r:2},
+      texto:"Una circunferencia de radio 2 m mide 2 · π · 2 ≈ 12,57 m. El perímetro es proporcional al radio: el gráfico es una recta." }
+  },
+  // ---------- MATEMÁTICA · Funciones (lineal 2º, cuadrática 3º) ----------
+  {
+    id:"recta-ecuacion", materia:"Matemática", anio:2, tema:"Función lineal",
+    nombre:"Ecuación de la recta", tipo:"teoria",
+    contenido:[
+      {p:"La función lineal se escribe $y = m\\,x + b$, con $m$ y $b$ números reales. $m$ es la pendiente y $b$ la ordenada al origen (donde la recta corta al eje y)."},
+      {latex:"y = m\\,x + b"},
+      {h:"Inclinación"},
+      {ul:[
+        "Si $m > 0$, la recta es creciente.",
+        "Si $m < 0$, la recta es decreciente.",
+        "Si $m = 0$, la recta es constante (horizontal)."
+      ]},
+      {p:"La raíz es el valor de $x$ donde la recta corta al eje x, es decir donde $y = 0$:"},
+      {latex:"x = \\dfrac{-b}{m}"}
+    ]
+  },
+  {
+    id:"funcion-lineal", materia:"Matemática", anio:2, tema:"Función lineal",
+    nombre:"Función lineal", latex:"y = m \\, x + b",
+    variables:[
+      {simbolo:"y", nombre:"Valor de y", unidad:"", desc:"Variable dependiente: su valor depende de x"},
+      {simbolo:"x", nombre:"Valor de x", unidad:"", desc:"Variable independiente: el valor que elegís"},
+      {simbolo:"m", nombre:"Pendiente", unidad:"", desc:"Cuánto sube o baja la recta por cada unidad de x"},
+      {simbolo:"b", nombre:"Ordenada al origen", unidad:"", desc:"Donde la recta corta al eje y (en x = 0)"},
+    ],
+    despejes:{ y:"m*x + b", m:"(y - b)/x", x:"(y - b)/m", b:"y - m*x" },
+    graficable:true, ejeX:"x",
+    ejemplo:{ target:"y", valores:{m:2, b:1, x:3},
+      texto:"La recta y = 2x + 1. En x = 3 la función vale y = 7. La pendiente 2 indica que por cada unidad que avanza x, y sube 2; y la recta corta al eje y en 1." }
+  },
+  {
+    id:"raiz-lineal", materia:"Matemática", anio:2, tema:"Función lineal",
+    nombre:"Raíz de la función lineal", latex:"x = \\dfrac{-b}{m}",
+    variables:[
+      {simbolo:"x", nombre:"Raíz", unidad:"", desc:"Donde la recta corta al eje x (ahí y = 0)"},
+      {simbolo:"b", nombre:"Ordenada al origen", unidad:"", desc:"Donde la recta corta al eje y"},
+      {simbolo:"m", nombre:"Pendiente", unidad:"", desc:"Inclinación de la recta"},
+    ],
+    despejes:{ x:"-b/m", b:"-x*m", m:"-b/x" },
+    graficable:false,
+    ejemplo:{ target:"x", valores:{b:-4, m:2},
+      texto:"La recta y = 2x − 4 corta al eje x en x = 2, porque −(−4)/2 = 2. Si reemplazás x = 2 en la recta, da y = 0." }
+  },
+  {
+    id:"recta-otras-formas", materia:"Matemática", anio:4, tema:"Función lineal",
+    nombre:"Otras formas de la recta", tipo:"teoria",
+    contenido:[
+      {h:"Ecuación vectorial"},
+      {p:"Se define con un punto $P = (P_x; P_y)$ por el que pasa la recta y un vector director $\\vec{v} = (v_x; v_y)$ que indica su dirección:"},
+      {latex:"(x; y) = (P_x; P_y) + t\\,(v_x; v_y)"},
+      {h:"Ecuación implícita"},
+      {latex:"A\\,x + B\\,y + C = 0"},
+      {p:"En esta forma, un vector director de la recta es $\\vec{v} = (-B; A)$."}
+    ]
+  },
+  {
+    id:"parabola-ecuacion", materia:"Matemática", anio:3, tema:"Función cuadrática",
+    nombre:"Ecuación de la parábola", tipo:"teoria",
+    contenido:[
+      {p:"La función cuadrática (polinómica de grado 2) se escribe:"},
+      {latex:"f(x) = a\\,x^2 + b\\,x + c \\qquad a \\neq 0"},
+      {ul:[
+        "Si $a > 0$, las ramas van hacia arriba (parábola positiva).",
+        "Si $a < 0$, las ramas van hacia abajo (parábola negativa)."
+      ]},
+      {p:"La ordenada al origen es $y = c$: es donde la parábola corta al eje y."},
+      {h:"Vértice y eje de simetría"},
+      {p:"El vértice $V = (x_v; y_v)$ es el punto más bajo (si $a > 0$) o más alto (si $a < 0$):"},
+      {latex:"x_v = \\dfrac{-b}{2a} \\qquad y_v = f(x_v)"},
+      {p:"El eje de simetría es la recta vertical que pasa por el vértice: $x = x_v$."}
+    ]
+  },
+  {
+    id:"cuadratica-valor", materia:"Matemática", anio:3, tema:"Función cuadrática",
+    nombre:"Valor de la función cuadrática", latex:"f(x) = a\\,x^2 + b\\,x + c",
+    variables:[
+      {simbolo:"y", nombre:"f(x)", unidad:"", tex:"f(x)", desc:"Variable dependiente: el valor de la función"},
+      {simbolo:"x", nombre:"Valor de x", unidad:"", desc:"Variable independiente"},
+      {simbolo:"a", nombre:"Coeficiente a", unidad:"", desc:"Acompaña a x²; su signo dice hacia dónde abren las ramas"},
+      {simbolo:"b", nombre:"Coeficiente b", unidad:"", desc:"Acompaña a x"},
+      {simbolo:"c", nombre:"Coeficiente c", unidad:"", desc:"Término independiente: donde corta al eje y"},
+    ],
+    despejes:{ y:"a*x^2 + b*x + c" },
+    graficable:true, ejeX:"x",
+    ejemplo:{ target:"y", valores:{a:1, b:-2, c:-3, x:1},
+      texto:"La parábola f(x) = x² − 2x − 3. En x = 1 vale −4, que es justamente su vértice (el punto más bajo, porque a > 0). Corta al eje y en −3." }
+  },
+  {
+    id:"discriminante", materia:"Matemática", anio:3, tema:"Función cuadrática",
+    nombre:"Discriminante", latex:"\\Delta = b^2 - 4\\,a\\,c",
+    variables:[
+      {simbolo:"D", nombre:"Discriminante", unidad:"", tex:"\\Delta", desc:"Su signo dice cuántas raíces reales hay"},
+      {simbolo:"a", nombre:"Coeficiente a", unidad:"", desc:"Acompaña a x²"},
+      {simbolo:"b", nombre:"Coeficiente b", unidad:"", desc:"Acompaña a x"},
+      {simbolo:"c", nombre:"Coeficiente c", unidad:"", desc:"Término independiente"},
+    ],
+    despejes:{ D:"b^2 - 4*a*c" },
+    graficable:false,
+    ejemplo:{ target:"D", valores:{a:1, b:-2, c:-3},
+      texto:"Para x² − 2x − 3: Δ = (−2)² − 4 · 1 · (−3) = 4 + 12 = 16. Como Δ > 0, la parábola tiene dos raíces reales." }
+  },
+  {
+    id:"discriminante-raices", materia:"Matemática", anio:3, tema:"Función cuadrática",
+    nombre:"Discriminante y tipo de raíces", tipo:"teoria",
+    contenido:[
+      {p:"El discriminante $\\Delta = b^2 - 4ac$ (lo que queda dentro de la raíz en la fórmula resolvente) dice cuántas raíces reales tiene la parábola:"},
+      {ul:[
+        "Si $\\Delta > 0$: dos raíces reales distintas, $x_1$ y $x_2$.",
+        "Si $\\Delta = 0$: una sola raíz (doble), $x_1 = x_2$.",
+        "Si $\\Delta < 0$: no hay raíces reales (son imaginarias); la parábola no corta al eje x."
+      ]}
+    ]
+  },
+  {
+    id:"raices-cuadratica", materia:"Matemática", anio:3, tema:"Función cuadrática",
+    nombre:"Raíces (fórmula resolvente)", latex:"x_{1,2} = \\dfrac{-b \\pm \\sqrt{b^2 - 4\\,a\\,c}}{2a}",
+    variables:[
+      {simbolo:"x1", nombre:"Raíz x₁", unidad:"", tex:"x_{1,2}", desc:"Se obtiene con el signo + de la fórmula"},
+      {simbolo:"x2", nombre:"Raíz x₂", unidad:"", tex:"x_{1,2}", desc:"Se obtiene con el signo − de la fórmula"},
+      {simbolo:"a", nombre:"Coeficiente a", unidad:"", desc:"Acompaña a x²"},
+      {simbolo:"b", nombre:"Coeficiente b", unidad:"", desc:"Acompaña a x"},
+      {simbolo:"c", nombre:"Coeficiente c", unidad:"", desc:"Término independiente"},
+    ],
+    despejes:{ x1:"(-b + sqrt(b^2 - 4*a*c))/(2*a)", x2:"(-b - sqrt(b^2 - 4*a*c))/(2*a)" },
+    graficable:false,
+    ejemplo:{ target:"x1", valores:{a:1, b:-2, c:-3},
+      texto:"Para x² − 2x − 3: x₁ = (2 + √16)/2 = 3 y x₂ = (2 − √16)/2 = −1. Son los puntos donde la parábola corta al eje x." }
+  },
+  {
+    id:"vertice-cuadratica", materia:"Matemática", anio:3, tema:"Función cuadrática",
+    nombre:"Vértice de la parábola", latex:"x_v = \\dfrac{-b}{2a} \\qquad y_v = f(x_v)",
+    variables:[
+      {simbolo:"xv", nombre:"x del vértice", unidad:"", tex:"x_v", desc:"También es el eje de simetría de la parábola"},
+      {simbolo:"yv", nombre:"y del vértice", unidad:"", tex:"y_v", desc:"El valor máximo o mínimo de la función"},
+      {simbolo:"a", nombre:"Coeficiente a", unidad:"", desc:"Acompaña a x²"},
+      {simbolo:"b", nombre:"Coeficiente b", unidad:"", desc:"Acompaña a x"},
+      {simbolo:"c", nombre:"Coeficiente c", unidad:"", desc:"Término independiente (solo hace falta para y del vértice)"},
+    ],
+    despejes:{ xv:"-b/(2*a)", yv:"c - b^2/(4*a)" },
+    graficable:false,
+    ejemplo:{ target:"xv", valores:{a:1, b:-2, c:-3},
+      texto:"Para x² − 2x − 3: x del vértice = −(−2)/(2 · 1) = 1. Reemplazando, y del vértice = −4. El vértice es V = (1; −4)." }
+  },
+  {
+    id:"parabola-formas", materia:"Matemática", anio:3, tema:"Función cuadrática",
+    nombre:"Formas de escribir la parábola", tipo:"teoria",
+    contenido:[
+      {h:"Polinómica"},
+      {latex:"f(x) = a\\,x^2 + b\\,x + c"},
+      {h:"Factorizada"},
+      {p:"Usa las raíces $x_1$ y $x_2$:"},
+      {latex:"f(x) = a\\,(x - x_1)(x - x_2)"},
+      {h:"Canónica"},
+      {p:"Usa el vértice $V = (x_v; y_v)$:"},
+      {latex:"f(x) = a\\,(x - x_v)^2 + y_v"}
+    ]
+  },
+
+  // ---------- FÍSICA ----------
+  {
+    id:"mru", materia:"Física", anio:4, tema:"Cinemática",
+    nombre:"Velocidad media (MRU)", latex:"v_m = \\dfrac{\\Delta x}{\\Delta t}",
+    variables:[
+      {simbolo:"vm", nombre:"Velocidad media", unidad:"m/s", tex:"v_m", desc:"En el MRU es constante"},
+      {simbolo:"Dx", nombre:"Desplazamiento", unidad:"m", tex:"\\Delta x", desc:"Cambio de posición (final menos inicial)"},
+      {simbolo:"Dt", nombre:"Tiempo", unidad:"s", tex:"\\Delta t", desc:"Intervalo de tiempo transcurrido"},
+    ],
+    despejes:{ vm:"Dx / Dt", Dx:"vm * Dt", Dt:"Dx / vm" },
+    graficable:true, ejeX:"Dt",
+    ejemplo:{ target:"Dx", valores:{vm:5, Dt:20},
+      texto:"Un ciclista a 5 m/s durante 20 s recorre 100 m. El gráfico de desplazamiento en función del tiempo es una recta: a velocidad constante, la distancia crece parejo." }
+  },
+  {
+    id:"mruv-vf", materia:"Física", anio:4, tema:"Cinemática",
+    nombre:"Velocidad final (MRUV)", latex:"v_f = v_i + a \\, t",
+    variables:[
+      {simbolo:"vf", nombre:"Velocidad final", unidad:"m/s", tex:"v_f", desc:"Velocidad al terminar el intervalo"},
+      {simbolo:"vi", nombre:"Velocidad inicial", unidad:"m/s", tex:"v_i", desc:"Velocidad al empezar"},
+      {simbolo:"a",  nombre:"Aceleración", unidad:"m/s²", desc:"Cuánto cambia la velocidad por segundo"},
+      {simbolo:"t",  nombre:"Tiempo", unidad:"s", desc:"Duración del intervalo"},
+    ],
+    despejes:{ vf:"vi + a*t", vi:"vf - a*t", a:"(vf - vi)/t", t:"(vf - vi)/a" },
+    graficable:true, ejeX:"t",
+    ejemplo:{ target:"vf", valores:{vi:0, a:2, t:5},
+      texto:"Un auto parte del reposo (0 m/s) y acelera a 2 m/s² durante 5 s: llega a 10 m/s. El gráfico de velocidad en función del tiempo es una recta con pendiente igual a la aceleración." }
+  },
+  {
+    id:"newton-2", materia:"Física", anio:4, tema:"Dinámica",
+    nombre:"Segunda ley de Newton", latex:"F = m \\, a",
+    variables:[
+      {simbolo:"F", nombre:"Fuerza", unidad:"N", desc:"Fuerza neta aplicada al cuerpo"},
+      {simbolo:"m", nombre:"Masa", unidad:"kg", desc:"Cantidad de materia del cuerpo"},
+      {simbolo:"a", nombre:"Aceleración", unidad:"m/s²", desc:"Cambio de velocidad que produce la fuerza"},
+    ],
+    despejes:{ F:"m*a", m:"F/a", a:"F/m" },
+    graficable:true, ejeX:"a",
+    ejemplo:{ target:"F", valores:{m:10, a:2},
+      texto:"Para acelerar un carrito de 10 kg a 2 m/s² hace falta una fuerza de 20 N. A masa fija, fuerza y aceleración son proporcionales." }
+  },
+  {
+    id:"energia-cinetica", materia:"Física", anio:4, tema:"Energía",
+    nombre:"Energía cinética", latex:"E_c = \\tfrac{1}{2} \\, m \\, v^{2}",
+    variables:[
+      {simbolo:"Ec", nombre:"Energía cinética", unidad:"J", tex:"E_c", desc:"Energía que tiene un cuerpo por estar en movimiento"},
+      {simbolo:"m",  nombre:"Masa", unidad:"kg", desc:"Masa del cuerpo"},
+      {simbolo:"v",  nombre:"Velocidad", unidad:"m/s", desc:"Va al cuadrado: al doble de velocidad, cuatro veces la energía"},
+    ],
+    despejes:{ Ec:"0.5*m*v^2", m:"2*Ec/v^2", v:"sqrt(2*Ec/m)" },
+    graficable:true, ejeX:"v",
+    ejemplo:{ target:"Ec", valores:{m:2, v:3},
+      texto:"Una pelota de 2 kg a 3 m/s tiene ½ · 2 · 3² = 9 J. El gráfico es una parábola: la energía crece con el cuadrado de la velocidad." }
+  },
+
+  // ---------- FÍSICO-QUÍMICA ----------
+  {
+    id:"densidad", materia:"Ciencias Naturales", anio:1, tema:"Materia",
+    nombre:"Densidad", latex:"\\rho = \\dfrac{m}{V}",
+    variables:[
+      {simbolo:"rho", nombre:"Densidad", unidad:"g/cm³", tex:"\\rho", desc:"Cuánta masa hay por unidad de volumen"},
+      {simbolo:"m",   nombre:"Masa", unidad:"g", desc:"Masa del cuerpo"},
+      {simbolo:"V",   nombre:"Volumen", unidad:"cm³", desc:"Espacio que ocupa"},
+    ],
+    despejes:{ rho:"m/V", m:"rho*V", V:"m/rho" },
+    graficable:true, ejeX:"V",
+    ejemplo:{ target:"rho", valores:{m:27, V:10},
+      texto:"Un trozo de aluminio de 27 g que ocupa 10 cm³ tiene densidad 2,7 g/cm³. La densidad es propia de cada material: no depende del tamaño de la muestra." }
+  },
+  {
+    id:"ohm", materia:"Fisicoquímica", anio:3, tema:"Electricidad",
+    nombre:"Ley de Ohm", latex:"V = I \\, R",
+    variables:[
+      {simbolo:"V", nombre:"Tensión", unidad:"V", desc:"Diferencia de potencial entre los extremos"},
+      {simbolo:"I", nombre:"Corriente", unidad:"A", desc:"Intensidad que circula por el circuito"},
+      {simbolo:"R", nombre:"Resistencia", unidad:"Ω", desc:"Oposición al paso de la corriente"},
+    ],
+    despejes:{ V:"I*R", I:"V/R", R:"V/I" },
+    graficable:true, ejeX:"I",
+    ejemplo:{ target:"V", valores:{I:2, R:5},
+      texto:"Si por una resistencia de 5 Ω circulan 2 A, la tensión es 10 V. A resistencia fija, tensión y corriente son proporcionales: el gráfico es una recta." }
+  },
+
+  // =====================================================================
+  //  COMPENDIO DGCyE — fórmulas por año (n.º del compendio entre paréntesis)
+  // =====================================================================
+
+  // ---------- 1º año · Matemática ----------
+  { // (1)
+    id:"regla-de-tres", materia:"Matemática", anio:1, tema:"Proporcionalidad",
+    nombre:"Regla de tres simple", latex:"x = \\dfrac{b \\cdot c}{a}",
+    variables:[
+      {simbolo:"x", nombre:"Valor buscado", unidad:"", desc:"Lo que corresponde a c"},
+      {simbolo:"a", nombre:"Primera cantidad", unidad:"", desc:"Cantidad conocida"},
+      {simbolo:"b", nombre:"Lo que corresponde a a", unidad:"", desc:"Valor asociado a la primera cantidad"},
+      {simbolo:"c", nombre:"Segunda cantidad", unidad:"", desc:"Cantidad de la que querés saber su valor"},
+    ],
+    despejes:{ x:"b*c/a", a:"b*c/x", b:"a*x/c", c:"a*x/b" },
+    graficable:true, ejeX:"c",
+    ejemplo:{ target:"x", valores:{a:4, b:10, c:6},
+      texto:"Si 4 alfajores cuestan $10, 6 alfajores cuestan x = 10 · 6 / 4 = $15. Es proporcionalidad directa: al doble de cantidad, el doble de precio." }
+  },
+  { // (2)
+    id:"porcentaje", materia:"Matemática", anio:1, tema:"Proporcionalidad",
+    nombre:"Porcentaje", latex:"P = \\dfrac{C \\cdot p}{100}",
+    variables:[
+      {simbolo:"P", nombre:"Parte", unidad:"", desc:"El resultado: el p % de C"},
+      {simbolo:"C", nombre:"Cantidad base", unidad:"", desc:"El total sobre el que se calcula"},
+      {simbolo:"p", nombre:"Tasa", unidad:"%", desc:"El porcentaje"},
+    ],
+    despejes:{ P:"C*p/100", C:"100*P/p", p:"100*P/C" },
+    graficable:true, ejeX:"p",
+    ejemplo:{ target:"P", valores:{C:250, p:20},
+      texto:"El 20 % de 250 es 250 · 20 / 100 = 50. Un descuento del 20 % sobre $250 son $50." }
+  },
+  { // (3)
+    id:"area-triangulo", materia:"Matemática", anio:1, tema:"Geometría",
+    nombre:"Área del triángulo", latex:"A = \\dfrac{b \\cdot h}{2}",
+    variables:[
+      {simbolo:"A", nombre:"Área", unidad:"m²", desc:"Superficie del triángulo"},
+      {simbolo:"b", nombre:"Base", unidad:"m", desc:"Uno de los lados"},
+      {simbolo:"h", nombre:"Altura", unidad:"m", desc:"Distancia perpendicular de la base al vértice opuesto"},
+    ],
+    despejes:{ A:"b*h/2", b:"2*A/h", h:"2*A/b" },
+    graficable:true, ejeX:"h",
+    ejemplo:{ target:"A", valores:{b:10, h:4},
+      texto:"Un triángulo de base 10 m y altura 4 m tiene área 10 · 4 / 2 = 20 m²: la mitad del rectángulo de 10 × 4." }
+  },
+  { // (6)
+    id:"laplace", materia:"Matemática", anio:1, tema:"Probabilidad",
+    nombre:"Regla de Laplace", latex:"P(E) = \\dfrac{n_{fav}}{N_{tot}}",
+    variables:[
+      {simbolo:"P", nombre:"Probabilidad", unidad:"", tex:"P(E)", desc:"Número entre 0 (imposible) y 1 (seguro)"},
+      {simbolo:"f", nombre:"Casos favorables", unidad:"", tex:"n_{fav}", desc:"Resultados que cumplen lo que buscás"},
+      {simbolo:"N", nombre:"Casos totales", unidad:"", tex:"N_{tot}", desc:"Todos los resultados posibles, igualmente probables"},
+    ],
+    despejes:{ P:"f/N", f:"P*N", N:"f/P" },
+    graficable:false,
+    ejemplo:{ target:"P", valores:{f:1, N:6},
+      texto:"Al tirar un dado, la probabilidad de sacar un 5 es 1/6 ≈ 0,1667 (un caso favorable sobre seis posibles)." }
+  },
+
+  // ---------- 1º año · Ciencias Naturales ----------
+  { // (8)
+    id:"peso", materia:"Ciencias Naturales", anio:1, tema:"Fuerzas",
+    nombre:"Fuerza peso", latex:"P = m \\cdot g",
+    variables:[
+      {simbolo:"P", nombre:"Peso", unidad:"N", desc:"Fuerza con que la Tierra atrae al cuerpo"},
+      {simbolo:"m", nombre:"Masa", unidad:"kg", desc:"Cantidad de materia; no cambia de lugar en lugar"},
+      {simbolo:"g", nombre:"Gravedad", unidad:"m/s²", defecto:"9,8", desc:"Aceleración de la gravedad; en la Tierra ≈ 9,8"},
+    ],
+    despejes:{ P:"m*g", m:"P/g", g:"P/m" },
+    graficable:true, ejeX:"m",
+    ejemplo:{ target:"P", valores:{m:50},
+      texto:"Una persona de 50 kg pesa 50 · 9,8 = 490 N. Masa y peso no son lo mismo: en la Luna (g ≈ 1,6) pesaría 80 N con la misma masa." }
+  },
+  { // (9)
+    id:"masa-solucion", materia:"Ciencias Naturales", anio:1, tema:"Soluciones",
+    nombre:"Masa de una solución", latex:"m_{sc} = m_{st} + m_{sv}",
+    variables:[
+      {simbolo:"msc", nombre:"Masa de solución", unidad:"g", tex:"m_{sc}", desc:"La mezcla completa"},
+      {simbolo:"mst", nombre:"Masa de soluto", unidad:"g", tex:"m_{st}", desc:"Lo que se disuelve (por ejemplo, sal)"},
+      {simbolo:"msv", nombre:"Masa de solvente", unidad:"g", tex:"m_{sv}", desc:"Lo que disuelve (por ejemplo, agua)"},
+    ],
+    despejes:{ msc:"mst + msv", mst:"msc - msv", msv:"msc - mst" },
+    graficable:false,
+    ejemplo:{ target:"msc", valores:{mst:20, msv:180},
+      texto:"20 g de sal en 180 g de agua dan 200 g de solución: la masa se conserva, nada se pierde al disolver." }
+  },
+  { // (10)
+    id:"variacion-temperatura", materia:"Ciencias Naturales", anio:1, tema:"Calor y temperatura",
+    nombre:"Variación de temperatura", latex:"\\Delta T = T_f - T_i",
+    variables:[
+      {simbolo:"DT", nombre:"Variación", unidad:"°C", tex:"\\Delta T", desc:"Positiva si se calentó, negativa si se enfrió"},
+      {simbolo:"Tf", nombre:"Temperatura final", unidad:"°C", tex:"T_f"},
+      {simbolo:"Ti", nombre:"Temperatura inicial", unidad:"°C", tex:"T_i"},
+    ],
+    despejes:{ DT:"Tf - Ti", Tf:"Ti + DT", Ti:"Tf - DT" },
+    graficable:false,
+    ejemplo:{ target:"DT", valores:{Tf:80, Ti:20},
+      texto:"Agua que pasa de 20 °C a 80 °C tuvo una variación de 60 °C. Si se enfriara de 80 a 20, ΔT sería −60 °C." }
+  },
+
+  // ---------- 2º año · Matemática ----------
+  { // (12)
+    id:"pendiente-dos-puntos", materia:"Matemática", anio:2, tema:"Función lineal",
+    nombre:"Pendiente a partir de dos puntos", latex:"m = \\dfrac{y_2 - y_1}{x_2 - x_1}",
+    variables:[
+      {simbolo:"m", nombre:"Pendiente", unidad:"", desc:"Cuánto cambia y por cada unidad de x"},
+      {simbolo:"x1", nombre:"x del primer punto", unidad:"", tex:"x_1"},
+      {simbolo:"y1", nombre:"y del primer punto", unidad:"", tex:"y_1"},
+      {simbolo:"x2", nombre:"x del segundo punto", unidad:"", tex:"x_2"},
+      {simbolo:"y2", nombre:"y del segundo punto", unidad:"", tex:"y_2"},
+    ],
+    despejes:{ m:"(y2 - y1)/(x2 - x1)", y2:"y1 + m*(x2 - x1)", y1:"y2 - m*(x2 - x1)", x2:"x1 + (y2 - y1)/m", x1:"x2 - (y2 - y1)/m" },
+    graficable:false,
+    ejemplo:{ target:"m", valores:{x1:1, y1:2, x2:3, y2:8},
+      texto:"La recta que pasa por (1; 2) y (3; 8) tiene pendiente (8 − 2)/(3 − 1) = 6/2 = 3: sube 3 por cada unidad de x." }
+  },
+  { // (14)
+    id:"cuadrado-binomio", materia:"Matemática", anio:2, tema:"Expresiones algebraicas",
+    nombre:"Cuadrado de un binomio", tipo:"teoria",
+    contenido:[
+      {p:"Al elevar un binomio al cuadrado se obtiene un trinomio cuadrado perfecto: el cuadrado del primero, más (o menos) el doble producto, más el cuadrado del segundo."},
+      {latex:"(a + b)^2 = a^2 + 2ab + b^2"},
+      {latex:"(a - b)^2 = a^2 - 2ab + b^2"},
+      {p:"Error típico: $(a+b)^2$ no es $a^2 + b^2$. Falta el término $2ab$. Ejemplo: $(x+3)^2 = x^2 + 6x + 9$."}
+    ]
+  },
+  { // (15)
+    id:"diferencia-cuadrados", materia:"Matemática", anio:2, tema:"Expresiones algebraicas",
+    nombre:"Diferencia de cuadrados", tipo:"teoria",
+    contenido:[
+      {p:"Una diferencia de dos cuadrados se factoriza como el producto de la suma por la diferencia de sus bases:"},
+      {latex:"a^2 - b^2 = (a - b)(a + b)"},
+      {p:"Sirve para factorizar y para simplificar. Ejemplo: $x^2 - 9 = (x - 3)(x + 3)$. También al revés: $(x-5)(x+5) = x^2 - 25$."}
+    ]
+  },
+  { // (16)
+    id:"volumen-cilindro", materia:"Matemática", anio:2, tema:"Geometría",
+    nombre:"Volumen del cilindro", latex:"V = \\pi \\, r^2 \\, h",
+    variables:[
+      {simbolo:"V", nombre:"Volumen", unidad:"m³", desc:"Espacio que ocupa el cilindro"},
+      {simbolo:"r", nombre:"Radio de la base", unidad:"m"},
+      {simbolo:"h", nombre:"Altura", unidad:"m"},
+    ],
+    despejes:{ V:"pi*r^2*h", h:"V/(pi*r^2)", r:"sqrt(V/(pi*h))" },
+    graficable:true, ejeX:"h",
+    ejemplo:{ target:"V", valores:{r:2, h:5},
+      texto:"Un tanque cilíndrico de radio 2 m y altura 5 m tiene volumen π · 2² · 5 ≈ 62,83 m³: el área de la base por la altura." }
+  },
+
+  // ---------- 2º año · Fisicoquímica ----------
+  { // (17)
+    id:"pct-masa-masa", materia:"Fisicoquímica", anio:2, tema:"Concentración de soluciones",
+    nombre:"% masa en masa (% m/m)", latex:"\\%\\,m/m = \\dfrac{m_{st}}{m_{sc}} \\cdot 100",
+    variables:[
+      {simbolo:"pmm", nombre:"% m/m", unidad:"%", tex:"\\%\\,m/m", desc:"Gramos de soluto por cada 100 g de solución"},
+      {simbolo:"mst", nombre:"Masa de soluto", unidad:"g", tex:"m_{st}"},
+      {simbolo:"msc", nombre:"Masa de solución", unidad:"g", tex:"m_{sc}", desc:"Soluto + solvente"},
+    ],
+    despejes:{ pmm:"mst/msc*100", mst:"pmm*msc/100", msc:"mst*100/pmm" },
+    graficable:false,
+    ejemplo:{ target:"pmm", valores:{mst:20, msc:200},
+      texto:"20 g de sal en 200 g de solución: 20/200 · 100 = 10 % m/m. Hay 10 g de sal por cada 100 g de solución." }
+  },
+  { // (18)
+    id:"pct-masa-volumen", materia:"Fisicoquímica", anio:2, tema:"Concentración de soluciones",
+    nombre:"% masa en volumen (% m/v)", latex:"\\%\\,m/v = \\dfrac{m_{st}}{V_{sc}} \\cdot 100",
+    variables:[
+      {simbolo:"pmv", nombre:"% m/v", unidad:"%", tex:"\\%\\,m/v", desc:"Gramos de soluto por cada 100 mL de solución"},
+      {simbolo:"mst", nombre:"Masa de soluto", unidad:"g", tex:"m_{st}"},
+      {simbolo:"Vsc", nombre:"Volumen de solución", unidad:"mL", tex:"V_{sc}"},
+    ],
+    despejes:{ pmv:"mst/Vsc*100", mst:"pmv*Vsc/100", Vsc:"mst*100/pmv" },
+    graficable:false,
+    ejemplo:{ target:"pmv", valores:{mst:5, Vsc:100},
+      texto:"5 g de azúcar en 100 mL de solución: 5 % m/v. Es la forma habitual de expresar concentraciones de sueros y jarabes." }
+  },
+  { // (19)
+    id:"pct-volumen-volumen", materia:"Fisicoquímica", anio:2, tema:"Concentración de soluciones",
+    nombre:"% volumen en volumen (% v/v)", latex:"\\%\\,v/v = \\dfrac{V_{st}}{V_{sc}} \\cdot 100",
+    variables:[
+      {simbolo:"pvv", nombre:"% v/v", unidad:"%", tex:"\\%\\,v/v", desc:"Mililitros de soluto por cada 100 mL de solución"},
+      {simbolo:"Vst", nombre:"Volumen de soluto", unidad:"mL", tex:"V_{st}"},
+      {simbolo:"Vsc", nombre:"Volumen de solución", unidad:"mL", tex:"V_{sc}"},
+    ],
+    despejes:{ pvv:"Vst/Vsc*100", Vst:"pvv*Vsc/100", Vsc:"Vst*100/pvv" },
+    graficable:false,
+    ejemplo:{ target:"pvv", valores:{Vst:40, Vsc:100},
+      texto:"40 mL de alcohol en 100 mL de solución: 40 % v/v. Así se expresa la graduación alcohólica de las bebidas." }
+  },
+  { // (20)
+    id:"kelvin", materia:"Fisicoquímica", anio:2, tema:"Gases",
+    nombre:"Escala Kelvin", latex:"T_{(K)} = T_{(^\\circ C)} + 273{,}15",
+    variables:[
+      {simbolo:"TK", nombre:"Temperatura en kelvin", unidad:"K", tex:"T_{(K)}", desc:"Escala absoluta: el cero es la menor temperatura posible"},
+      {simbolo:"TC", nombre:"Temperatura en °C", unidad:"°C", tex:"T_{(^\\circ C)}"},
+    ],
+    despejes:{ TK:"TC + 273.15", TC:"TK - 273.15" },
+    graficable:false,
+    ejemplo:{ target:"TK", valores:{TC:25},
+      texto:"25 °C equivalen a 298,15 K. Las leyes de los gases exigen usar kelvin: nunca °C." }
+  },
+  { // (21)
+    id:"boyle", materia:"Fisicoquímica", anio:2, tema:"Gases",
+    nombre:"Ley de Boyle-Mariotte", latex:"P_1 \\cdot V_1 = P_2 \\cdot V_2",
+    variables:[
+      {simbolo:"V2", nombre:"Volumen final", unidad:"L", tex:"V_2"},
+      {simbolo:"P1", nombre:"Presión inicial", unidad:"atm", tex:"P_1"},
+      {simbolo:"V1", nombre:"Volumen inicial", unidad:"L", tex:"V_1"},
+      {simbolo:"P2", nombre:"Presión final", unidad:"atm", tex:"P_2"},
+    ],
+    despejes:{ V2:"P1*V1/P2", P2:"P1*V1/V2", V1:"P2*V2/P1", P1:"P2*V2/V1" },
+    graficable:true, ejeX:"P2",
+    ejemplo:{ target:"V2", valores:{P1:1, V1:10, P2:2},
+      texto:"A temperatura constante, si la presión de un gas pasa de 1 atm a 2 atm, su volumen baja de 10 L a 5 L: presión y volumen son inversamente proporcionales." }
+  },
+  { // (22)
+    id:"charles", materia:"Fisicoquímica", anio:2, tema:"Gases",
+    nombre:"Ley de Charles", latex:"\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}",
+    variables:[
+      {simbolo:"V2", nombre:"Volumen final", unidad:"L", tex:"V_2"},
+      {simbolo:"V1", nombre:"Volumen inicial", unidad:"L", tex:"V_1"},
+      {simbolo:"T1", nombre:"Temperatura inicial", unidad:"K", tex:"T_1", desc:"Siempre en kelvin"},
+      {simbolo:"T2", nombre:"Temperatura final", unidad:"K", tex:"T_2", desc:"Siempre en kelvin"},
+    ],
+    despejes:{ V2:"V1*T2/T1", T2:"T1*V2/V1", V1:"V2*T1/T2", T1:"T2*V1/V2" },
+    graficable:true, ejeX:"T2",
+    ejemplo:{ target:"V2", valores:{V1:2, T1:300, T2:600},
+      texto:"A presión constante, si la temperatura de un gas se duplica (de 300 K a 600 K), su volumen también: de 2 L a 4 L." }
+  },
+  { // (23)
+    id:"gay-lussac", materia:"Fisicoquímica", anio:2, tema:"Gases",
+    nombre:"Ley de Gay-Lussac", latex:"\\dfrac{P_1}{T_1} = \\dfrac{P_2}{T_2}",
+    variables:[
+      {simbolo:"P2", nombre:"Presión final", unidad:"atm", tex:"P_2"},
+      {simbolo:"P1", nombre:"Presión inicial", unidad:"atm", tex:"P_1"},
+      {simbolo:"T1", nombre:"Temperatura inicial", unidad:"K", tex:"T_1", desc:"Siempre en kelvin"},
+      {simbolo:"T2", nombre:"Temperatura final", unidad:"K", tex:"T_2", desc:"Siempre en kelvin"},
+    ],
+    despejes:{ P2:"P1*T2/T1", T2:"T1*P2/P1", P1:"P2*T1/T2", T1:"T2*P1/P2" },
+    graficable:true, ejeX:"T2",
+    ejemplo:{ target:"P2", valores:{P1:1, T1:300, T2:450},
+      texto:"A volumen constante, un gas a 1 atm y 300 K que se calienta a 450 K llega a 1,5 atm. Por eso un aerosol no debe exponerse al calor." }
+  },
+  { // (24)
+    id:"gases-general", materia:"Fisicoquímica", anio:2, tema:"Gases",
+    nombre:"Ley general de los gases", latex:"\\dfrac{P_1 \\cdot V_1}{T_1} = \\dfrac{P_2 \\cdot V_2}{T_2}",
+    variables:[
+      {simbolo:"V2", nombre:"Volumen final", unidad:"L", tex:"V_2"},
+      {simbolo:"P1", nombre:"Presión inicial", unidad:"atm", tex:"P_1"},
+      {simbolo:"V1", nombre:"Volumen inicial", unidad:"L", tex:"V_1"},
+      {simbolo:"T1", nombre:"Temperatura inicial", unidad:"K", tex:"T_1"},
+      {simbolo:"P2", nombre:"Presión final", unidad:"atm", tex:"P_2"},
+      {simbolo:"T2", nombre:"Temperatura final", unidad:"K", tex:"T_2"},
+    ],
+    despejes:{ V2:"P1*V1*T2/(T1*P2)", P2:"P1*V1*T2/(T1*V2)", T2:"P2*V2*T1/(P1*V1)", V1:"P2*V2*T1/(T2*P1)", P1:"P2*V2*T1/(T2*V1)", T1:"P1*V1*T2/(P2*V2)" },
+    graficable:false,
+    ejemplo:{ target:"V2", valores:{P1:1, V1:10, T1:300, P2:2, T2:600},
+      texto:"Un gas a 1 atm, 10 L y 300 K pasa a 2 atm y 600 K. Combinando Boyle y Charles, el volumen final es 10 L: la presión lo achica a la mitad y la temperatura lo duplica." }
+  },
+  { // (25)
+    id:"presion", materia:"Fisicoquímica", anio:2, tema:"Presión",
+    nombre:"Presión", latex:"P = \\dfrac{F}{A}",
+    variables:[
+      {simbolo:"P", nombre:"Presión", unidad:"Pa", desc:"Fuerza repartida por unidad de superficie"},
+      {simbolo:"F", nombre:"Fuerza", unidad:"N", desc:"Perpendicular a la superficie"},
+      {simbolo:"A", nombre:"Área", unidad:"m²", desc:"Superficie sobre la que actúa"},
+    ],
+    despejes:{ P:"F/A", F:"P*A", A:"F/P" },
+    graficable:true, ejeX:"A",
+    ejemplo:{ target:"P", valores:{F:200, A:0.5},
+      texto:"Una fuerza de 200 N sobre 0,5 m² produce 400 Pa. A igual fuerza, cuanto menor es el área mayor es la presión: por eso un clavo entra con la punta." }
+  },
+
+  // ---------- 3º año · Matemática ----------
+  { // (28)
+    id:"canonica-cuadratica", materia:"Matemática", anio:3, tema:"Función cuadrática",
+    nombre:"Forma canónica", latex:"y = a\\,(x - x_v)^2 + y_v",
+    variables:[
+      {simbolo:"y", nombre:"Valor de y", unidad:"", desc:"El valor de la función en x"},
+      {simbolo:"x", nombre:"Valor de x", unidad:""},
+      {simbolo:"a", nombre:"Coeficiente a", unidad:"", desc:"Abre las ramas hacia arriba (a > 0) o abajo (a < 0)"},
+      {simbolo:"xv", nombre:"x del vértice", unidad:"", tex:"x_v"},
+      {simbolo:"yv", nombre:"y del vértice", unidad:"", tex:"y_v"},
+    ],
+    despejes:{ y:"a*(x - xv)^2 + yv", a:"(y - yv)/(x - xv)^2", yv:"y - a*(x - xv)^2" },
+    graficable:true, ejeX:"x",
+    ejemplo:{ target:"y", valores:{a:1, xv:1, yv:-4, x:3},
+      texto:"La parábola con vértice (1; −4) y a = 1 es y = (x − 1)² − 4. En x = 3 vale 0: ahí está una de sus raíces." }
+  },
+  { // (29)
+    id:"factorizada-cuadratica", materia:"Matemática", anio:3, tema:"Función cuadrática",
+    nombre:"Forma factorizada", latex:"y = a\\,(x - x_1)(x - x_2)",
+    variables:[
+      {simbolo:"y", nombre:"Valor de y", unidad:""},
+      {simbolo:"x", nombre:"Valor de x", unidad:""},
+      {simbolo:"a", nombre:"Coeficiente a", unidad:""},
+      {simbolo:"x1", nombre:"Raíz x₁", unidad:"", tex:"x_1", desc:"Donde la parábola corta al eje x"},
+      {simbolo:"x2", nombre:"Raíz x₂", unidad:"", tex:"x_2", desc:"La otra intersección con el eje x"},
+    ],
+    despejes:{ y:"a*(x - x1)*(x - x2)", a:"y/((x - x1)*(x - x2))" },
+    graficable:true, ejeX:"x",
+    ejemplo:{ target:"y", valores:{a:1, x1:-1, x2:3, x:1},
+      texto:"La parábola con raíces −1 y 3 (y a = 1) es y = (x + 1)(x − 3). En x = 1, justo en el medio de las raíces, vale −4: es el vértice." }
+  },
+  { // (30)
+    id:"rectas-perpendiculares", materia:"Matemática", anio:3, tema:"Función lineal",
+    nombre:"Rectas perpendiculares", latex:"m_1 \\cdot m_2 = -1",
+    variables:[
+      {simbolo:"m2", nombre:"Pendiente de la perpendicular", unidad:"", tex:"m_2", desc:"Inversa y opuesta a la otra"},
+      {simbolo:"m1", nombre:"Pendiente de la recta", unidad:"", tex:"m_1"},
+    ],
+    despejes:{ m2:"-1/m1", m1:"-1/m2" },
+    graficable:false,
+    ejemplo:{ target:"m2", valores:{m1:2},
+      texto:"Una recta de pendiente 2 es perpendicular a cualquier recta de pendiente −1/2: el producto de ambas es −1." }
+  },
+  { // (31)
+    id:"punto-pendiente", materia:"Matemática", anio:3, tema:"Función lineal",
+    nombre:"Ecuación punto-pendiente", latex:"y - y_1 = m\\,(x - x_1)",
+    variables:[
+      {simbolo:"y", nombre:"Valor de y", unidad:""},
+      {simbolo:"x", nombre:"Valor de x", unidad:""},
+      {simbolo:"m", nombre:"Pendiente", unidad:""},
+      {simbolo:"x1", nombre:"x del punto conocido", unidad:"", tex:"x_1"},
+      {simbolo:"y1", nombre:"y del punto conocido", unidad:"", tex:"y_1"},
+    ],
+    despejes:{ y:"y1 + m*(x - x1)", m:"(y - y1)/(x - x1)", y1:"y - m*(x - x1)", x1:"x - (y - y1)/m" },
+    graficable:true, ejeX:"x",
+    ejemplo:{ target:"y", valores:{m:2, x1:1, y1:3, x:4},
+      texto:"La recta de pendiente 2 que pasa por (1; 3): en x = 4 vale y = 3 + 2 · (4 − 1) = 9. Desarrollando queda y = 2x + 1." }
+  },
+
+  // ---------- 3º año · Fisicoquímica ----------
+  { // (32, 33)
+    id:"numero-masico", materia:"Fisicoquímica", anio:3, tema:"Átomo",
+    nombre:"Número másico y neutrones", latex:"A = Z + n^0",
+    variables:[
+      {simbolo:"A", nombre:"Número másico", unidad:"", desc:"Protones + neutrones del núcleo"},
+      {simbolo:"Z", nombre:"Número atómico", unidad:"", desc:"Cantidad de protones; identifica al elemento"},
+      {simbolo:"n", nombre:"Neutrones", unidad:"", tex:"n^0", desc:"Partículas sin carga del núcleo"},
+    ],
+    despejes:{ A:"Z + n", Z:"A - n", n:"A - Z" },
+    graficable:false,
+    ejemplo:{ target:"n", valores:{A:12, Z:6},
+      texto:"El carbono-12 tiene Z = 6 (6 protones) y A = 12, así que tiene 12 − 6 = 6 neutrones. El carbono-14 tiene 8." }
+  },
+  { // (34)
+    id:"carga-ion", materia:"Fisicoquímica", anio:3, tema:"Átomo",
+    nombre:"Carga de un ion", latex:"q = Z - e^-",
+    variables:[
+      {simbolo:"q", nombre:"Carga neta", unidad:"", desc:"Positiva si perdió electrones (catión), negativa si ganó (anión)"},
+      {simbolo:"Z", nombre:"Protones", unidad:"", desc:"Cargas positivas"},
+      {simbolo:"ne", nombre:"Electrones", unidad:"", tex:"e^-", desc:"Cargas negativas"},
+    ],
+    despejes:{ q:"Z - ne", Z:"q + ne", ne:"Z - q" },
+    graficable:false,
+    ejemplo:{ target:"q", valores:{Z:11, ne:10},
+      texto:"El sodio tiene 11 protones; si queda con 10 electrones, su carga es +1: es el catión Na⁺." }
+  },
+  { // (35)
+    id:"calor-sensible", materia:"Fisicoquímica", anio:3, tema:"Calor",
+    nombre:"Calor sensible", latex:"Q = m \\cdot c_e \\cdot \\Delta T",
+    variables:[
+      {simbolo:"Q", nombre:"Calor", unidad:"cal", desc:"Energía que entra (Q > 0) o sale (Q < 0)"},
+      {simbolo:"m", nombre:"Masa", unidad:"g"},
+      {simbolo:"ce", nombre:"Calor específico", unidad:"cal/(g·°C)", tex:"c_e", defecto:"1", desc:"Propio de cada material; el del agua es 1"},
+      {simbolo:"DT", nombre:"Variación de temperatura", unidad:"°C", tex:"\\Delta T"},
+    ],
+    despejes:{ Q:"m*ce*DT", m:"Q/(ce*DT)", ce:"Q/(m*DT)", DT:"Q/(m*ce)" },
+    graficable:true, ejeX:"DT",
+    ejemplo:{ target:"Q", valores:{m:200, DT:30},
+      texto:"Calentar 200 g de agua 30 °C requiere 200 · 1 · 30 = 6000 cal (6 kcal). Se llama sensible porque se nota en el termómetro." }
+  },
+  { // (36)
+    id:"calor-latente", materia:"Fisicoquímica", anio:3, tema:"Calor",
+    nombre:"Calor latente", latex:"Q = m \\cdot L",
+    variables:[
+      {simbolo:"Q", nombre:"Calor", unidad:"cal", desc:"Energía para cambiar de estado sin cambiar la temperatura"},
+      {simbolo:"m", nombre:"Masa", unidad:"g"},
+      {simbolo:"L", nombre:"Calor latente", unidad:"cal/g", desc:"Fusión del hielo: 80 cal/g; vaporización del agua: 540 cal/g"},
+    ],
+    despejes:{ Q:"m*L", m:"Q/L", L:"Q/m" },
+    graficable:true, ejeX:"m",
+    ejemplo:{ target:"Q", valores:{m:50, L:80},
+      texto:"Derretir 50 g de hielo a 0 °C requiere 50 · 80 = 4000 cal, y mientras tanto la temperatura no cambia: por eso el calor es latente (oculto)." }
+  },
+  { // (37)
+    id:"peso-especifico", materia:"Fisicoquímica", anio:3, tema:"Materia",
+    nombre:"Peso específico", latex:"P_e = \\dfrac{P}{V}",
+    variables:[
+      {simbolo:"Pe", nombre:"Peso específico", unidad:"N/m³", tex:"P_e", desc:"Peso por unidad de volumen; también es ρ · g"},
+      {simbolo:"P", nombre:"Peso", unidad:"N"},
+      {simbolo:"V", nombre:"Volumen", unidad:"m³"},
+    ],
+    despejes:{ Pe:"P/V", P:"Pe*V", V:"P/Pe" },
+    graficable:false,
+    ejemplo:{ target:"Pe", valores:{P:9800, V:1},
+      texto:"1 m³ de agua pesa 9800 N, así que su peso específico es 9800 N/m³. Coincide con densidad · g = 1000 · 9,8." }
+  },
+  { // (38)
+    id:"hooke", materia:"Fisicoquímica", anio:3, tema:"Fuerzas",
+    nombre:"Ley de Hooke", latex:"F = k \\cdot \\Delta x",
+    variables:[
+      {simbolo:"F", nombre:"Fuerza", unidad:"N", desc:"La que estira o comprime el resorte"},
+      {simbolo:"k", nombre:"Constante elástica", unidad:"N/m", desc:"Rigidez del resorte: cuanto mayor, más cuesta deformarlo"},
+      {simbolo:"Dx", nombre:"Elongación", unidad:"m", tex:"\\Delta x", desc:"Cuánto se estiró o comprimió"},
+    ],
+    despejes:{ F:"k*Dx", k:"F/Dx", Dx:"F/k" },
+    graficable:true, ejeX:"Dx",
+    ejemplo:{ target:"F", valores:{k:200, Dx:0.05},
+      texto:"Un resorte de k = 200 N/m estirado 5 cm (0,05 m) ejerce 10 N. Fuerza y estiramiento son proporcionales: el gráfico es una recta." }
+  },
+  { // (39)
+    id:"corriente", materia:"Fisicoquímica", anio:3, tema:"Electricidad",
+    nombre:"Corriente eléctrica", latex:"I = \\dfrac{q}{\\Delta t}",
+    variables:[
+      {simbolo:"I", nombre:"Corriente", unidad:"A", desc:"Carga que pasa por segundo"},
+      {simbolo:"q", nombre:"Carga", unidad:"C"},
+      {simbolo:"Dt", nombre:"Tiempo", unidad:"s", tex:"\\Delta t"},
+    ],
+    despejes:{ I:"q/Dt", q:"I*Dt", Dt:"q/I" },
+    graficable:false,
+    ejemplo:{ target:"I", valores:{q:10, Dt:2},
+      texto:"Si por un cable pasan 10 C en 2 s, la corriente es 5 A: cinco coulombs por segundo." }
+  },
+
+  // ---------- 4º año · Matemática ----------
+  { // (41)
+    id:"distancia-puntos", materia:"Matemática", anio:4, tema:"Geometría analítica",
+    nombre:"Distancia entre dos puntos", latex:"d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}",
+    variables:[
+      {simbolo:"d", nombre:"Distancia", unidad:"", desc:"Longitud del segmento que une los puntos"},
+      {simbolo:"x1", nombre:"x del primer punto", unidad:"", tex:"x_1"},
+      {simbolo:"y1", nombre:"y del primer punto", unidad:"", tex:"y_1"},
+      {simbolo:"x2", nombre:"x del segundo punto", unidad:"", tex:"x_2"},
+      {simbolo:"y2", nombre:"y del segundo punto", unidad:"", tex:"y_2"},
+    ],
+    despejes:{ d:"sqrt((x2 - x1)^2 + (y2 - y1)^2)" },
+    graficable:false,
+    ejemplo:{ target:"d", valores:{x1:1, y1:2, x2:4, y2:6},
+      texto:"Entre (1; 2) y (4; 6): d = √(3² + 4²) = √25 = 5. Es Pitágoras aplicado al plano cartesiano." }
+  },
+  { // (42)
+    id:"punto-medio", materia:"Matemática", anio:4, tema:"Geometría analítica",
+    nombre:"Punto medio de un segmento", latex:"M = \\left( \\dfrac{x_1 + x_2}{2} \\,;\\; \\dfrac{y_1 + y_2}{2} \\right)",
+    variables:[
+      {simbolo:"Mx", nombre:"x del punto medio", unidad:"", tex:"M", desc:"Promedio de las x"},
+      {simbolo:"My", nombre:"y del punto medio", unidad:"", tex:"M", desc:"Promedio de las y"},
+      {simbolo:"x1", nombre:"x del primer punto", unidad:"", tex:"x_1"},
+      {simbolo:"y1", nombre:"y del primer punto", unidad:"", tex:"y_1"},
+      {simbolo:"x2", nombre:"x del segundo punto", unidad:"", tex:"x_2"},
+      {simbolo:"y2", nombre:"y del segundo punto", unidad:"", tex:"y_2"},
+    ],
+    despejes:{ Mx:"(x1 + x2)/2", My:"(y1 + y2)/2" },
+    graficable:false,
+    ejemplo:{ target:"Mx", valores:{x1:2, y1:4, x2:6, y2:10},
+      texto:"El punto medio entre (2; 4) y (6; 10) es (4; 7): se promedian las x y se promedian las y." }
+  },
+  { // (43)
+    id:"logaritmo", materia:"Matemática", anio:4, tema:"Logaritmos",
+    nombre:"Definición de logaritmo", latex:"\\log_b(a) = c \\iff b^c = a",
+    variables:[
+      {simbolo:"c", nombre:"Logaritmo", unidad:"", desc:"El exponente al que hay que elevar la base para obtener a"},
+      {simbolo:"b", nombre:"Base", unidad:"", desc:"Positiva y distinta de 1"},
+      {simbolo:"a", nombre:"Argumento", unidad:"", desc:"Debe ser positivo"},
+    ],
+    despejes:{ c:"log(a, b)", a:"b^c", b:"a^(1/c)" },
+    graficable:true, ejeX:"a",
+    ejemplo:{ target:"c", valores:{b:2, a:8},
+      texto:"log₂(8) = 3 porque 2³ = 8. El logaritmo pregunta: ¿a qué exponente elevo la base para llegar al argumento?" }
+  },
+  { // (44)
+    id:"cambio-de-base", materia:"Matemática", anio:4, tema:"Logaritmos",
+    nombre:"Cambio de base", tipo:"teoria",
+    contenido:[
+      {p:"Un logaritmo en cualquier base se puede calcular con los que trae la calculadora (base 10 o natural):"},
+      {latex:"\\log_b(a) = \\dfrac{\\log_c(a)}{\\log_c(b)}"},
+      {p:"Ejemplo: $\\log_2(8) = \\dfrac{\\log(8)}{\\log(2)} = \\dfrac{0{,}903}{0{,}301} = 3$."},
+      {h:"Propiedades útiles"},
+      {ul:[
+        "$\\log_b(x \\cdot y) = \\log_b(x) + \\log_b(y)$",
+        "$\\log_b(x / y) = \\log_b(x) - \\log_b(y)$",
+        "$\\log_b(x^n) = n \\cdot \\log_b(x)$"
+      ]}
+    ]
+  },
+  { // (45)
+    id:"interes-simple", materia:"Matemática", anio:4, tema:"Matemática financiera",
+    nombre:"Interés simple", latex:"I = C \\cdot r \\cdot t",
+    variables:[
+      {simbolo:"I", nombre:"Interés", unidad:"$", desc:"Lo que se gana (o se paga) además del capital"},
+      {simbolo:"C", nombre:"Capital", unidad:"$", desc:"Monto inicial"},
+      {simbolo:"r", nombre:"Tasa por período", unidad:"", desc:"En tanto por uno: 5 % = 0,05"},
+      {simbolo:"t", nombre:"Períodos", unidad:"", desc:"Cantidad de meses o años, según la tasa"},
+    ],
+    despejes:{ I:"C*r*t", C:"I/(r*t)", r:"I/(C*t)", t:"I/(C*r)" },
+    graficable:true, ejeX:"t",
+    ejemplo:{ target:"I", valores:{C:10000, r:0.05, t:3},
+      texto:"$10.000 al 5 % anual durante 3 años generan 10.000 · 0,05 · 3 = $1.500 de interés. En el interés simple el interés es el mismo cada período." }
+  },
+  { // (46)
+    id:"volumen-esfera", materia:"Matemática", anio:4, tema:"Geometría",
+    nombre:"Volumen de la esfera", latex:"V = \\dfrac{4}{3} \\, \\pi \\, r^3",
+    variables:[
+      {simbolo:"V", nombre:"Volumen", unidad:"m³"},
+      {simbolo:"r", nombre:"Radio", unidad:"m"},
+    ],
+    despejes:{ V:"4/3*pi*r^3", r:"cbrt(3*V/(4*pi))" },
+    graficable:true, ejeX:"r",
+    ejemplo:{ target:"V", valores:{r:3},
+      texto:"Una esfera de radio 3 m tiene volumen 4/3 · π · 27 ≈ 113,1 m³. El volumen crece con el cubo del radio: al doble de radio, ocho veces el volumen." }
+  },
+
+  // ---------- 4º año · Física ----------
+  { // (48)
+    id:"posicion-mru", materia:"Física", anio:4, tema:"Cinemática",
+    nombre:"Posición en el MRU", latex:"x(t) = x_0 + v \\cdot t",
+    variables:[
+      {simbolo:"x", nombre:"Posición", unidad:"m", tex:"x(t)", desc:"Dónde está el móvil en el instante t"},
+      {simbolo:"x0", nombre:"Posición inicial", unidad:"m", tex:"x_0", desc:"Dónde estaba en t = 0"},
+      {simbolo:"v", nombre:"Velocidad", unidad:"m/s", desc:"Constante en el MRU"},
+      {simbolo:"t", nombre:"Tiempo", unidad:"s"},
+    ],
+    despejes:{ x:"x0 + v*t", x0:"x - v*t", v:"(x - x0)/t", t:"(x - x0)/v" },
+    graficable:true, ejeX:"t",
+    ejemplo:{ target:"x", valores:{x0:5, v:3, t:4},
+      texto:"Un móvil que parte de x = 5 m a 3 m/s está en 5 + 3 · 4 = 17 m a los 4 s. Su gráfico posición-tiempo es una recta de pendiente v." }
+  },
+  { // (49)
+    id:"aceleracion-media", materia:"Física", anio:4, tema:"Cinemática",
+    nombre:"Aceleración media", latex:"a_m = \\dfrac{\\Delta v}{\\Delta t}",
+    variables:[
+      {simbolo:"am", nombre:"Aceleración media", unidad:"m/s²", tex:"a_m", desc:"Cuánto cambia la velocidad por segundo"},
+      {simbolo:"Dv", nombre:"Variación de velocidad", unidad:"m/s", tex:"\\Delta v", desc:"Velocidad final menos inicial"},
+      {simbolo:"Dt", nombre:"Tiempo", unidad:"s", tex:"\\Delta t"},
+    ],
+    despejes:{ am:"Dv/Dt", Dv:"am*Dt", Dt:"Dv/am" },
+    graficable:false,
+    ejemplo:{ target:"am", valores:{Dv:20, Dt:4},
+      texto:"Un auto que aumenta su velocidad 20 m/s en 4 s tiene aceleración media 5 m/s²: cada segundo gana 5 m/s." }
+  },
+  { // (51)
+    id:"posicion-mruv", materia:"Física", anio:4, tema:"Cinemática",
+    nombre:"Posición en el MRUV", latex:"x(t) = x_0 + v_0 \\, t + \\tfrac{1}{2} \\, a \\, t^2",
+    variables:[
+      {simbolo:"x", nombre:"Posición", unidad:"m", tex:"x(t)"},
+      {simbolo:"x0", nombre:"Posición inicial", unidad:"m", tex:"x_0"},
+      {simbolo:"v0", nombre:"Velocidad inicial", unidad:"m/s", tex:"v_0"},
+      {simbolo:"a", nombre:"Aceleración", unidad:"m/s²", desc:"Constante en el MRUV"},
+      {simbolo:"t", nombre:"Tiempo", unidad:"s"},
+    ],
+    despejes:{ x:"x0 + v0*t + 0.5*a*t^2", x0:"x - v0*t - 0.5*a*t^2", v0:"(x - x0 - 0.5*a*t^2)/t", a:"2*(x - x0 - v0*t)/t^2" },
+    graficable:true, ejeX:"t",
+    ejemplo:{ target:"x", valores:{x0:0, v0:2, a:2, t:3},
+      texto:"Parte del origen a 2 m/s y acelera a 2 m/s²: a los 3 s está en 0 + 2 · 3 + ½ · 2 · 9 = 15 m. El gráfico posición-tiempo es una parábola." }
+  },
+  { // (52)
+    id:"torricelli", materia:"Física", anio:4, tema:"Cinemática",
+    nombre:"Ecuación de Torricelli", latex:"v_f^2 = v_0^2 + 2 \\, a \\, \\Delta x",
+    variables:[
+      {simbolo:"vf", nombre:"Velocidad final", unidad:"m/s", tex:"v_f"},
+      {simbolo:"v0", nombre:"Velocidad inicial", unidad:"m/s", tex:"v_0"},
+      {simbolo:"a", nombre:"Aceleración", unidad:"m/s²"},
+      {simbolo:"Dx", nombre:"Distancia recorrida", unidad:"m", tex:"\\Delta x"},
+    ],
+    despejes:{ vf:"sqrt(v0^2 + 2*a*Dx)", v0:"sqrt(vf^2 - 2*a*Dx)", a:"(vf^2 - v0^2)/(2*Dx)", Dx:"(vf^2 - v0^2)/(2*a)" },
+    graficable:false,
+    ejemplo:{ target:"vf", valores:{v0:0, a:2, Dx:25},
+      texto:"Un auto parte del reposo con a = 2 m/s² y recorre 25 m: llega a √(0 + 2 · 2 · 25) = 10 m/s. Sirve cuando no conocés el tiempo." }
+  },
+  { // (54)
+    id:"rozamiento", materia:"Física", anio:4, tema:"Dinámica",
+    nombre:"Fuerza de rozamiento", latex:"f_r = \\mu_d \\cdot N",
+    variables:[
+      {simbolo:"fr", nombre:"Fuerza de rozamiento", unidad:"N", tex:"f_r", desc:"Se opone al deslizamiento"},
+      {simbolo:"mu", nombre:"Coeficiente de rozamiento", unidad:"", tex:"\\mu_d", desc:"Depende de las superficies; sin unidad"},
+      {simbolo:"N", nombre:"Fuerza normal", unidad:"N", desc:"Con la que la superficie sostiene al cuerpo; en el piso horizontal es igual al peso"},
+    ],
+    despejes:{ fr:"mu*N", mu:"fr/N", N:"fr/mu" },
+    graficable:true, ejeX:"N",
+    ejemplo:{ target:"fr", valores:{mu:0.3, N:100},
+      texto:"Una caja que apoya con 100 N sobre un piso de μ = 0,3 sufre 30 N de rozamiento al deslizarse." }
+  },
+  { // (55)
+    id:"trabajo", materia:"Física", anio:4, tema:"Trabajo y energía",
+    nombre:"Trabajo mecánico", latex:"W = F \\cdot d \\cdot \\cos(\\theta)",
+    variables:[
+      {simbolo:"W", nombre:"Trabajo", unidad:"J", desc:"Energía transferida por la fuerza"},
+      {simbolo:"F", nombre:"Fuerza", unidad:"N"},
+      {simbolo:"d", nombre:"Distancia", unidad:"m", desc:"Desplazamiento del cuerpo"},
+      {simbolo:"theta", nombre:"Ángulo", unidad:"°", tex:"\\theta", defecto:"0", desc:"Entre la fuerza y el desplazamiento; 0° si van en la misma dirección"},
+    ],
+    despejes:{ W:"F*d*cos(theta*pi/180)", F:"W/(d*cos(theta*pi/180))", d:"W/(F*cos(theta*pi/180))" },
+    graficable:true, ejeX:"d",
+    ejemplo:{ target:"W", valores:{F:50, d:10, theta:60},
+      texto:"Tirar de un carrito con 50 N a 60° durante 10 m produce 50 · 10 · cos 60° = 250 J. Solo trabaja la parte de la fuerza en la dirección del movimiento." }
+  },
+  { // (57)
+    id:"energia-potencial", materia:"Física", anio:4, tema:"Trabajo y energía",
+    nombre:"Energía potencial gravitatoria", latex:"E_{pg} = m \\cdot g \\cdot h",
+    variables:[
+      {simbolo:"Epg", nombre:"Energía potencial", unidad:"J", tex:"E_{pg}", desc:"Energía almacenada por la altura"},
+      {simbolo:"m", nombre:"Masa", unidad:"kg"},
+      {simbolo:"g", nombre:"Gravedad", unidad:"m/s²", defecto:"9,8"},
+      {simbolo:"h", nombre:"Altura", unidad:"m", desc:"Respecto del nivel de referencia"},
+    ],
+    despejes:{ Epg:"m*g*h", m:"Epg/(g*h)", h:"Epg/(m*g)", g:"Epg/(m*h)" },
+    graficable:true, ejeX:"h",
+    ejemplo:{ target:"Epg", valores:{m:2, h:10},
+      texto:"Una maceta de 2 kg a 10 m de altura tiene 2 · 9,8 · 10 = 196 J. Si cae, esa energía se convierte en cinética." }
+  },
+  { // (58)
+    id:"energia-elastica", materia:"Física", anio:4, tema:"Trabajo y energía",
+    nombre:"Energía potencial elástica", latex:"E_{pe} = \\tfrac{1}{2} \\, k \\, x^2",
+    variables:[
+      {simbolo:"Epe", nombre:"Energía elástica", unidad:"J", tex:"E_{pe}", desc:"Energía guardada en el resorte deformado"},
+      {simbolo:"k", nombre:"Constante elástica", unidad:"N/m"},
+      {simbolo:"x", nombre:"Deformación", unidad:"m", desc:"Cuánto se estiró o comprimió"},
+    ],
+    despejes:{ Epe:"0.5*k*x^2", k:"2*Epe/x^2", x:"sqrt(2*Epe/k)" },
+    graficable:true, ejeX:"x",
+    ejemplo:{ target:"Epe", valores:{k:200, x:0.1},
+      texto:"Un resorte de 200 N/m comprimido 10 cm guarda ½ · 200 · 0,1² = 1 J. Al soltarlo, esa energía impulsa lo que tenga apoyado." }
+  },
+  { // (59)
+    id:"energia-mecanica", materia:"Física", anio:4, tema:"Trabajo y energía",
+    nombre:"Energía mecánica", latex:"E_m = E_c + E_p",
+    variables:[
+      {simbolo:"Em", nombre:"Energía mecánica", unidad:"J", tex:"E_m", desc:"Se conserva si no hay rozamiento"},
+      {simbolo:"Ec", nombre:"Energía cinética", unidad:"J", tex:"E_c", desc:"Por el movimiento"},
+      {simbolo:"Ep", nombre:"Energía potencial", unidad:"J", tex:"E_p", desc:"Por la posición (gravitatoria o elástica)"},
+    ],
+    despejes:{ Em:"Ec + Ep", Ec:"Em - Ep", Ep:"Em - Ec" },
+    graficable:false,
+    ejemplo:{ target:"Em", valores:{Ec:30, Ep:20},
+      texto:"Un cuerpo con 30 J de energía cinética y 20 J de potencial tiene 50 J de energía mecánica. Sin rozamiento, al caer la potencial se convierte en cinética pero la suma sigue siendo 50 J." }
+  },
+  { // (60)
+    id:"potencia", materia:"Física", anio:4, tema:"Trabajo y energía",
+    nombre:"Potencia mecánica", latex:"P = \\dfrac{W}{\\Delta t}",
+    variables:[
+      {simbolo:"P", nombre:"Potencia", unidad:"W", desc:"Rapidez con que se hace el trabajo; también es F · v"},
+      {simbolo:"W", nombre:"Trabajo", unidad:"J"},
+      {simbolo:"Dt", nombre:"Tiempo", unidad:"s", tex:"\\Delta t"},
+    ],
+    despejes:{ P:"W/Dt", W:"P*Dt", Dt:"W/P" },
+    graficable:false,
+    ejemplo:{ target:"P", valores:{W:3000, Dt:60},
+      texto:"Subir 3000 J de trabajo en 60 s es una potencia de 50 W. La misma tarea hecha en la mitad del tiempo requiere el doble de potencia." }
+  },
+
+  // ---------- 5º año · Matemática (Trigonometría) ----------
+  { // (61)
+    id:"seno", materia:"Matemática", anio:5, tema:"Trigonometría",
+    nombre:"Razón seno", latex:"\\operatorname{sen}(\\alpha) = \\dfrac{\\text{opuesto}}{\\text{hipotenusa}}",
+    variables:[
+      {simbolo:"op", nombre:"Cateto opuesto", unidad:"", tex:"\\text{opuesto}", desc:"El lado enfrentado al ángulo"},
+      {simbolo:"alpha", nombre:"Ángulo α", unidad:"°", tex:"\\alpha", desc:"Ángulo agudo del triángulo rectángulo"},
+      {simbolo:"hip", nombre:"Hipotenusa", unidad:"", tex:"\\text{hipotenusa}", desc:"El lado más largo"},
+    ],
+    despejes:{ op:"hip*sin(alpha*pi/180)", hip:"op/sin(alpha*pi/180)", alpha:"asin(op/hip)*180/pi" },
+    graficable:false,
+    ejemplo:{ target:"op", valores:{alpha:30, hip:10},
+      texto:"En un triángulo rectángulo con hipotenusa 10 y un ángulo de 30°, el cateto opuesto mide 10 · sen 30° = 5: el seno de 30° es ½." }
+  },
+  { // (62)
+    id:"coseno", materia:"Matemática", anio:5, tema:"Trigonometría",
+    nombre:"Razón coseno", latex:"\\cos(\\alpha) = \\dfrac{\\text{adyacente}}{\\text{hipotenusa}}",
+    variables:[
+      {simbolo:"ady", nombre:"Cateto adyacente", unidad:"", tex:"\\text{adyacente}", desc:"El lado que toca al ángulo (y no es la hipotenusa)"},
+      {simbolo:"alpha", nombre:"Ángulo α", unidad:"°", tex:"\\alpha"},
+      {simbolo:"hip", nombre:"Hipotenusa", unidad:"", tex:"\\text{hipotenusa}"},
+    ],
+    despejes:{ ady:"hip*cos(alpha*pi/180)", hip:"ady/cos(alpha*pi/180)", alpha:"acos(ady/hip)*180/pi" },
+    graficable:false,
+    ejemplo:{ target:"ady", valores:{alpha:60, hip:10},
+      texto:"Con hipotenusa 10 y un ángulo de 60°, el cateto adyacente mide 10 · cos 60° = 5." }
+  },
+  { // (63)
+    id:"tangente", materia:"Matemática", anio:5, tema:"Trigonometría",
+    nombre:"Razón tangente", latex:"\\tan(\\alpha) = \\dfrac{\\text{opuesto}}{\\text{adyacente}}",
+    variables:[
+      {simbolo:"alpha", nombre:"Ángulo α", unidad:"°", tex:"\\alpha"},
+      {simbolo:"op", nombre:"Cateto opuesto", unidad:"", tex:"\\text{opuesto}"},
+      {simbolo:"ady", nombre:"Cateto adyacente", unidad:"", tex:"\\text{adyacente}"},
+    ],
+    despejes:{ alpha:"atan(op/ady)*180/pi", op:"ady*tan(alpha*pi/180)", ady:"op/tan(alpha*pi/180)" },
+    graficable:false,
+    ejemplo:{ target:"alpha", valores:{op:3, ady:4},
+      texto:"Si el cateto opuesto mide 3 y el adyacente 4, el ángulo es arctan(3/4) ≈ 36,87°. La tangente relaciona los dos catetos sin usar la hipotenusa." }
+  },
+  { // (64)
+    id:"identidad-pitagorica", materia:"Matemática", anio:5, tema:"Trigonometría",
+    nombre:"Identidad pitagórica", tipo:"teoria",
+    contenido:[
+      {p:"Para cualquier ángulo, el seno y el coseno cumplen:"},
+      {latex:"\\operatorname{sen}^2(\\alpha) + \\cos^2(\\alpha) = 1"},
+      {p:"Sale de aplicar Pitágoras en el triángulo rectángulo de hipotenusa 1. Permite calcular una razón conociendo la otra: si $\\operatorname{sen}(\\alpha) = 0{,}6$, entonces $\\cos(\\alpha) = \\sqrt{1 - 0{,}36} = 0{,}8$."},
+      {p:"Además, $\\tan(\\alpha) = \\dfrac{\\operatorname{sen}(\\alpha)}{\\cos(\\alpha)}$."}
+    ]
+  },
+  { // (65)
+    id:"teorema-seno", materia:"Matemática", anio:5, tema:"Trigonometría",
+    nombre:"Teorema del seno", latex:"\\dfrac{a}{\\operatorname{sen}(A)} = \\dfrac{b}{\\operatorname{sen}(B)}",
+    variables:[
+      {simbolo:"b", nombre:"Lado b", unidad:"", desc:"Opuesto al ángulo B"},
+      {simbolo:"a", nombre:"Lado a", unidad:"", desc:"Opuesto al ángulo A"},
+      {simbolo:"A", nombre:"Ángulo A", unidad:"°", desc:"Opuesto al lado a"},
+      {simbolo:"B", nombre:"Ángulo B", unidad:"°", desc:"Opuesto al lado b"},
+    ],
+    despejes:{ b:"a*sin(B*pi/180)/sin(A*pi/180)", a:"b*sin(A*pi/180)/sin(B*pi/180)", A:"asin(a*sin(B*pi/180)/b)*180/pi", B:"asin(b*sin(A*pi/180)/a)*180/pi" },
+    graficable:false,
+    ejemplo:{ target:"b", valores:{a:10, A:30, B:45},
+      texto:"Si a = 10, A = 30° y B = 45°, entonces b = 10 · sen 45° / sen 30° ≈ 14,14. Vale para cualquier triángulo, no solo rectángulos." }
+  },
+  { // (66)
+    id:"teorema-coseno", materia:"Matemática", anio:5, tema:"Trigonometría",
+    nombre:"Teorema del coseno", latex:"a^2 = b^2 + c^2 - 2\\,b\\,c \\cdot \\cos(A)",
+    variables:[
+      {simbolo:"a", nombre:"Lado a", unidad:"", desc:"Opuesto al ángulo A"},
+      {simbolo:"b", nombre:"Lado b", unidad:""},
+      {simbolo:"c", nombre:"Lado c", unidad:""},
+      {simbolo:"A", nombre:"Ángulo A", unidad:"°", desc:"El ángulo entre los lados b y c"},
+    ],
+    despejes:{ a:"sqrt(b^2 + c^2 - 2*b*c*cos(A*pi/180))", A:"acos((b^2 + c^2 - a^2)/(2*b*c))*180/pi" },
+    graficable:false,
+    ejemplo:{ target:"a", valores:{b:5, c:7, A:60},
+      texto:"Con b = 5, c = 7 y el ángulo entre ellos de 60°: a = √(25 + 49 − 2 · 5 · 7 · 0,5) = √39 ≈ 6,24. Si A fuera 90°, quedaría Pitágoras." }
+  },
+
+  // ---------- 5º año · Química ----------
+  { // (67)
+    id:"moles", materia:"Química", anio:5, tema:"Cantidad de sustancia",
+    nombre:"Número de moles", latex:"n = \\dfrac{m}{M}",
+    variables:[
+      {simbolo:"n", nombre:"Cantidad de sustancia", unidad:"mol"},
+      {simbolo:"m", nombre:"Masa", unidad:"g"},
+      {simbolo:"M", nombre:"Masa molar", unidad:"g/mol", desc:"Masa de un mol; se saca de la tabla periódica"},
+    ],
+    despejes:{ n:"m/M", m:"n*M", M:"m/n" },
+    graficable:false,
+    ejemplo:{ target:"n", valores:{m:36, M:18},
+      texto:"36 g de agua (M = 18 g/mol) son 2 moles: unas 1,2 × 10²⁴ moléculas." }
+  },
+  { // (68)
+    id:"avogadro", materia:"Química", anio:5, tema:"Cantidad de sustancia",
+    nombre:"Número de partículas", latex:"N = n \\cdot N_A",
+    variables:[
+      {simbolo:"N", nombre:"Partículas", unidad:"", desc:"Átomos, moléculas o iones"},
+      {simbolo:"n", nombre:"Moles", unidad:"mol"},
+      {simbolo:"NA", nombre:"Constante de Avogadro", unidad:"1/mol", tex:"N_A", defecto:"6,022e23", desc:"Partículas que hay en un mol"},
+    ],
+    despejes:{ N:"n*NA", n:"N/NA" },
+    graficable:false,
+    ejemplo:{ target:"N", valores:{n:2},
+      texto:"2 moles contienen 2 · 6,022 × 10²³ ≈ 1,204 × 10²⁴ partículas. Podés escribir los números grandes como 6,022e23." }
+  },
+  { // (69)
+    id:"gas-ideal", materia:"Química", anio:5, tema:"Gases",
+    nombre:"Ecuación del gas ideal", latex:"P \\cdot V = n \\cdot R \\cdot T",
+    variables:[
+      {simbolo:"V", nombre:"Volumen", unidad:"L"},
+      {simbolo:"P", nombre:"Presión", unidad:"atm"},
+      {simbolo:"n", nombre:"Moles", unidad:"mol"},
+      {simbolo:"R", nombre:"Constante de los gases", unidad:"atm·L/(mol·K)", defecto:"0,082"},
+      {simbolo:"T", nombre:"Temperatura", unidad:"K", desc:"Siempre en kelvin"},
+    ],
+    despejes:{ V:"n*R*T/P", P:"n*R*T/V", n:"P*V/(R*T)", T:"P*V/(n*R)" },
+    graficable:true, ejeX:"T",
+    ejemplo:{ target:"V", valores:{P:1, n:1, T:273},
+      texto:"Un mol de gas a 1 atm y 273 K (0 °C) ocupa 1 · 0,082 · 273 / 1 ≈ 22,4 L: el volumen molar en condiciones normales." }
+  },
+  { // (70)
+    id:"masa-molar-gas", materia:"Química", anio:5, tema:"Gases",
+    nombre:"Masa molar de un gas", latex:"M = \\dfrac{\\rho \\cdot R \\cdot T}{P}",
+    variables:[
+      {simbolo:"M", nombre:"Masa molar", unidad:"g/mol"},
+      {simbolo:"rho", nombre:"Densidad del gas", unidad:"g/L", tex:"\\rho"},
+      {simbolo:"R", nombre:"Constante de los gases", unidad:"atm·L/(mol·K)", defecto:"0,082"},
+      {simbolo:"T", nombre:"Temperatura", unidad:"K"},
+      {simbolo:"P", nombre:"Presión", unidad:"atm"},
+    ],
+    despejes:{ M:"rho*R*T/P", rho:"M*P/(R*T)", T:"M*P/(rho*R)", P:"rho*R*T/M" },
+    graficable:false,
+    ejemplo:{ target:"M", valores:{rho:1.25, T:273, P:1},
+      texto:"Un gas con densidad 1,25 g/L a 0 °C y 1 atm tiene masa molar ≈ 28 g/mol: es nitrógeno (N₂)." }
+  },
+  { // (71)
+    id:"molaridad", materia:"Química", anio:5, tema:"Concentración de soluciones",
+    nombre:"Molaridad", latex:"M = \\dfrac{n_{st}}{V_{sc}}",
+    variables:[
+      {simbolo:"M", nombre:"Molaridad", unidad:"mol/L", desc:"Moles de soluto por litro de solución"},
+      {simbolo:"nst", nombre:"Moles de soluto", unidad:"mol", tex:"n_{st}"},
+      {simbolo:"Vsc", nombre:"Volumen de solución", unidad:"L", tex:"V_{sc}", desc:"En litros, no en mL"},
+    ],
+    despejes:{ M:"nst/Vsc", nst:"M*Vsc", Vsc:"nst/M" },
+    graficable:false,
+    ejemplo:{ target:"M", valores:{nst:0.5, Vsc:2},
+      texto:"0,5 moles de sal en 2 L de solución dan 0,25 mol/L (se lee 0,25 molar)." }
+  },
+  { // (72)
+    id:"dilucion", materia:"Química", anio:5, tema:"Concentración de soluciones",
+    nombre:"Ley de dilución", latex:"C_1 \\cdot V_1 = C_2 \\cdot V_2",
+    variables:[
+      {simbolo:"C2", nombre:"Concentración final", unidad:"mol/L", tex:"C_2"},
+      {simbolo:"C1", nombre:"Concentración inicial", unidad:"mol/L", tex:"C_1"},
+      {simbolo:"V1", nombre:"Volumen inicial", unidad:"mL", tex:"V_1"},
+      {simbolo:"V2", nombre:"Volumen final", unidad:"mL", tex:"V_2", desc:"Después de agregar solvente"},
+    ],
+    despejes:{ C2:"C1*V1/V2", V2:"C1*V1/C2", C1:"C2*V2/V1", V1:"C2*V2/C1" },
+    graficable:false,
+    ejemplo:{ target:"C2", valores:{C1:2, V1:50, V2:200},
+      texto:"50 mL de solución 2 mol/L llevados a 200 mL con agua quedan a 0,5 mol/L. Los moles de soluto no cambian, solo se reparten en más volumen." }
+  },
+  { // (73)
+    id:"rendimiento", materia:"Química", anio:5, tema:"Estequiometría",
+    nombre:"Rendimiento de una reacción", latex:"\\%R = \\dfrac{m_{real}}{m_{teor}} \\cdot 100",
+    variables:[
+      {simbolo:"R", nombre:"Rendimiento", unidad:"%", tex:"\\%R", desc:"Qué parte de lo esperado se obtuvo realmente"},
+      {simbolo:"mreal", nombre:"Masa obtenida", unidad:"g", tex:"m_{real}", desc:"Lo que se consiguió en el laboratorio"},
+      {simbolo:"mteor", nombre:"Masa teórica", unidad:"g", tex:"m_{teor}", desc:"Lo que predice el cálculo estequiométrico"},
+    ],
+    despejes:{ R:"mreal/mteor*100", mreal:"R*mteor/100", mteor:"mreal*100/R" },
+    graficable:false,
+    ejemplo:{ target:"R", valores:{mreal:40, mteor:50},
+      texto:"Si el cálculo predecía 50 g de producto y se obtuvieron 40 g, el rendimiento fue del 80 %." }
+  },
+  { // (74)
+    id:"pureza", materia:"Química", anio:5, tema:"Estequiometría",
+    nombre:"Pureza de un reactivo", latex:"\\%P = \\dfrac{m_{pura}}{m_{muestra}} \\cdot 100",
+    variables:[
+      {simbolo:"P", nombre:"Pureza", unidad:"%", tex:"\\%P"},
+      {simbolo:"mpura", nombre:"Masa pura", unidad:"g", tex:"m_{pura}", desc:"La parte que realmente reacciona"},
+      {simbolo:"mmuestra", nombre:"Masa de la muestra", unidad:"g", tex:"m_{muestra}", desc:"Incluye las impurezas"},
+    ],
+    despejes:{ P:"mpura/mmuestra*100", mpura:"P*mmuestra/100", mmuestra:"mpura*100/P" },
+    graficable:false,
+    ejemplo:{ target:"P", valores:{mpura:45, mmuestra:50},
+      texto:"Una muestra de 50 g con 45 g de sustancia útil tiene 90 % de pureza; los otros 5 g son impurezas que no reaccionan." }
+  },
+
+  // ---------- 5º año · Física ----------
+  { // (75)
+    id:"presion-hidrostatica", materia:"Física", anio:5, tema:"Fluidos",
+    nombre:"Presión hidrostática", latex:"P_h = \\rho \\cdot g \\cdot h",
+    variables:[
+      {simbolo:"Ph", nombre:"Presión hidrostática", unidad:"Pa", tex:"P_h", desc:"La que ejerce el líquido por su propio peso"},
+      {simbolo:"rho", nombre:"Densidad del líquido", unidad:"kg/m³", tex:"\\rho", defecto:"1000", desc:"Agua: 1000 kg/m³"},
+      {simbolo:"g", nombre:"Gravedad", unidad:"m/s²", defecto:"9,8"},
+      {simbolo:"h", nombre:"Profundidad", unidad:"m"},
+    ],
+    despejes:{ Ph:"rho*g*h", h:"Ph/(rho*g)", rho:"Ph/(g*h)" },
+    graficable:true, ejeX:"h",
+    ejemplo:{ target:"Ph", valores:{h:10},
+      texto:"A 10 m bajo el agua la presión hidrostática es 1000 · 9,8 · 10 = 98.000 Pa, casi una atmósfera más. Crece en línea recta con la profundidad." }
+  },
+  { // (76)
+    id:"pascal", materia:"Física", anio:5, tema:"Fluidos",
+    nombre:"Principio de Pascal", latex:"\\dfrac{F_1}{A_1} = \\dfrac{F_2}{A_2}",
+    variables:[
+      {simbolo:"F2", nombre:"Fuerza en el pistón grande", unidad:"N", tex:"F_2"},
+      {simbolo:"F1", nombre:"Fuerza en el pistón chico", unidad:"N", tex:"F_1"},
+      {simbolo:"A1", nombre:"Área del pistón chico", unidad:"m²", tex:"A_1"},
+      {simbolo:"A2", nombre:"Área del pistón grande", unidad:"m²", tex:"A_2"},
+    ],
+    despejes:{ F2:"F1*A2/A1", F1:"F2*A1/A2", A2:"F2*A1/F1", A1:"F1*A2/F2" },
+    graficable:false,
+    ejemplo:{ target:"F2", valores:{F1:100, A1:0.01, A2:0.5},
+      texto:"En una prensa hidráulica, 100 N sobre un pistón de 0,01 m² producen 5000 N en uno de 0,5 m²: la presión es la misma, la fuerza se multiplica por 50." }
+  },
+  { // (77)
+    id:"arquimedes", materia:"Física", anio:5, tema:"Fluidos",
+    nombre:"Principio de Arquímedes", latex:"E = \\rho_{liq} \\cdot g \\cdot V_{sum}",
+    variables:[
+      {simbolo:"E", nombre:"Empuje", unidad:"N", desc:"Fuerza hacia arriba que hace el líquido"},
+      {simbolo:"rho", nombre:"Densidad del líquido", unidad:"kg/m³", tex:"\\rho_{liq}", defecto:"1000"},
+      {simbolo:"g", nombre:"Gravedad", unidad:"m/s²", defecto:"9,8"},
+      {simbolo:"Vsum", nombre:"Volumen sumergido", unidad:"m³", tex:"V_{sum}", desc:"Volumen de líquido desalojado"},
+    ],
+    despejes:{ E:"rho*g*Vsum", Vsum:"E/(rho*g)", rho:"E/(g*Vsum)" },
+    graficable:true, ejeX:"Vsum",
+    ejemplo:{ target:"E", valores:{Vsum:0.002},
+      texto:"Un objeto que desaloja 2 L de agua (0,002 m³) recibe un empuje de 1000 · 9,8 · 0,002 = 19,6 N. Flota si su peso es menor que eso." }
+  },
+  { // (78)
+    id:"gravitacion", materia:"Física", anio:5, tema:"Campos",
+    nombre:"Gravitación universal", latex:"F_g = G \\cdot \\dfrac{m_1 \\cdot m_2}{d^2}",
+    variables:[
+      {simbolo:"Fg", nombre:"Fuerza gravitatoria", unidad:"N", tex:"F_g", desc:"Atracción mutua entre las dos masas"},
+      {simbolo:"G", nombre:"Constante de gravitación", unidad:"N·m²/kg²", defecto:"6,674e-11"},
+      {simbolo:"m1", nombre:"Masa 1", unidad:"kg", tex:"m_1"},
+      {simbolo:"m2", nombre:"Masa 2", unidad:"kg", tex:"m_2"},
+      {simbolo:"d", nombre:"Distancia entre centros", unidad:"m"},
+    ],
+    despejes:{ Fg:"G*m1*m2/d^2", d:"sqrt(G*m1*m2/Fg)", m2:"Fg*d^2/(G*m1)", m1:"Fg*d^2/(G*m2)" },
+    graficable:true, ejeX:"d",
+    ejemplo:{ target:"Fg", valores:{m1:"5,97e24", m2:70, d:"6,37e6"},
+      texto:"La Tierra (5,97 × 10²⁴ kg) atrae a una persona de 70 kg en su superficie (6,37 × 10⁶ m del centro) con ≈ 686 N: su peso. Si la distancia se duplica, la fuerza baja a la cuarta parte." }
+  },
+  { // (79)
+    id:"coulomb", materia:"Física", anio:5, tema:"Campos",
+    nombre:"Ley de Coulomb", latex:"F_e = k_e \\cdot \\dfrac{|q_1 \\cdot q_2|}{r^2}",
+    variables:[
+      {simbolo:"Fe", nombre:"Fuerza eléctrica", unidad:"N", tex:"F_e", desc:"Atractiva si las cargas son de distinto signo, repulsiva si son iguales"},
+      {simbolo:"ke", nombre:"Constante de Coulomb", unidad:"N·m²/C²", tex:"k_e", defecto:"8,99e9"},
+      {simbolo:"q1", nombre:"Carga 1", unidad:"C", tex:"q_1"},
+      {simbolo:"q2", nombre:"Carga 2", unidad:"C", tex:"q_2"},
+      {simbolo:"r", nombre:"Distancia", unidad:"m"},
+    ],
+    despejes:{ Fe:"ke*abs(q1*q2)/r^2", r:"sqrt(ke*abs(q1*q2)/Fe)" },
+    graficable:true, ejeX:"r",
+    ejemplo:{ target:"Fe", valores:{q1:"1e-6", q2:"2e-6", r:0.1},
+      texto:"Dos cargas de 1 μC y 2 μC a 10 cm se repelen con 8,99 × 10⁹ · 2 × 10⁻¹² / 0,01 ≈ 1,8 N. Como en la gravitación, la fuerza cae con el cuadrado de la distancia." }
+  },
+  { // (80)
+    id:"trabajo-energia", materia:"Física", anio:5, tema:"Trabajo y energía",
+    nombre:"Teorema trabajo-energía", latex:"W_{neto} = \\tfrac{1}{2} m v_f^2 - \\tfrac{1}{2} m v_0^2",
+    variables:[
+      {simbolo:"W", nombre:"Trabajo neto", unidad:"J", tex:"W_{neto}", desc:"El de todas las fuerzas juntas; es igual a la variación de energía cinética"},
+      {simbolo:"m", nombre:"Masa", unidad:"kg"},
+      {simbolo:"vf", nombre:"Velocidad final", unidad:"m/s", tex:"v_f"},
+      {simbolo:"v0", nombre:"Velocidad inicial", unidad:"m/s", tex:"v_0"},
+    ],
+    despejes:{ W:"0.5*m*vf^2 - 0.5*m*v0^2", vf:"sqrt(2*W/m + v0^2)", v0:"sqrt(vf^2 - 2*W/m)", m:"2*W/(vf^2 - v0^2)" },
+    graficable:false,
+    ejemplo:{ target:"W", valores:{m:2, vf:10, v0:0},
+      texto:"Para llevar 2 kg del reposo a 10 m/s hace falta un trabajo neto de ½ · 2 · 100 − 0 = 100 J: exactamente la energía cinética que ganó." }
+  },
+
+  // ---------- 6º año · Química ----------
+  { // (81)
+    id:"molalidad", materia:"Química", anio:6, tema:"Concentración de soluciones",
+    nombre:"Molalidad", latex:"m = \\dfrac{n_{st}}{m_{sv}}",
+    variables:[
+      {simbolo:"mol", nombre:"Molalidad", unidad:"mol/kg", tex:"m", desc:"Moles de soluto por kilogramo de solvente (no de solución)"},
+      {simbolo:"nst", nombre:"Moles de soluto", unidad:"mol", tex:"n_{st}"},
+      {simbolo:"msv", nombre:"Masa de solvente", unidad:"kg", tex:"m_{sv}"},
+    ],
+    despejes:{ mol:"nst/msv", nst:"mol*msv", msv:"nst/mol" },
+    graficable:false,
+    ejemplo:{ target:"mol", valores:{nst:0.5, msv:2},
+      texto:"0,5 moles de soluto en 2 kg de agua dan 0,25 mol/kg. A diferencia de la molaridad, no cambia con la temperatura porque usa masa y no volumen." }
+  },
+  { // (82)
+    id:"normalidad", materia:"Química", anio:6, tema:"Concentración de soluciones",
+    nombre:"Normalidad", latex:"N = M \\cdot \\theta",
+    variables:[
+      {simbolo:"N", nombre:"Normalidad", unidad:"eq/L", desc:"Equivalentes por litro"},
+      {simbolo:"M", nombre:"Molaridad", unidad:"mol/L"},
+      {simbolo:"theta", nombre:"Factor de equivalencia", unidad:"", tex:"\\theta", desc:"H⁺ u OH⁻ que aporta cada molécula, o electrones transferidos"},
+    ],
+    despejes:{ N:"M*theta", M:"N/theta", theta:"N/M" },
+    graficable:false,
+    ejemplo:{ target:"N", valores:{M:0.5, theta:2},
+      texto:"Ácido sulfúrico 0,5 mol/L: como cada molécula aporta 2 H⁺, su normalidad es 1 eq/L." }
+  },
+  { // (83)
+    id:"fraccion-molar", materia:"Química", anio:6, tema:"Mezclas",
+    nombre:"Fracción molar", latex:"X_i = \\dfrac{n_i}{n_{total}}",
+    variables:[
+      {simbolo:"Xi", nombre:"Fracción molar", unidad:"", tex:"X_i", desc:"Entre 0 y 1; las de todos los componentes suman 1"},
+      {simbolo:"ni", nombre:"Moles del componente", unidad:"mol", tex:"n_i"},
+      {simbolo:"ntot", nombre:"Moles totales", unidad:"mol", tex:"n_{total}"},
+    ],
+    despejes:{ Xi:"ni/ntot", ni:"Xi*ntot", ntot:"ni/Xi" },
+    graficable:false,
+    ejemplo:{ target:"Xi", valores:{ni:2, ntot:8},
+      texto:"En una mezcla de 8 moles donde 2 son de oxígeno, la fracción molar del oxígeno es 0,25." }
+  },
+  { // (84)
+    id:"dalton", materia:"Química", anio:6, tema:"Mezclas",
+    nombre:"Presiones parciales (Dalton)", latex:"P_i = X_i \\cdot P_{total}",
+    variables:[
+      {simbolo:"Pp", nombre:"Presión parcial", unidad:"atm", tex:"P_i", desc:"La que ejercería ese gas solo en el recipiente"},
+      {simbolo:"Xi", nombre:"Fracción molar", unidad:"", tex:"X_i"},
+      {simbolo:"Ptot", nombre:"Presión total", unidad:"atm", tex:"P_{total}", desc:"Suma de todas las parciales"},
+    ],
+    despejes:{ Pp:"Xi*Ptot", Xi:"Pp/Ptot", Ptot:"Pp/Xi" },
+    graficable:false,
+    ejemplo:{ target:"Pp", valores:{Xi:0.21, Ptot:1},
+      texto:"El aire a 1 atm tiene 21 % de oxígeno (X = 0,21), así que la presión parcial del O₂ es 0,21 atm." }
+  },
+  { // (85)
+    id:"hess", materia:"Química", anio:6, tema:"Termodinámica",
+    nombre:"Entalpía de reacción (ley de Hess)", tipo:"teoria",
+    contenido:[
+      {p:"La entalpía estándar de una reacción se calcula con las entalpías de formación de productos y reactivos, cada una multiplicada por su coeficiente:"},
+      {latex:"\\Delta H^\\circ_{rxn} = \\sum n \\, \\Delta H^\\circ_f(\\text{productos}) - \\sum m \\, \\Delta H^\\circ_f(\\text{reactivos})"},
+      {ul:[
+        "$\\Delta H^\\circ < 0$: reacción exotérmica (libera calor).",
+        "$\\Delta H^\\circ > 0$: reacción endotérmica (absorbe calor)."
+      ]},
+      {p:"La ley de Hess dice que $\\Delta H$ no depende del camino: si una reacción se puede escribir como suma de otras, su entalpía es la suma de las entalpías de esas etapas. Se expresa en kJ/mol."}
+    ]
+  },
+  { // (86)
+    id:"gibbs", materia:"Química", anio:6, tema:"Termodinámica",
+    nombre:"Energía libre de Gibbs", latex:"\\Delta G = \\Delta H - T \\cdot \\Delta S",
+    variables:[
+      {simbolo:"DG", nombre:"Energía libre", unidad:"kJ", tex:"\\Delta G", desc:"Si es negativa, el proceso es espontáneo"},
+      {simbolo:"DH", nombre:"Entalpía", unidad:"kJ", tex:"\\Delta H", desc:"Calor intercambiado a presión constante"},
+      {simbolo:"T", nombre:"Temperatura", unidad:"K"},
+      {simbolo:"DS", nombre:"Entropía", unidad:"kJ/K", tex:"\\Delta S", desc:"Cambio en el desorden del sistema"},
+    ],
+    despejes:{ DG:"DH - T*DS", DH:"DG + T*DS", T:"(DH - DG)/DS", DS:"(DH - DG)/T" },
+    graficable:true, ejeX:"T",
+    ejemplo:{ target:"DG", valores:{DH:-92, T:298, DS:-0.2},
+      texto:"Para la síntesis de amoníaco a 298 K: ΔG = −92 − 298 · (−0,2) = −32,4 kJ. Es negativa: la reacción es espontánea a esa temperatura." }
+  },
+  { // (87)
+    id:"constante-equilibrio", materia:"Química", anio:6, tema:"Equilibrio químico",
+    nombre:"Constante de equilibrio (Kc)", tipo:"teoria",
+    contenido:[
+      {p:"Para una reacción reversible en equilibrio $aA + bB \\rightleftharpoons cC + dD$, el cociente entre productos y reactivos (cada concentración elevada a su coeficiente) es constante a una temperatura dada:"},
+      {latex:"K_c = \\dfrac{[C]^c \\, [D]^d}{[A]^a \\, [B]^b}"},
+      {ul:[
+        "$K_c \\gg 1$: el equilibrio está desplazado hacia los productos.",
+        "$K_c \\ll 1$: predominan los reactivos.",
+        "Las concentraciones van en mol/L; los sólidos y líquidos puros no se incluyen."
+      ]}
+    ]
+  },
+  { // (88)
+    id:"kp-kc", materia:"Química", anio:6, tema:"Equilibrio químico",
+    nombre:"Relación entre Kp y Kc", latex:"K_p = K_c \\cdot (R \\cdot T)^{\\Delta n}",
+    variables:[
+      {simbolo:"Kp", nombre:"Kp", unidad:"", tex:"K_p", desc:"Constante en función de presiones parciales"},
+      {simbolo:"Kc", nombre:"Kc", unidad:"", tex:"K_c", desc:"Constante en función de concentraciones"},
+      {simbolo:"R", nombre:"Constante de los gases", unidad:"atm·L/(mol·K)", defecto:"0,082"},
+      {simbolo:"T", nombre:"Temperatura", unidad:"K"},
+      {simbolo:"Dn", nombre:"Δn", unidad:"", tex:"\\Delta n", desc:"Moles gaseosos de productos menos moles gaseosos de reactivos"},
+    ],
+    despejes:{ Kp:"Kc*(R*T)^Dn", Kc:"Kp/(R*T)^Dn" },
+    graficable:false,
+    ejemplo:{ target:"Kp", valores:{Kc:2, T:300, Dn:1},
+      texto:"Si Kc = 2 a 300 K y la reacción produce un mol gaseoso más de los que consume (Δn = 1), Kp = 2 · (0,082 · 300)¹ ≈ 49,2. Cuando Δn = 0, Kp y Kc son iguales." }
+  },
+  { // (89)
+    id:"ph", materia:"Química", anio:6, tema:"Ácidos y bases",
+    nombre:"pH", latex:"pH = -\\log[H_3O^+]",
+    variables:[
+      {simbolo:"pH", nombre:"pH", unidad:"", tex:"pH", desc:"Menor que 7 es ácido; 7 neutro; mayor que 7 básico"},
+      {simbolo:"H", nombre:"Concentración de H₃O⁺", unidad:"mol/L", tex:"[H_3O^+]", desc:"Podés escribirla como 1e-3"},
+    ],
+    despejes:{ pH:"-log10(H)", H:"10^(-pH)" },
+    graficable:false,
+    ejemplo:{ target:"pH", valores:{H:"1e-3"},
+      texto:"Una solución con [H₃O⁺] = 10⁻³ mol/L tiene pH 3: ácida. Cada unidad de pH es un cambio de 10 veces en la concentración." }
+  },
+  { // (90)
+    id:"poh", materia:"Química", anio:6, tema:"Ácidos y bases",
+    nombre:"pOH", latex:"pOH = -\\log[OH^-]",
+    variables:[
+      {simbolo:"pOH", nombre:"pOH", unidad:"", tex:"pOH"},
+      {simbolo:"OH", nombre:"Concentración de OH⁻", unidad:"mol/L", tex:"[OH^-]"},
+    ],
+    despejes:{ pOH:"-log10(OH)", OH:"10^(-pOH)" },
+    graficable:false,
+    ejemplo:{ target:"pOH", valores:{OH:"1e-5"},
+      texto:"Una solución con [OH⁻] = 10⁻⁵ mol/L tiene pOH 5 y, por lo tanto, pH 9: básica." }
+  },
+  { // (91)
+    id:"ph-poh", materia:"Química", anio:6, tema:"Ácidos y bases",
+    nombre:"Relación pH y pOH", latex:"pH + pOH = 14",
+    variables:[
+      {simbolo:"pOH", nombre:"pOH", unidad:"", tex:"pOH"},
+      {simbolo:"pH", nombre:"pH", unidad:"", tex:"pH"},
+    ],
+    despejes:{ pOH:"14 - pH", pH:"14 - pOH" },
+    graficable:false,
+    ejemplo:{ target:"pOH", valores:{pH:3},
+      texto:"A 25 °C, una solución de pH 3 tiene pOH 11. La suma siempre da 14 porque el producto iónico del agua es 10⁻¹⁴." }
+  },
+  { // (92)
+    id:"kw", materia:"Química", anio:6, tema:"Ácidos y bases",
+    nombre:"Producto iónico del agua (Kw)", latex:"K_w = [H_3O^+] \\cdot [OH^-] = 1{,}0 \\times 10^{-14}",
+    variables:[
+      {simbolo:"OH", nombre:"Concentración de OH⁻", unidad:"mol/L", tex:"[OH^-]"},
+      {simbolo:"H", nombre:"Concentración de H₃O⁺", unidad:"mol/L", tex:"[H_3O^+]"},
+    ],
+    despejes:{ OH:"1e-14/H", H:"1e-14/OH" },
+    graficable:false,
+    ejemplo:{ target:"OH", valores:{H:"1e-3"},
+      texto:"Si [H₃O⁺] = 10⁻³, entonces [OH⁻] = 10⁻¹⁴ / 10⁻³ = 10⁻¹¹ mol/L. Cuando una sube, la otra baja: su producto es siempre 10⁻¹⁴ a 25 °C." }
+  },
+  { // (93)
+    id:"ka", materia:"Química", anio:6, tema:"Ácidos y bases",
+    nombre:"Constante de acidez (Ka)", latex:"K_a = \\dfrac{[A^-] \\cdot [H_3O^+]}{[HA]}",
+    variables:[
+      {simbolo:"Ka", nombre:"Ka", unidad:"", tex:"K_a", desc:"Cuanto mayor, más fuerte es el ácido"},
+      {simbolo:"A", nombre:"Concentración de A⁻", unidad:"mol/L", tex:"[A^-]", desc:"Base conjugada"},
+      {simbolo:"H", nombre:"Concentración de H₃O⁺", unidad:"mol/L", tex:"[H_3O^+]"},
+      {simbolo:"HA", nombre:"Concentración de HA", unidad:"mol/L", tex:"[HA]", desc:"Ácido sin disociar"},
+    ],
+    despejes:{ Ka:"A*H/HA", H:"Ka*HA/A", HA:"A*H/Ka" },
+    graficable:false,
+    ejemplo:{ target:"Ka", valores:{A:"1e-3", H:"1e-3", HA:0.1},
+      texto:"Un ácido débil 0,1 mol/L que se disocia hasta [H₃O⁺] = [A⁻] = 10⁻³ tiene Ka = 10⁻⁶ / 0,1 = 10⁻⁵." }
+  },
+  { // (94)
+    id:"henderson", materia:"Química", anio:6, tema:"Ácidos y bases",
+    nombre:"Henderson-Hasselbalch", latex:"pH = pK_a + \\log \\dfrac{[\\text{Base}]}{[\\text{Ácido}]}",
+    variables:[
+      {simbolo:"pH", nombre:"pH del buffer", unidad:"", tex:"pH"},
+      {simbolo:"pKa", nombre:"pKa", unidad:"", tex:"pK_a", desc:"−log(Ka) del ácido"},
+      {simbolo:"B", nombre:"Concentración de base", unidad:"mol/L", tex:"[\\text{Base}]", desc:"La base conjugada"},
+      {simbolo:"Ac", nombre:"Concentración de ácido", unidad:"mol/L", tex:"[\\text{Ácido}]"},
+    ],
+    despejes:{ pH:"pKa + log10(B/Ac)", pKa:"pH - log10(B/Ac)", B:"Ac*10^(pH - pKa)", Ac:"B/10^(pH - pKa)" },
+    graficable:false,
+    ejemplo:{ target:"pH", valores:{pKa:4.75, B:0.1, Ac:0.1},
+      texto:"Un buffer de ácido acético y acetato en partes iguales (pKa 4,75) tiene pH 4,75: cuando base y ácido son iguales, el logaritmo vale 0." }
+  },
+  { // (95)
+    id:"fem-celda", materia:"Química", anio:6, tema:"Electroquímica",
+    nombre:"Potencial de una pila", latex:"E^\\circ_{celda} = E^\\circ_{\\text{cátodo}} - E^\\circ_{\\text{ánodo}}",
+    variables:[
+      {simbolo:"Ecel", nombre:"Potencial de la celda", unidad:"V", tex:"E^\\circ_{celda}", desc:"Si es positivo, la pila funciona espontáneamente"},
+      {simbolo:"Ecat", nombre:"Potencial del cátodo", unidad:"V", tex:"E^\\circ_{\\text{cátodo}}", desc:"Donde ocurre la reducción"},
+      {simbolo:"Ean", nombre:"Potencial del ánodo", unidad:"V", tex:"E^\\circ_{\\text{ánodo}}", desc:"Donde ocurre la oxidación"},
+    ],
+    despejes:{ Ecel:"Ecat - Ean", Ecat:"Ecel + Ean", Ean:"Ecat - Ecel" },
+    graficable:false,
+    ejemplo:{ target:"Ecel", valores:{Ecat:0.34, Ean:-0.76},
+      texto:"Pila de Daniell: cátodo de cobre (+0,34 V) y ánodo de cinc (−0,76 V). E° = 0,34 − (−0,76) = 1,10 V." }
+  },
+  { // (96)
+    id:"faraday", materia:"Química", anio:6, tema:"Electroquímica",
+    nombre:"Ley de Faraday (electrólisis)", latex:"m = \\dfrac{M \\cdot I \\cdot t}{z \\cdot F}",
+    variables:[
+      {simbolo:"m", nombre:"Masa depositada", unidad:"g"},
+      {simbolo:"M", nombre:"Masa molar", unidad:"g/mol"},
+      {simbolo:"I", nombre:"Corriente", unidad:"A"},
+      {simbolo:"t", nombre:"Tiempo", unidad:"s"},
+      {simbolo:"z", nombre:"Electrones por ion", unidad:"", desc:"Cu²⁺ → 2, Ag⁺ → 1"},
+      {simbolo:"F", nombre:"Constante de Faraday", unidad:"C/mol", defecto:"96500", desc:"Carga de un mol de electrones"},
+    ],
+    despejes:{ m:"M*I*t/(z*F)", t:"m*z*F/(M*I)", I:"m*z*F/(M*t)" },
+    graficable:true, ejeX:"t",
+    ejemplo:{ target:"m", valores:{M:63.5, I:2, t:3600, z:2},
+      texto:"Con 2 A durante una hora (3600 s) se depositan 63,5 · 2 · 3600 / (2 · 96500) ≈ 2,37 g de cobre." }
+  },
+
+  // ---------- 6º año · Física ----------
+  { // (97)
+    id:"resistividad", materia:"Física", anio:6, tema:"Circuitos",
+    nombre:"Resistencia de un conductor", latex:"R = \\rho \\cdot \\dfrac{L}{A}",
+    variables:[
+      {simbolo:"R", nombre:"Resistencia", unidad:"Ω"},
+      {simbolo:"rho", nombre:"Resistividad", unidad:"Ω·m", tex:"\\rho", desc:"Propia del material; cobre ≈ 1,7 × 10⁻⁸"},
+      {simbolo:"L", nombre:"Longitud", unidad:"m", desc:"Más largo, más resistencia"},
+      {simbolo:"A", nombre:"Sección", unidad:"m²", desc:"Más grueso, menos resistencia"},
+    ],
+    despejes:{ R:"rho*L/A", L:"R*A/rho", A:"rho*L/R", rho:"R*A/L" },
+    graficable:true, ejeX:"L",
+    ejemplo:{ target:"R", valores:{rho:"1,7e-8", L:100, A:"1e-6"},
+      texto:"100 m de cable de cobre de 1 mm² (10⁻⁶ m²) tienen 1,7 × 10⁻⁸ · 100 / 10⁻⁶ = 1,7 Ω." }
+  },
+  { // (98)
+    id:"resistencias-serie", materia:"Física", anio:6, tema:"Circuitos",
+    nombre:"Resistencias en serie", latex:"R_{eq} = R_1 + R_2 + R_3",
+    variables:[
+      {simbolo:"Req", nombre:"Resistencia equivalente", unidad:"Ω", tex:"R_{eq}", desc:"Siempre mayor que cada una"},
+      {simbolo:"R1", nombre:"R₁", unidad:"Ω", tex:"R_1"},
+      {simbolo:"R2", nombre:"R₂", unidad:"Ω", tex:"R_2"},
+      {simbolo:"R3", nombre:"R₃", unidad:"Ω", tex:"R_3", defecto:"0", desc:"Dejalo en 0 si solo hay dos"},
+    ],
+    despejes:{ Req:"R1 + R2 + R3", R1:"Req - R2 - R3", R2:"Req - R1 - R3" },
+    graficable:false,
+    ejemplo:{ target:"Req", valores:{R1:10, R2:20, R3:30},
+      texto:"Tres resistencias de 10, 20 y 30 Ω en serie equivalen a 60 Ω. La misma corriente pasa por todas." }
+  },
+  { // (99)
+    id:"resistencias-paralelo", materia:"Física", anio:6, tema:"Circuitos",
+    nombre:"Resistencias en paralelo", latex:"R_{eq} = \\dfrac{R_1 \\cdot R_2}{R_1 + R_2}",
+    variables:[
+      {simbolo:"Req", nombre:"Resistencia equivalente", unidad:"Ω", tex:"R_{eq}", desc:"Siempre menor que la más chica"},
+      {simbolo:"R1", nombre:"R₁", unidad:"Ω", tex:"R_1"},
+      {simbolo:"R2", nombre:"R₂", unidad:"Ω", tex:"R_2"},
+    ],
+    despejes:{ Req:"R1*R2/(R1 + R2)", R1:"Req*R2/(R2 - Req)", R2:"Req*R1/(R1 - Req)" },
+    graficable:false,
+    ejemplo:{ target:"Req", valores:{R1:6, R2:3},
+      texto:"6 Ω y 3 Ω en paralelo equivalen a 6 · 3 / 9 = 2 Ω. Todas reciben la misma tensión y la corriente se reparte." }
+  },
+  { // (100)
+    id:"desintegracion", materia:"Física", anio:6, tema:"Física nuclear",
+    nombre:"Desintegración radiactiva", latex:"N(t) = N_0 \\cdot e^{-\\lambda t}",
+    variables:[
+      {simbolo:"N", nombre:"Núcleos que quedan", unidad:"", tex:"N(t)"},
+      {simbolo:"N0", nombre:"Núcleos iniciales", unidad:"", tex:"N_0"},
+      {simbolo:"lambda", nombre:"Constante de desintegración", unidad:"1/s", tex:"\\lambda", desc:"Propia de cada isótopo; mayor λ, decae más rápido"},
+      {simbolo:"t", nombre:"Tiempo", unidad:"s"},
+    ],
+    despejes:{ N:"N0*exp(-lambda*t)", N0:"N/exp(-lambda*t)", t:"-log(N/N0)/lambda", lambda:"-log(N/N0)/t" },
+    graficable:true, ejeX:"t",
+    ejemplo:{ target:"N", valores:{N0:1000, lambda:0.1, t:10},
+      texto:"De 1000 núcleos con λ = 0,1 s⁻¹, a los 10 s quedan 1000 · e⁻¹ ≈ 368. El gráfico es una exponencial decreciente: nunca llega a cero." }
+  },
+
+];
+
+/* =========================================================================
+   2) MOTOR — genérico. No depende de qué fórmulas haya cargadas.
+   ========================================================================= */
+const $ = (s,el=document)=>el.querySelector(s);
+const nf = new Intl.NumberFormat('es-AR',{maximumFractionDigits:4});
+// Formato de números: notación científica para muy grandes o muy chicos (Avogadro, Coulomb, Kw…)
+function fmt(v){
+  if(typeof v!=='number' || !isFinite(v)) return String(v);
+  const a=Math.abs(v);
+  if(v!==0 && (a>=1e7 || a<1e-4)){
+    const [mant,exp]=v.toExponential(3).split('e');
+    return `${nf.format(parseFloat(mant))} × 10^${parseInt(exp,10)}`;
+  }
+  return nf.format(v);
+}
+const ORDEN_MATERIAS=["Matemática","Ciencias Naturales","Fisicoquímica","Física","Química"];
+
+const state = { materia:"", anio:"", busqueda:"", formulaId:null, target:null, values:{}, xVar:null };
+
+// Acepta coma o punto decimal (uso rioplatense)
+function parseNum(s){
+  s = String(s).trim();
+  if(s==="") return NaN;
+  if(s.includes(',')) s = s.replace(/\./g,'').replace(',', '.');
+  return Number(s);
+}
+function currentFormula(){ return FORMULAS.find(f=>f.id===state.formulaId) || null; }
+// Constantes precargadas (g = 9,8; R = 0,082; etc.): la variable trae `defecto` y el campo aparece completo, pero editable
+function valoresIniciales(f){
+  const v={};
+  (f.variables||[]).forEach(x=>{ if(x.defecto!==undefined) v[x.simbolo]=String(x.defecto); });
+  return v;
+}
+
+/* --- Filtros --- */
+function initFilters(){
+  const materias = [...new Set(FORMULAS.map(f=>f.materia))]
+    .sort((a,b)=>(ORDEN_MATERIAS.indexOf(a)+1||99)-(ORDEN_MATERIAS.indexOf(b)+1||99));
+  const mSel = $('#f-materia');
+  mSel.innerHTML = materias.map(m=>`<option>${m}</option>`).join('');
+  state.materia = materias[0];
+  mSel.onchange = ()=>{ state.materia = mSel.value; refreshAnios(); renderList(); };
+  const q = $('#f-buscar');
+  q.oninput = ()=>{ state.busqueda = q.value.trim().toLowerCase(); renderList(); };
+  refreshAnios();
+}
+const sinAcentos = s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function refreshAnios(){
+  const anios = [...new Set(FORMULAS.filter(f=>f.materia===state.materia).map(f=>f.anio))].sort((a,b)=>a-b);
+  const aSel = $('#f-anio');
+  aSel.innerHTML = `<option value="">Todos</option>` + anios.map(a=>`<option value="${a}">${a}º</option>`).join('');
+  state.anio = "";
+  aSel.onchange = ()=>{ state.anio = aSel.value; renderList(); };
+}
+
+/* --- Lista de fórmulas agrupadas por tema --- */
+function renderList(){
+  const cont = $('#lista');
+  const q = sinAcentos(state.busqueda);
+  let items = q ? FORMULAS.slice() : FORMULAS.filter(f=>f.materia===state.materia);   // al buscar, se busca en todo
+  if(!q && state.anio!=="") items = items.filter(f=>String(f.anio)===String(state.anio));
+  if(q){  // cada palabra buscada debe coincidir con el comienzo de una palabra del nombre o del tema
+    const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const pals=q.split(/\s+/).map(w=>new RegExp('(^|[^a-z0-9])'+esc(w)));
+    items = items.filter(f=>{ const hay=sinAcentos(f.nombre+' '+f.tema); return pals.every(re=>re.test(hay)); });
+  }
+  items.sort((a,b)=>a.anio-b.anio);
+  if(items.length===0){ cont.innerHTML = `<div class="empty-list">${q?'No encontré fórmulas con ese nombre.':'No hay fórmulas para este filtro.'}</div>`; return; }
+
+  const temas = [...new Set(items.map(f=>f.tema))];
+  cont.innerHTML = temas.map(tema=>{
+    const fs = items.filter(f=>f.tema===tema);
+    return `<div class="tema-group">
+      <div class="tema-title">${tema}${q?` · ${fs[0].materia}`:''}</div>
+      ${fs.map(f=>`<button class="formula-item ${f.id===state.formulaId?'active':''}" data-id="${f.id}">
+        ${f.nombre}${f.tipo==='teoria'?'<span class="badge">teoría</span>':''}<small>${f.materia} · ${f.anio}º año</small>
+      </button>`).join('')}
+    </div>`;
+  }).join('');
+
+  cont.querySelectorAll('.formula-item').forEach(b=>{
+    b.onclick = ()=>openFormula(b.dataset.id);
+  });
+}
+
+/* --- Abrir una fórmula en el espacio de trabajo --- */
+function openFormula(id){
+  state.formulaId = id;
+  const f = currentFormula();
+  state.target = (f.tipo==='teoria') ? null : f.variables[0].simbolo;   // teoría no tiene variables
+  state.values = valoresIniciales(f);
+  state.xVar = null;
+  renderList();
+  renderWorkspace();
+}
+
+function renderWorkspace(){
+  const f = currentFormula();
+  if(f.tipo==='teoria'){ renderTeoria(f); return; }
+  const ws = $('#workspace');
+  ws.innerHTML = `
+    <div class="ws-meta">${f.materia} · ${f.anio}º año · ${f.tema}</div>
+    <div class="ws-title">${f.nombre}</div>
+    <div class="formula-plate"><span id="plate"></span></div>
+
+    <div class="section-label">¿Qué es cada cosa?</div>
+    <div class="legend" id="legend"></div>
+
+    <div class="section-label">¿Qué querés calcular?</div>
+    <div class="targets" id="targets"></div>
+
+    <div class="section-label">Datos</div>
+    <div class="inputs" id="inputs"></div>
+
+    <div class="calc-row">
+      <button class="calc" id="btn-calc">Calcular</button>
+      ${f.graficable?'<button class="calc secondary" id="btn-graph">Graficar</button>':''}
+      ${f.ejemplo?'<button class="calc ghost" id="btn-ej">Ver ejemplo</button>':''}
+    </div>
+    <div class="msg-error" id="err"></div>
+    <div class="example-note" id="ej-note"></div>
+
+    <div class="result" id="result">
+      <div class="r-val" id="r-val"></div>
+      <div class="r-steps" id="r-steps"></div>
+    </div>
+
+    <div class="graph-block" id="graph-block">
+      <div class="graph-head">
+        <div class="section-label">Gráfico</div>
+        <div class="xsel">En función de
+          <select id="x-sel"></select>
+        </div>
+      </div>
+      <canvas id="plot"></canvas>
+    </div>
+  `;
+
+  katex.render(markedLatex(f), $('#plate'), {throwOnError:false, trust:true, strict:'ignore'});
+  renderLegend();
+  renderTargets();
+  renderInputs();
+  $('#btn-calc').onclick = compute;
+  const bg=$('#btn-graph'); if(bg) bg.onclick = graficar;
+  const be=$('#btn-ej');    if(be) be.onclick = verEjemplo;
+}
+
+/* --- Leyenda: cada variable como chip; al tocarla se resalta en la fórmula --- */
+// Envuelve cada símbolo de la fórmula en una clase para poder resaltarlo.
+// Cada variable puede indicar `tex` (cómo aparece en la fórmula); si no, se usa `simbolo`.
+function markedLatex(f){
+  const toks={};
+  f.variables.forEach(v=>{ const t=v.tex||v.simbolo; (toks[t]=toks[t]||[]).push(v.simbolo); });
+  const keys=Object.keys(toks).sort((a,b)=>b.length-a.length);   // los más largos primero (x_v antes que x)
+  if(!keys.length) return f.latex;
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp('(^|[\\s\\S])('+keys.map(esc).join('|')+')(?![A-Za-z])','g');
+  return f.latex.replace(re,(m,pre,tok)=>{
+    // una letra pegada a otra letra o a un comando (\dfrac, \log) no es la variable
+    if(/^[A-Za-z]/.test(tok) && /[A-Za-z\\]/.test(pre)) return m;
+    return pre+'{\\htmlClass{var '+toks[tok].map(s=>'var-'+s).join(' ')+'}{'+tok+'}}';   // con llaves: sirve también en subíndices
+  });
+}
+function setHL(sym,on){ document.querySelectorAll('#plate .var-'+sym).forEach(el=>el.classList.toggle('on',on)); }
+function renderLegend(){
+  const f=currentFormula();
+  $('#legend').innerHTML=f.variables.map(v=>`
+    <button class="chip" type="button" data-s="${v.simbolo}">
+      <span class="chip-sym">${katex.renderToString(v.tex||v.simbolo,{throwOnError:false})}</span>
+      <span class="chip-txt"><b>${v.nombre}${v.unidad?` (${v.unidad})`:''}</b>${v.desc?`<small>${v.desc}</small>`:''}</span>
+    </button>`).join('');
+  $('#legend').querySelectorAll('.chip').forEach(ch=>{
+    const s=ch.dataset.s;
+    ch.onmouseenter=()=>setHL(s,true);
+    ch.onmouseleave=()=>{ if(!ch.classList.contains('active')) setHL(s,false); };
+    ch.onclick=()=>{ const on=!ch.classList.contains('active');
+      $('#legend').querySelectorAll('.chip.active').forEach(o=>{ o.classList.remove('active'); setHL(o.dataset.s,false); });
+      ch.classList.toggle('active',on); setHL(s,on); };
+  });
+}
+
+/* --- Vista de teoría (texto + fórmulas, sin campos para completar) --- */
+function escHtml(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function renderInline(text){            // renderiza fórmulas escritas entre signos $
+  const parts=String(text).split('$'); let out='';
+  for(let i=0;i<parts.length;i++)
+    out += (i%2===1) ? katex.renderToString(parts[i],{throwOnError:false}) : escHtml(parts[i]);
+  return out;
+}
+function renderTeoria(f){
+  const ws=$('#workspace');
+  const blocks=(f.contenido||[]).map(b=>{
+    if(b.h)  return `<h3 class="t-h">${escHtml(b.h)}</h3>`;
+    if(b.p)  return `<p class="t-p">${renderInline(b.p)}</p>`;
+    if(b.ul) return `<ul class="t-ul">${b.ul.map(i=>`<li>${renderInline(i)}</li>`).join('')}</ul>`;
+    if(b.latex) return `<div class="formula-plate t-plate">${katex.renderToString(b.latex,{throwOnError:false,displayMode:true})}</div>`;
+    return '';
+  }).join('');
+  ws.innerHTML = `
+    <div class="ws-meta">${f.materia} · ${f.anio}º año · ${f.tema}</div>
+    <div class="ws-title">${f.nombre} <span class="badge badge-lg">teoría</span></div>
+    <div class="t-body">${blocks}</div>`;
+}
+
+function renderTargets(){
+  const f = currentFormula();
+  $('#targets').innerHTML = f.variables.map(v=>{
+    const canSolve = !!f.despejes[v.simbolo];
+    if(!canSolve) return '';
+    return `<button class="target ${v.simbolo===state.target?'active':''}" data-s="${v.simbolo}">${v.nombre}</button>`;
+  }).join('');
+  $('#targets').querySelectorAll('.target').forEach(b=>{
+    b.onclick = ()=>{ state.target=b.dataset.s; hideResult(); renderTargets(); renderInputs(); };
+  });
+}
+
+// Campos a completar: solo las variables que realmente usa el despeje elegido
+// (así una fórmula con dos resultados, como x1/x2, no pide el otro resultado como dato)
+function inputsFor(f){
+  let used=null;
+  try{ used=new Set(math.parse(f.despejes[state.target]).filter(n=>n.isSymbolNode).map(n=>n.name)); }catch(e){}
+  return f.variables.filter(v=> v.simbolo!==state.target && (!used || used.has(v.simbolo)));
+}
+
+function renderInputs(){
+  const f = currentFormula();
+  const ins = inputsFor(f);
+  $('#inputs').innerHTML = ins.map(v=>`
+    <div>
+      <label class="field" for="in-${v.simbolo}">${v.nombre}</label>
+      <div class="in-unit ${v.unidad && v.unidad.length>6?'long':''}">
+        <input type="text" inputmode="decimal" id="in-${v.simbolo}" data-s="${v.simbolo}"
+               placeholder="0" value="${state.values[v.simbolo] ?? ''}">
+        ${v.unidad?`<span class="unit">${v.unidad}</span>`:''}
+      </div>
+    </div>`).join('');
+  $('#inputs').querySelectorAll('input').forEach(inp=>{
+    inp.oninput = ()=>{ state.values[inp.dataset.s]=inp.value; $('#ej-note')?.classList.remove('show'); };
+  });
+  // selector de eje X para el gráfico (la fórmula puede sugerir uno con `ejeX`)
+  const xsel = $('#x-sel');
+  if(f.graficable){
+    xsel.innerHTML = ins.map(v=>`<option value="${v.simbolo}">${v.nombre}</option>`).join('');
+    state.xVar = (f.ejeX && ins.some(v=>v.simbolo===f.ejeX)) ? f.ejeX : (ins[0]?.simbolo || null);
+    xsel.value = state.xVar;
+    xsel.onchange = ()=>{ state.xVar=xsel.value; graficar(); };
+  }
+}
+
+function hideResult(){ ['#result','#graph-block','#err','#ej-note'].forEach(s=>$(s)?.classList.remove('show')); }
+function showError(msg){ const e=$('#err'); e.textContent=msg; e.classList.add('show'); $('#result').classList.remove('show'); }
+
+// Lee los datos cargados. `omitir` = variable que puede quedar vacía (el eje X al graficar).
+function readScope(f, omitir){
+  const scope={}, faltan=[];
+  for(const v of inputsFor(f)){
+    const n=parseNum(state.values[v.simbolo] ?? '');
+    if(Number.isNaN(n)){ if(v.simbolo!==omitir) faltan.push(v.nombre); continue; }
+    scope[v.simbolo]=n;
+  }
+  return {scope,faltan};
+}
+function evalTarget(f, scope){
+  let r; try{ r=math.evaluate(f.despejes[state.target], scope); }catch(e){ return NaN; }
+  return (typeof r==='number' && isFinite(r)) ? r : NaN;
+}
+
+/* --- Calcular --- */
+function compute(){
+  const f = currentFormula();
+  const {scope,faltan}=readScope(f);
+  if(faltan.length){ showError(`Revisá los datos: falta completar ${faltan.join(', ')}.`); return; }
+
+  const res=evalTarget(f, scope);
+  if(Number.isNaN(res)){ showError('El resultado no es válido con esos datos (¿división por cero o raíz negativa?).'); return; }
+
+  const tvar = f.variables.find(v=>v.simbolo===state.target);
+  $('#err').classList.remove('show');
+  $('#r-val').innerHTML = `${tvar.simbolo} = ${fmt(res)}${tvar.unidad?`<span class="u">${tvar.unidad}</span>`:''}`;
+  $('#r-steps').textContent = buildSteps(f, scope, res);
+  $('#result').classList.add('show');
+
+  // si el gráfico ya estaba a la vista, lo actualizo con los datos nuevos
+  if(f.graficable && $('#graph-block').classList.contains('show')) graficar();
+  return res;
+}
+
+/* --- Graficar: dibuja la función con los datos cargados; el eje X puede quedar vacío --- */
+function graficar(){
+  const f = currentFormula();
+  if(!f.graficable || !state.xVar) return;
+  const {scope,faltan}=readScope(f, state.xVar);
+  if(faltan.length){ showError(`Para graficar falta completar ${faltan.join(', ')}.`); return; }
+  $('#err').classList.remove('show');
+  const x0 = scope[state.xVar];                 // puede ser undefined: entonces no se marca el punto
+  const y0 = (x0!==undefined) ? evalTarget(f, scope) : undefined;
+  state._graph = {scope, xVar:state.xVar, x0, y0:(Number.isNaN(y0)?undefined:y0)};
+  $('#graph-block').classList.add('show');
+  drawGraph();
+  $('#graph-block').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+/* --- Ver ejemplo: carga datos de muestra, calcula y grafica --- */
+function verEjemplo(){
+  const f = currentFormula(); const ej=f.ejemplo; if(!ej) return;
+  state.target = ej.target || state.target;
+  state.values = valoresIniciales(f); Object.entries(ej.valores).forEach(([k,v])=>state.values[k]=String(v));
+  renderTargets(); renderInputs();
+  const note=$('#ej-note');
+  note.innerHTML = `<b>Ejemplo.</b> ${ej.texto||''}`;
+  note.classList.add('show');
+  const res=compute();
+  if(res!==undefined && f.graficable) graficar();
+}
+
+// Muestra el paso a paso: v = d / t = 100 / 20
+function buildSteps(f, scope, res){
+  let expr = f.despejes[state.target];
+  const syms = Object.keys(scope).sort((a,b)=>b.length-a.length); // más largos primero
+  let sub = expr;
+  for(const s of syms){
+    const v=scope[s], txt = v<0 ? `(${fmt(v)})` : fmt(v);
+    sub = sub.replace(new RegExp('\\b'+s+'\\b','g'), txt);
+  }
+  return `${state.target} = ${bonito(expr)} = ${bonito(sub)}`;
+}
+// Versión legible de una expresión interna: cos(A*pi/180) → cos(A°), sqrt → √, * → ·
+function bonito(e){
+  return String(e)
+    .replace(/\(\s*([^()]+?)\s*\*\s*pi\s*\/\s*180\s*\)/g,'($1°)')
+    .replace(/\*\s*180\s*\/\s*pi/g,' (en grados)')
+    .replace(/\bsqrt\(/g,'√(').replace(/\bcbrt\(/g,'∛(').replace(/\blog10\(/g,'log(').replace(/\bexp\(/g,'e^(')
+    .replace(/\*/g,'·');
+}
+
+/* --- Gráfico (canvas propio, sin dependencias) --- */
+// Rango "redondo" para los ejes: paso 1, 2 o 5 × 10^k, con unas 5 divisiones
+function niceRange(min, max, n=5){
+  const raw=(max-min)/n || 1;
+  const mag=Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm=raw/mag;
+  const step=(norm<1.5?1: norm<3?2: norm<7?5:10)*mag;
+  const lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step;
+  const fix=v=>parseFloat(v.toPrecision(12));         // evita 0,30000000004
+  return {lo:fix(lo), hi:fix(hi), step:fix(step)};
+}
+function drawGraph(){
+  const f = currentFormula();
+  const cv = $('#plot'); if(!cv) return;
+  const dpr = window.devicePixelRatio||1;
+  const W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,W,H);
+
+  const pad = {l:52,r:14,t:14,b:34};
+  const g = state._graph; if(!g) return;
+  const xVar=g.xVar, x0=g.x0, y0=g.y0;
+
+  // dominio en X: incluye el cero y el valor cargado (o un rango genérico si el eje X quedó vacío)
+  let xmin, xmax;
+  if(x0===undefined || x0===0){ xmin=-10; xmax=10; }
+  else { const lo=Math.min(0,x0), hi=Math.max(0,x0), w=hi-lo;
+         const pad=Math.max(w*0.5, (10-w)/2);        // ancho mínimo 10 para que se vea la forma de la curva
+         xmin=lo-pad; xmax=hi+pad; }
+  ({lo:xmin, hi:xmax} = niceRange(xmin, xmax));
+
+  // muestreo
+  const N=140, pts=[];
+  const sc={...g.scope};
+  for(let i=0;i<=N;i++){
+    const xv = xmin + (xmax-xmin)*i/N;
+    sc[xVar]=xv;
+    let yv; try{ yv=math.evaluate(f.despejes[state.target], sc); }catch{ yv=NaN; }
+    if(typeof yv==='number' && isFinite(yv)) pts.push([xv,yv]);
+  }
+  if(pts.length<2){ return; }
+
+  const ys=pts.map(p=>p[1]); if(y0!==undefined) ys.push(y0);
+  let ymin=Math.min(...ys), ymax=Math.max(...ys);
+  if(ymin===ymax){ ymin-=1; ymax+=1; }
+  const ypad=(ymax-ymin)*0.08; ymin-=ypad; ymax+=ypad;
+  let ystep; ({lo:ymin, hi:ymax, step:ystep} = niceRange(ymin, ymax));
+  const xstep = niceRange(xmin, xmax).step;
+
+  const X = v=> pad.l + (v-xmin)/(xmax-xmin)*(W-pad.l-pad.r);
+  const Y = v=> H-pad.b - (v-ymin)/(ymax-ymin)*(H-pad.t-pad.b);
+
+  // grilla con valores redondos
+  ctx.strokeStyle='#EDF0F5'; ctx.lineWidth=1; ctx.fillStyle='#5B6577'; ctx.font='11px "Space Grotesk", monospace';
+  for(let gx=xmin; gx<=xmax+xstep*1e-6; gx+=xstep){
+    ctx.beginPath(); ctx.moveTo(X(gx),pad.t); ctx.lineTo(X(gx),H-pad.b); ctx.stroke();
+    ctx.textAlign='center'; ctx.fillText(fmt(gx), X(gx), H-pad.b+16);
+  }
+  for(let gy=ymin; gy<=ymax+ystep*1e-6; gy+=ystep){
+    ctx.beginPath(); ctx.moveTo(pad.l,Y(gy)); ctx.lineTo(W-pad.r,Y(gy)); ctx.stroke();
+    ctx.textAlign='right'; ctx.fillText(fmt(gy), pad.l-6, Y(gy)+3);
+  }
+
+  // ejes en cero (si entran en el rango)
+  ctx.strokeStyle='#B9C2D0'; ctx.lineWidth=1.2;
+  if(xmin<=0 && 0<=xmax){ ctx.beginPath(); ctx.moveTo(X(0),pad.t); ctx.lineTo(X(0),H-pad.b); ctx.stroke(); }
+  if(ymin<=0 && 0<=ymax){ ctx.beginPath(); ctx.moveTo(pad.l,Y(0)); ctx.lineTo(W-pad.r,Y(0)); ctx.stroke(); }
+
+  // curva
+  ctx.strokeStyle='#16213A'; ctx.lineWidth=2; ctx.beginPath();
+  pts.forEach((p,i)=> i? ctx.lineTo(X(p[0]),Y(p[1])) : ctx.moveTo(X(p[0]),Y(p[1])));
+  ctx.stroke();
+
+  // punto actual
+  if(x0!==undefined && y0!==undefined && x0>=xmin && x0<=xmax){
+    ctx.strokeStyle='#F2A100'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(X(x0),H-pad.b); ctx.lineTo(X(x0),Y(y0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l,Y(y0)); ctx.lineTo(X(x0),Y(y0)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#F2A100'; ctx.beginPath(); ctx.arc(X(x0),Y(y0),5,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
+  }
+
+  // etiquetas de ejes
+  const xv=f.variables.find(v=>v.simbolo===xVar);
+  const tv=f.variables.find(v=>v.simbolo===state.target);
+  ctx.fillStyle='#5B6577'; ctx.font='12px "IBM Plex Sans", sans-serif';
+  ctx.textAlign='center'; ctx.fillText(`${xv.nombre} (${xVar})`, (pad.l+W-pad.r)/2, H-4);
+  ctx.save(); ctx.translate(12,(pad.t+H-pad.b)/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText(`${tv.nombre} (${state.target})`,0,0); ctx.restore();
+}
+
+let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if($('#graph-block')?.classList.contains('show')) drawGraph(); },150); });
+
+/* --- Pantalla completa (con salida elegante si no está disponible) --- */
+(function(){
+  const btn=$('#fs-btn'), label=$('#fs-label'); if(!btn) return;
+  const root=document.documentElement;
+  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  const openTab=()=>window.open(location.href,'_blank','noopener'); // iPhone o iframe sin permiso
+  function enter(){
+    const req=root.requestFullscreen||root.webkitRequestFullscreen;
+    if(!req){ openTab(); return; }
+    let p; try{ p=req.call(root); }catch(e){ openTab(); return; }
+    if(p&&p.catch) p.catch(openTab);
+  }
+  function exit(){ const ex=document.exitFullscreen||document.webkitExitFullscreen; if(ex) ex.call(document); }
+  btn.onclick=()=>{ fsEl()?exit():enter(); };
+  const sync=()=>{ label.textContent=fsEl()?'Salir de pantalla completa':'Pantalla completa'; };
+  document.addEventListener('fullscreenchange',sync);
+  document.addEventListener('webkitfullscreenchange',sync);
+  sync();
+})();
+
+/* --- Arranque --- */
+initFilters();
+renderList();
+</script>
+</body>
+</html>

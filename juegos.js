@@ -72,7 +72,7 @@ const JUEGOS = [
     nombre: "Fórmulas",
     tema: "Herramientas",
     descripcion: "Elegí una fórmula de secundaria, cargá los datos y mirá el procedimiento paso a paso.",
-    enlace: "https://www.fundaciondd.org.ar/apps/formulas",
+    enlace: "juegos/formulas/",
     imagen: "imagenes/formulas.svg",
     boton: "Abrir",
   },
