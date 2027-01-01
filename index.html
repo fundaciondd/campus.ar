@@ -11,8 +11,8 @@
 :root{--coral:#e95648;--tinta:#252a26}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--tinta);color-scheme:light;font:17px/1.5 "Noto Sans","Open Sans",Arial,sans-serif;overflow-x:clip}
-h1,h2,p{margin:0}
-h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em}
 a{color:inherit;text-decoration:none}
 .franja{background:var(--coral);padding:clamp(24px,4vw,48px) max(16px,calc(50vw - 560px)) clamp(80px,12vw,150px)}
 .franja h1{font-size:clamp(36px,6vw,52px)}
@@ -21,7 +21,7 @@ main{padding:0 max(16px,calc(50vw - 560px)) 56px;margin-top:calc(-1*clamp(56px,9
 .juego{display:block;border-radius:20px}
 .foto{display:block;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:var(--tinta);color:#fff;position:relative}
 .foto img{width:100%;height:100%;object-fit:cover;display:block}
-#grilla .foto{aspect-ratio:4/3;box-shadow:inset 0 0 0 1px #d5d8d5}#grilla .foto img{border:1px solid #d5d8d5;border-radius:20px}
+.grilla .foto{aspect-ratio:4/3;box-shadow:inset 0 0 0 1px #d5d8d5}.grilla .foto img{border:1px solid #d5d8d5;border-radius:20px}
 .foto b{position:absolute;inset:0;display:grid;place-items:center;font-size:88px;font-weight:800}
 .juego h2{font-size:26px}
 .tema{font-size:15px;font-weight:600;color:#a32f23}
@@ -39,8 +39,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinta);outline-offs
 #temas{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 20px}
 #temas button{font:600 16px "Noto Sans",Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--tinta);background:#fff;color:var(--tinta);cursor:pointer}
 #temas button[aria-pressed=true]{background:var(--tinta);color:#fff}
-#grilla{display:grid;gap:32px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+section{margin-top:44px}
+section>h2{font-size:32px;padding-bottom:10px;margin-bottom:22px;border-bottom:4px solid var(--coral)}
+.grilla{display:grid;gap:32px 24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grilla h3{font-size:24px}
+/* Los temas con uno o dos juegos van en tarjetas apaisadas, para no dejar huecos. */
+.pocos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pocos .juego{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.pocos .txt{padding:0}
+@media(max-width:900px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}.pocos{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#destacado .juego{grid-template-columns:minmax(0,1fr)}#destacado .txt{padding:20px}}
+@media(max-width:600px){section{margin-top:36px}section>h2{font-size:28px}.grilla{grid-template-columns:minmax(0,1fr);gap:22px}.grilla .juego{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:start}.grilla .txt{padding:0;gap:4px}.grilla h3{font-size:20px}.grilla p{font-size:16px;line-height:1.4}.grilla .foto{border-radius:14px}.grilla .foto img{border-radius:14px}.grilla .jugar{min-height:44px;padding:0 20px}}
 </style>
 </head>
 <body>
@@ -51,7 +60,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinta);outline-offs
 <main>
   <div id="destacado"></div>
   <div id="temas" role="group" aria-label="Filtrar por tema"></div>
-  <div id="grilla"></div>
+  <div id="secciones"></div>
 </main>
 <script src="juegos.js"></script>
 <script>
@@ -61,26 +70,31 @@ const el=(tag,clase,texto)=>{const e=document.createElement(tag);if(clase)e.clas
 const lista=typeof JUEGOS==='undefined'?null:JUEGOS;
 const temasDe=j=>[].concat(j.tema||[]);
 // Los juegos abren en una pestaña nueva: ocupan toda la pantalla y guardan bien el progreso.
-const tarjeta=j=>{
+const tarjeta=(j,grande)=>{
   const a=el('a','juego');a.href=j.enlace;a.target='_blank';a.rel='noopener';
   const f=el('span','foto'),inicial=()=>f.replaceChildren(el('b','',j.nombre[0]));
   if(j.imagen){const i=el('img');i.alt='';i.onerror=inicial;i.src=j.imagen;f.append(i)}else inicial();
   const t=el('div','txt');
-  t.append(el('span','tema',temasDe(j).join(' y ')),el('h2','',j.nombre),el('p','',j.descripcion),el('span','jugar',j.boton||'Jugar'));
+  if(grande)t.append(el('span','tema',temasDe(j).join(' y ')));
+  t.append(el(grande?'h2':'h3','',j.nombre),el('p','',j.descripcion),el('span','jugar',j.boton||'Jugar'));
   a.append(f,t);return a;
 };
 let tema='';
 const temas=lista?[...new Set(lista.flatMap(temasDe))]:[];
 const pintar=()=>{
-  const ver=lista.filter(j=>!tema||temasDe(j).includes(tema));
-  $('destacado').replaceChildren(...ver.slice(0,1).map(tarjeta));
-  $('grilla').replaceChildren(...ver.slice(1).map(tarjeta));
+  // Arriba va el primer juego de la lista. Debajo, los demás agrupados por su primer tema; con un filtro, los de ese tema.
+  const ver=lista.filter(j=>!tema||temasDe(j).includes(tema)),[primero,...resto]=ver;
+  $('destacado').replaceChildren(...(primero?[tarjeta(primero,true)]:[]));
+  const grupos=(tema?[tema]:[...temas,'']).map(t=>[t,tema?resto:resto.filter(j=>(temasDe(j)[0]||'')===t)]).filter(g=>g[1].length);
+  $('secciones').replaceChildren(...grupos.map(([t,js])=>{
+    const s=el('section'),g=el('div','grilla'+(js.length<3?' pocos':''));
+    g.append(...js.map(j=>tarjeta(j)));s.append(el('h2','',tema?'Más de '+tema:t||'Otros juegos'),g);return s}));
   $('temas').replaceChildren(...(temas.length>1?['',...temas]:[]).map(t=>{
     const b=el('button','',t||'Todos');b.id='tema-'+(t||'todos');b.setAttribute('aria-pressed',t===tema);
     b.onclick=()=>{tema=t;pintar();$(b.id).focus()};return b}));
 };
 if(lista)pintar();
-else $('grilla').textContent='No se pudo leer la lista de juegos. Revisá juegos.js: suele faltar una coma o una comilla.';
+else $('secciones').textContent='No se pudo leer la lista de juegos. Revisá juegos.js: suele faltar una coma o una comilla.';
 }
 </script>
 </body>

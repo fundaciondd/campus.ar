@@ -1,7 +1,7 @@
 // LISTA DE JUEGOS
 // Para sumar uno, copiá un bloque completo, de { hasta },  y cambiá los textos entre comillas.
-// El primero de la lista aparece destacado, en grande.
-//   tema: uno ("Náutica") o varios (["Física", "Lógica"]). Los botones de arriba salen de acá.
+// El primero de la lista aparece destacado, en grande. Los demás se agrupan solos por tema.
+//   tema: uno ("Náutica") o varios (["Física", "Lógica"]). Los botones y los títulos salen de acá; si hay varios, se agrupa por el primero.
 //   enlace: la carpeta del juego ("juegos/mi-juego/") o una dirección completa ("https://...")
 //   imagen: opcional. Una captura apaisada guardada en la carpeta "imagenes".
 //   boton: opcional. El texto del botón; si no lo ponés, dice "Jugar".
@@ -18,14 +18,14 @@ const JUEGOS = [
     tema: "Náutica",
     descripcion: "Vela ligera y kitesurf en 27 temas: primero ves la maniobra y después la hacés vos.",
     enlace: "https://fundaciondd.github.io/atodavela/",
-    imagen: "imagenes/a-toda-vela.jpg",
+    imagen: "imagenes/a-toda-vela.svg",
   },
   {
     nombre: "Ejercicios náuticos",
     tema: "Náutica",
     descripcion: "Once recorridos para mirar, pensar y navegar en pantalla antes de salir al agua.",
     enlace: "juegos/ejercicios-nauticos/",
-    imagen: "imagenes/ejercicios-nauticos.jpg",
+    imagen: "imagenes/ejercicios-nauticos.svg",
   },
   {
     nombre: "Detectives de la colmena",
@@ -67,7 +67,7 @@ const JUEGOS = [
     tema: "Apicultura",
     descripcion: "Seis juegos con la abejita Mielina para llegar a primer grado: letras, sonidos, números y trazos.",
     enlace: "https://www.fundaciondd.org.ar/apps/colmenadejuegos",
-    imagen: "imagenes/colmena-de-juegos.jpg",
+    imagen: "imagenes/colmena-de-juegos.svg",
   },
   {
     nombre: "Circuito de Ingenio 2026",
