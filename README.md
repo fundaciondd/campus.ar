@@ -1,27 +1,25 @@
 # Juegos de Campus.ar
 
-Página con el catálogo de juegos, para publicar en GitHub Pages e insertar en Google Sites.
+Esta es la página de juegos que se ve en [campus.ar/juegos](https://www.campus.ar/juegos). Lo que cambies acá aparece ahí en unos minutos, sin tocar Google Sites.
+
+## Cambiar un texto
+
+1. Abrí [`juegos.js`](juegos.js) y tocá el lápiz.
+2. Cambiá solo lo que está entre comillas.
+3. Tocá **Commit changes**.
 
 ## Sumar un juego
 
-1. Subí la carpeta del juego dentro de `juegos/`. El archivo principal tiene que llamarse `index.html`. Si el juego ya está publicado en otra dirección, salteá este paso.
-2. Opcional: subí una captura apaisada a `imagenes/`.
-3. Abrí `juegos.js` en GitHub, tocá el lápiz, copiá un bloque de `{` a `},` y cambiá los textos.
-4. Tocá **Commit changes**. En unos minutos aparece en Campus.ar, sin tocar Google Sites.
+1. Subí la carpeta del juego a [`juegos/`](juegos), con su archivo principal llamado `index.html`. Si el juego ya está publicado en otra dirección, salteá este paso.
+2. En [`juegos.js`](juegos.js), copiá un bloque de `{` a `},`, pegalo debajo y cambiá los textos.
+3. Tocá **Commit changes**.
 
-Usá nombres de carpetas y archivos en minúscula, sin espacios ni acentos.
+Usá nombres de carpetas en minúscula, sin espacios ni acentos.
 
-## Archivos
+## Ver los resultados
 
-- `index.html`: la página.
-- `juegos.js`: la lista de juegos. Es lo único que se edita para sumar uno.
-- `juegos/`: los juegos.
-- `imagenes/`: capturas, ilustraciones y símbolo de Campus.ar.
-- `juegos/envios.js`: la dirección de la planilla de Google que recibe los resultados. Vacía, no se envía nada.
-- `planilla/`: el código de esa planilla y los pasos para activarla.
+Circuito de Ingenio y Misión Colmena guardan los resultados en una planilla de Google. Si hay que cambiarla, seguí [estos pasos](planilla/INSTRUCCIONES.md).
 
-`juegos/` incluye las copias de los juegos y apps que estaban en Netlify: Misión Colmena (5), Circuito de Ingenio, Fórmulas, Dislexia y Discalculia.
+---
 
-`juegos/mision-colmena/` es la app que reúne los cinco juegos con un solo formulario (versión 0.90). No envía datos: todo queda en el dispositivo.
-
-Tinajitos usa la biblioteca de física Planck.js (licencia MIT, incluida en su carpeta).
+Tinajitos usa la biblioteca Planck.js (licencia MIT).

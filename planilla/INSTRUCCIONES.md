@@ -1,14 +1,13 @@
 # Planilla de resultados
 
-Recibe los datos de Circuito de Ingenio y de los cinco juegos de Misión Colmena. Se activa una sola vez.
+**Ya está funcionando.** Estos pasos son solo para usar otra planilla.
 
-1. En Google Drive: **Nuevo > Hojas de cálculo de Google**. Ponele un nombre, por ejemplo "Juegos · resultados".
-2. En la planilla: **Extensiones > Apps Script**. Borrá lo que aparece, pegá todo el contenido de `Code.gs` y guardá.
-3. **Implementar > Nueva implementación**. En el engranaje elegí **Aplicación web**. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquier persona**.
-4. Tocá **Implementar** y autorizá el acceso con tu cuenta.
-5. Copiá la **URL de la aplicación web**, que termina en `/exec`.
-6. En GitHub, abrí `juegos/envios.js`, tocá el lápiz, pegá la dirección entre las comillas y tocá **Commit changes**.
+1. Creá una planilla de Google y abrí **Extensiones > Apps Script**.
+2. Borrá lo que aparece, pegá todo el contenido de [`Code.gs`](Code.gs) y guardá.
+3. Tocá **Implementar > Nueva implementación** y elegí **Aplicación web**. Ejecutar como: **Yo**. Acceso: **Cualquier persona**.
+4. Tocá **Implementar**, autorizá con tu cuenta y copiá la dirección que termina en `/exec`.
+5. Abrí [`juegos/envios.js`](../juegos/envios.js), tocá el lápiz, reemplazá la dirección entre comillas y tocá **Commit changes**.
 
-La planilla guarda datos personales de chicos: compartila solo con quien tenga que verla. La dirección `/exec` queda a la vista en el repositorio público; permite agregar filas, no leerlas.
+Para dejar de guardar resultados, borrá la dirección y dejá las comillas vacías.
 
-Si cambiás `Code.gs`: **Implementar > Administrar implementaciones > lápiz > Versión: Nueva > Implementar**. La dirección no cambia.
+La planilla tiene datos de menores: compartila solo con quien los necesite.
