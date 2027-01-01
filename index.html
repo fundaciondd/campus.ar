@@ -47,6 +47,10 @@ section>h2{font-size:32px;padding-bottom:10px;margin-bottom:22px;border-bottom:4
 .pocos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pocos .juego{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
 .pocos .txt{padding:0}
+footer{background:var(--tinta);color:#fff;padding:26px max(16px,calc(50vw - 560px));font-size:15px}
+footer a{font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
+footer a:hover{color:#ffb3aa}
+footer a:focus-visible{outline-color:#fff}
 @media(max-width:900px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}.pocos{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#destacado .juego{grid-template-columns:minmax(0,1fr)}#destacado .txt{padding:20px}}
 @media(max-width:600px){section{margin-top:36px}section>h2{font-size:28px}.grilla{grid-template-columns:minmax(0,1fr);gap:22px}.grilla .juego{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:start}.grilla .txt{padding:0;gap:4px}.grilla h3{font-size:20px}.grilla p{font-size:16px;line-height:1.4}.grilla .foto{border-radius:14px}.grilla .foto img{border-radius:14px}.grilla .jugar{min-height:44px;padding:0 20px}}
@@ -62,6 +66,9 @@ section>h2{font-size:32px;padding-bottom:10px;margin-bottom:22px;border-bottom:4
   <div id="temas" role="group" aria-label="Filtrar por tema"></div>
   <div id="secciones"></div>
 </main>
+<footer>
+  <p>© 2026 - 2027 <a href="https://fundaciondd.org.ar/" target="_blank" rel="noopener">fdd</a>. Todos los derechos reservados. <span aria-hidden="true">|</span> Diseño y administración: <a href="https://estudiodonolo.com/?utm_source=campus_ar&amp;utm_medium=footer&amp;utm_campaign=credito_autor" target="_blank" rel="noopener">Estudio dad</a></p>
+</footer>
 <script src="juegos.js"></script>
 <script>
 {
