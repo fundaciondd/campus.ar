@@ -16,7 +16,7 @@ const JUEGOS = [
     nombre: "A toda vela",
     tema: "Náutica",
     descripcion: "Vela ligera y kitesurf en 27 temas: primero ves la maniobra y después la hacés vos.",
-    enlace: "https://monkeyhorde-cloud.github.io/atodavela/",
+    enlace: "https://fundaciondd.github.io/atodavela/",
     imagen: "imagenes/a-toda-vela.jpg",
   },
   {
@@ -74,6 +74,22 @@ const JUEGOS = [
     descripcion: "Elegí una fórmula de secundaria, cargá los datos y mirá el procedimiento paso a paso.",
     enlace: "juegos/formulas/",
     imagen: "imagenes/formulas.svg",
+    boton: "Abrir",
+  },
+  {
+    nombre: "Entender la dislexia",
+    tema: "Inclusión",
+    descripcion: "Ponete por un rato en el lugar de quien lee con esfuerzo. Es para conocer y empatizar, no un diagnóstico.",
+    enlace: "juegos/dislexia/",
+    imagen: "imagenes/dislexia.svg",
+    boton: "Abrir",
+  },
+  {
+    nombre: "Entender la discalculia",
+    tema: "Inclusión",
+    descripcion: "Ponete por un rato en el lugar de quien vive los números con esfuerzo. Es para conocer y empatizar, no un diagnóstico.",
+    enlace: "juegos/discalculia/",
+    imagen: "imagenes/discalculia.svg",
     boton: "Abrir",
   },
 ];
