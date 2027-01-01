@@ -20,7 +20,7 @@ Usá nombres de carpetas y archivos en minúscula, sin espacios ni acentos.
 - `juegos/envios.js`: la dirección de la planilla de Google que recibe los resultados. Vacía, no se envía nada.
 - `planilla/`: el código de esa planilla y los pasos para activarla.
 
-`juegos/` incluye las copias de los juegos y apps que estaban en Netlify: Misión Colmena (5), Circuito de Ingenio, Fórmulas, Dislexia y Discalculia. En `juegos.js`, los botones de Misión Colmena y Circuito de Ingenio todavía abren sus páginas en fundaciondd.org.ar.
+`juegos/` incluye las copias de los juegos y apps que estaban en Netlify: Misión Colmena (5), Circuito de Ingenio, Fórmulas, Dislexia y Discalculia.
 
 `juegos/mision-colmena/` es la app que reúne los cinco juegos con un solo formulario (versión 0.90). No envía datos: todo queda en el dispositivo.
 
