@@ -1,10 +1,3 @@
-// LISTA DE JUEGOS
-// Para sumar uno, copiá un bloque completo, de { hasta },  y cambiá los textos entre comillas.
-// El primero de la lista aparece destacado, en grande. Los demás se agrupan solos por tema.
-//   tema: uno ("Náutica") o varios (["Física", "Lógica"]). Los botones y los títulos salen de acá; si hay varios, se agrupa por el primero.
-//   enlace: la carpeta del juego ("juegos/mi-juego/") o una dirección completa ("https://...")
-//   imagen: opcional. Una captura apaisada guardada en la carpeta "imagenes".
-//   boton: opcional. El texto del botón; si no lo ponés, dice "Jugar".
 const JUEGOS = [
   {
     nombre: "Tinajitos",
