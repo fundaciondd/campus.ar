@@ -1,13 +1,14 @@
 // LISTA DE JUEGOS
 // Para sumar uno, copiá un bloque completo, de { hasta },  y cambiá los textos entre comillas.
 // El primero de la lista aparece destacado, en grande.
+//   tema: uno ("Náutica") o varios (["Física", "Lógica"]). Los botones de arriba salen de acá.
 //   enlace: la carpeta del juego ("juegos/mi-juego/") o una dirección completa ("https://...")
 //   imagen: opcional. Una captura apaisada guardada en la carpeta "imagenes".
 //   boton: opcional. El texto del botón; si no lo ponés, dice "Jugar".
 const JUEGOS = [
   {
     nombre: "Tinajitos",
-    tema: "Física",
+    tema: ["Física", "Lógica"],
     descripcion: "Derribá la obra con catapulta, ballesta o trebuchet. También hay choques de esferas y circuitos de poleas.",
     enlace: "juegos/tinajitos/",
     imagen: "imagenes/tinajitos.jpg",
@@ -62,6 +63,13 @@ const JUEGOS = [
     imagen: "imagenes/miel-en-equilibrio.jpg",
   },
   {
+    nombre: "Colmena de juegos",
+    tema: "Apicultura",
+    descripcion: "Seis juegos con la abejita Mielina para llegar a primer grado: letras, sonidos, números y trazos.",
+    enlace: "https://www.fundaciondd.org.ar/apps/colmenadejuegos",
+    imagen: "imagenes/colmena-de-juegos.jpg",
+  },
+  {
     nombre: "Circuito de Ingenio 2026",
     tema: "Lógica",
     descripcion: "Cinco desafíos seguidos y contra reloj: sujiko, sudoku, kenken, lógica y pensamiento lateral.",
@@ -70,7 +78,7 @@ const JUEGOS = [
   },
   {
     nombre: "Fórmulas",
-    tema: "Herramientas",
+    tema: "Lógica",
     descripcion: "Elegí una fórmula de secundaria, cargá los datos y mirá el procedimiento paso a paso.",
     enlace: "juegos/formulas/",
     imagen: "imagenes/formulas.svg",

@@ -59,19 +59,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinta);outline-offs
 const $=id=>document.getElementById(id);
 const el=(tag,clase,texto)=>{const e=document.createElement(tag);if(clase)e.className=clase;if(texto)e.textContent=texto;return e};
 const lista=typeof JUEGOS==='undefined'?null:JUEGOS;
+const temasDe=j=>[].concat(j.tema||[]);
 // Los juegos abren en una pestaña nueva: ocupan toda la pantalla y guardan bien el progreso.
 const tarjeta=j=>{
   const a=el('a','juego');a.href=j.enlace;a.target='_blank';a.rel='noopener';
   const f=el('span','foto'),inicial=()=>f.replaceChildren(el('b','',j.nombre[0]));
   if(j.imagen){const i=el('img');i.alt='';i.onerror=inicial;i.src=j.imagen;f.append(i)}else inicial();
   const t=el('div','txt');
-  t.append(el('span','tema',j.tema),el('h2','',j.nombre),el('p','',j.descripcion),el('span','jugar',j.boton||'Jugar'));
+  t.append(el('span','tema',temasDe(j).join(' y ')),el('h2','',j.nombre),el('p','',j.descripcion),el('span','jugar',j.boton||'Jugar'));
   a.append(f,t);return a;
 };
 let tema='';
-const temas=lista?[...new Set(lista.map(j=>j.tema).filter(Boolean))]:[];
+const temas=lista?[...new Set(lista.flatMap(temasDe))]:[];
 const pintar=()=>{
-  const ver=lista.filter(j=>!tema||j.tema===tema);
+  const ver=lista.filter(j=>!tema||temasDe(j).includes(tema));
   $('destacado').replaceChildren(...ver.slice(0,1).map(tarjeta));
   $('grilla').replaceChildren(...ver.slice(1).map(tarjeta));
   $('temas').replaceChildren(...(temas.length>1?['',...temas]:[]).map(t=>{
