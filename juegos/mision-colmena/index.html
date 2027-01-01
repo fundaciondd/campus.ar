@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Misión Colmena: aprender haciendo. Cinco juegos educativos gratuitos sobre apicultura para estudiantes de secundaria. Un proyecto de la Fundación Darío Donolo.">
+<meta name="robots" content="index, follow">
+<title>Misión Colmena · aprender haciendo</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3B2A1A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Misión Colmena · aprender haciendo">
+<meta property="og:description" content="Cinco juegos educativos gratuitos sobre apicultura. Se juegan en tu dispositivo, también sin conexión.">
+<meta property="og:image" content="https://fundaciondd.github.io/campus.ar/juegos/mision-colmena/og.jpg">
+<meta property="og:url" content="https://fundaciondd.github.io/campus.ar/juegos/mision-colmena/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fundaciondd.github.io/campus.ar/juegos/mision-colmena/og.jpg">
+<style>
+/* ===== TEMA COMÚN DE LA SERIE MISIÓN COLMENA (v0.90) ===== */
+:root{
+  --mc-crema:#FFF8E7; --mc-crema-2:#F5E7C6; --mc-papel:#FFFDF6;
+  --mc-miel:#F2B134; --mc-miel-claro:#FAD98A; --mc-ambar:#D98600; --mc-ambar-osc:#8F5605;
+  --mc-marron:#3B2A1A; --mc-tinta:#2B1C0E; --mc-tinta-suave:#5C4630;
+  --mc-verde:#466B3B; --mc-rojo:#B44536; --mc-linea:#E0CFA6; --mc-linea-fuerte:#C9B183; --mc-foco:#134A8E;
+  --mc-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mc-serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --mc-sombra:0 1px 0 #E4D3A8, 0 2px 10px rgba(59,42,26,.08);
+  --mc-radio:10px; --mc-ancho:960px; --mc-margen:16px;
+}
+html{background:var(--mc-crema)}
+body{margin:0;background:var(--mc-crema);color:var(--mc-tinta);font-family:var(--mc-sans);font-size:16px;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--mc-serif);color:var(--mc-marron);font-weight:600;line-height:1.2;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:1.9rem} h2{font-size:1.35rem} h3{font-size:1.12rem} h4{font-size:1rem}
+a{color:var(--mc-ambar-osc)}
+:focus-visible{outline:3px solid var(--mc-foco);outline-offset:2px}
+.envoltorio{max-width:var(--mc-ancho);margin:0 auto;padding:var(--mc-margen) var(--mc-margen) 48px;box-sizing:border-box}
+header.serie{background:var(--mc-marron);color:var(--mc-crema);border-bottom:4px solid var(--mc-miel);margin:0;
+  padding:10px max(16px, calc((100% - 960px)/2 + 16px));display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-sizing:border-box}
+.serie img{width:34px;height:34px;flex:0 0 auto}
+.serie .txt{flex:1 1 200px;min-width:0;font-weight:700;font-size:.95rem;line-height:1.25}
+.serie .mc-acciones{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mc-top{font:inherit;font-size:.85rem;font-weight:600;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--mc-miel);background:transparent;color:var(--mc-crema);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.mc-top:hover{background:var(--mc-miel);color:var(--mc-marron)}
+.tarjeta{background:var(--mc-papel);border:1px solid var(--mc-linea);border-radius:var(--mc-radio);padding:16px;margin:0 0 16px;box-shadow:var(--mc-sombra)}
+.tarjeta.tenue{box-shadow:none;background:var(--mc-crema-2)}
+.btn{font-family:var(--mc-sans);font-weight:600;font-size:.95rem;min-height:44px;min-width:44px;padding:9px 16px;border-radius:8px;
+  border:2px solid var(--mc-marron);background:var(--mc-miel);color:var(--mc-marron);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.btn:hover:not([disabled]){background:var(--mc-ambar);color:#fff}
+.btn.sec{background:var(--mc-papel);color:var(--mc-marron);border-color:var(--mc-linea-fuerte)}
+.btn.sec:hover:not([disabled]){background:var(--mc-crema-2);color:var(--mc-marron)}
+.btn.grande{font-size:1.1rem;min-height:56px;padding:12px 22px}
+.btn[disabled],.btn[disabled]:hover{opacity:.45;cursor:not-allowed;background:var(--mc-miel);color:var(--mc-marron)}
+input[type=text],input[type=email],input[type=number],select{width:100%;min-height:44px;padding:10px 12px;font:inherit;color:var(--mc-tinta);background:#fff;border:1px solid var(--mc-linea-fuerte);border-radius:8px;box-sizing:border-box}
+input:focus-visible,select:focus-visible{border-color:var(--mc-ambar-osc)}
+label{font-weight:600;display:block;margin:0 0 4px}
+.mc-opt{font-weight:400;color:var(--mc-tinta-suave);font-size:.85em}
+.campo{margin:0 0 12px;min-width:0}
+.ayuda{margin:4px 0 0;font-size:.85rem;color:var(--mc-tinta-suave)}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:560px){.rejilla{grid-template-columns:1fr}}
+.casilla{display:flex;gap:10px;align-items:flex-start;margin:8px 0 14px}
+.casilla input{width:22px;height:22px;margin:3px 0 0;flex:0 0 auto}
+.casilla label{font-weight:400;margin:0}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.aviso{border-left:5px solid var(--mc-miel);background:#FFF3D6;padding:10px 14px;border-radius:8px;margin:0 0 14px}
+.aviso.bien{border-color:var(--mc-verde);background:#EEF4E9}
+.aviso.mal{border-color:var(--mc-rojo);background:#F8E7E3}
+.aviso p{margin:4px 0}
+footer{font-size:.85rem;color:var(--mc-tinta-suave);text-align:center;border-top:1px solid var(--mc-linea);line-height:1.5;margin:24px 0 0;padding:12px 0 0}
+footer p{margin:6px 0}
+.mc-pie-btn{font:inherit;font-size:.85rem;background:none;border:none;color:var(--mc-ambar-osc);text-decoration:underline;cursor:pointer;padding:4px 6px}
+.vis-oculto{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none !important}
+
+/* ===== portada ===== */
+.portada{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.portada .logo{width:200px;max-width:42%;height:auto;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(59,42,26,.25))}
+.portada>div{flex:1 1 280px;min-width:0}
+.serie-nombre{font-size:.95rem;color:var(--mc-ambar-osc);font-weight:700;margin:0 0 2px;font-family:var(--mc-sans)}
+.portada h1{font-size:2.3rem;margin-bottom:.15em}
+.portada .sub{font-size:1.15rem;color:var(--mc-tinta-suave);margin:0 0 10px}
+.etiquetas{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.etiquetas span{font-size:.8rem;background:var(--mc-crema-2);border:1px solid var(--mc-linea);border-radius:999px;padding:3px 10px}
+@media (max-width:480px){.portada{justify-content:center;text-align:center}.portada .logo{width:160px;max-width:60%}.portada h1{font-size:1.8rem}.etiquetas{justify-content:center}}
+
+.hola{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hola p{margin:0;flex:1 1 220px}
+.hola strong{font-size:1.15rem}
+
+.modos{display:grid;grid-template-columns:1fr;gap:12px}
+.modo-serie{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid var(--mc-miel);border-radius:var(--mc-radio);padding:14px 16px;background:#FFF3D6}
+.modo-serie p{margin:0;flex:1 1 240px}
+.juegos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.juego{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 10px 14px;border:1px solid var(--mc-linea);border-radius:var(--mc-radio);background:#fff;color:var(--mc-tinta);text-decoration:none;position:relative}
+.juego:hover{border-color:var(--mc-ambar);box-shadow:var(--mc-sombra)}
+.juego img{width:120px;height:120px;object-fit:contain}
+.juego .n{font-size:.8rem;color:var(--mc-ambar-osc);font-weight:700}
+.juego .nombre{font-family:var(--mc-serif);font-weight:600;color:var(--mc-marron);font-size:1.05rem;line-height:1.2}
+.juego .sub{font-size:.85rem;color:var(--mc-tinta-suave);margin:0}
+.juego .listo{position:absolute;top:8px;right:8px;background:var(--mc-verde);color:#fff;border-radius:999px;font-size:.75rem;padding:2px 8px}
+.juego .listo.parcial{background:var(--mc-ambar)}
+.bloqueado .juego,.bloqueado .modo-serie .btn{opacity:.55}
+
+table.resultados{width:100%;border-collapse:collapse;font-size:.95rem}
+.resultados th,.resultados td{padding:8px 6px;border-bottom:1px solid var(--mc-linea);text-align:left;vertical-align:top}
+.resultados th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mc-tinta-suave)}
+.resultados td.num{text-align:right;font-variant-numeric:tabular-nums}
+.tabla-envoltura{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.si{color:var(--mc-verde);font-weight:700} .no{color:var(--mc-tinta-suave)}
+
+#mc-conexion{position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:.6rem 2.4rem .6rem 1rem;font-size:14px;line-height:1.35;text-align:center;background:var(--mc-marron);color:var(--mc-miel-claro);box-shadow:0 -2px 8px rgba(0,0,0,.25)}
+#mc-conexion .btn{margin-left:.6rem;min-height:34px;padding:4px 12px;font-size:.9rem;border-color:var(--mc-miel)}
+#mc-conexion .cerrar{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);border:0;background:none;color:inherit;font-size:20px;line-height:1;padding:.2rem .5rem;cursor:pointer}
+dialog{border:1px solid var(--mc-linea);border-radius:var(--mc-radio);padding:0;max-width:min(92vw,640px);color:var(--mc-tinta);background:var(--mc-papel)}
+dialog::backdrop{background:rgba(43,28,14,.45)}
+.dlg-cuerpo{padding:18px 20px}
+.dlg-cuerpo ul{padding-left:20px}
+.dlg-pie{display:flex;justify-content:flex-end;padding:0 20px 16px}
+</style>
+</head>
+<body>
+<header class="serie">
+  <img src="img/logo.svg" alt="">
+  <div class="txt">Misión Colmena: aprender haciendo</div>
+  <span class="mc-acciones"><a class="mc-top" href="#resultados">Mis resultados</a></span>
+</header>
+
+<div class="envoltorio">
+<p class="vis-oculto" id="anuncio" aria-live="polite" role="status"></p>
+
+<main id="principal">
+
+<section class="tarjeta portada" aria-labelledby="titulo">
+  <img class="logo" src="img/logo.svg" alt="Emblema de Misión Colmena: una abeja dentro de un hexágono">
+  <div>
+    <p class="serie-nombre">Misión Colmena: aprender haciendo</p>
+    <h1 id="titulo">Cinco juegos para aprender apicultura</h1>
+    <p class="sub">Castas, emplazamiento, néctar, microclima y comercialización. Cada juego lleva entre 10 y 15 minutos.</p>
+    <p class="etiquetas"><span>Gratuito</span><span>Sin publicidad</span><span>En tu dispositivo</span><span>Funciona sin conexión</span></p>
+  </div>
+</section>
+
+<section class="tarjeta" id="jugador" aria-labelledby="t-jugador">
+  <h2 id="t-jugador">Antes de jugar</h2>
+
+  <div id="saludo" hidden>
+    <div class="hola">
+      <p>Hola, <strong id="saludo-nombre"></strong>. Tus datos ya están cargados: no hace falta volver a escribirlos en ningún juego.</p>
+      <button type="button" class="btn sec" id="btn-editar">Cambiar mis datos</button>
+      <button type="button" class="btn sec" id="btn-borrar">Borrar mis datos</button>
+    </div>
+    <div id="confirmar-borrar" class="aviso mal" hidden>
+      <p>Se van a borrar tus datos y los resultados guardados en este dispositivo. ¿Confirmás?</p>
+      <div class="acciones"><button type="button" class="btn" id="btn-borrar-si">Sí, borrar todo</button><button type="button" class="btn sec" id="btn-borrar-no">No, dejar como está</button></div>
+    </div>
+  </div>
+
+  <form id="form-jugador" novalidate>
+    <p class="ayuda" style="margin:0 0 12px">Los campos con * son obligatorios. Podés usar un alias. Los datos quedan solo en este dispositivo y sirven para los cinco juegos.</p>
+    <div id="errores" role="alert"></div>
+    <div class="rejilla">
+      <div class="campo"><label for="f-nombre">Nombre y apellido / Alias *</label>
+        <input id="f-nombre" name="nombre" type="text" maxlength="60" autocomplete="off" required>
+        <p class="ayuda">Podés escribir tu nombre completo, un alias o tus iniciales.</p></div>
+      <div class="campo"><label for="f-edad">Edad <span class="mc-opt">(optativo)</span></label>
+        <input id="f-edad" name="edad" type="number" min="5" max="120" step="1" inputmode="numeric"></div>
+      <div class="campo"><label for="f-sexo">Sexo <span class="mc-opt">(optativo)</span></label>
+        <select id="f-sexo" name="sexo">
+          <option value="">Sin especificar</option><option>Femenino</option><option>Masculino</option><option>Otro</option><option>Prefiero no responder</option>
+        </select></div>
+      <div class="campo"><label for="f-nacionalidad">Nacionalidad <span class="mc-opt">(optativo)</span></label>
+        <select id="f-nacionalidad" name="nacionalidad">
+          <option value="">Sin especificar</option><option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Chile</option><option>Colombia</option><option>Ecuador</option><option>España</option><option>México</option><option>Paraguay</option><option>Perú</option><option>Uruguay</option><option>Venezuela</option><option>Otra</option><option>Prefiero no responder</option>
+        </select></div>
+      <div class="campo"><label for="f-correo">Correo electrónico <span class="mc-opt">(optativo)</span></label>
+        <input id="f-correo" name="correo" type="email" maxlength="120" autocomplete="off" inputmode="email">
+        <p class="ayuda">Queda solo en este dispositivo. No se envía a ningún servidor.</p></div>
+    </div>
+    <div id="aviso-menor" class="aviso" hidden><p>Sos menor de 18 años: podés usar un alias o tus iniciales.</p></div>
+    <div class="casilla">
+      <input type="checkbox" id="f-pedagogico">
+      <label for="f-pedagogico">Voy a completar cada juego que empiece hasta su devolución final. Si abandono antes, la actividad se considera incompleta.</label>
+    </div>
+    <div class="acciones">
+      <button type="submit" class="btn grande" id="btn-guardar">Guardar y elegir juego</button>
+      <button type="button" class="btn sec" id="btn-cancelar" hidden>Cancelar</button>
+    </div>
+  </form>
+</section>
+
+<section class="tarjeta" id="juegos" aria-labelledby="t-juegos">
+  <h2 id="t-juegos">¿Cómo querés jugar?</h2>
+  <div id="aviso-datos" class="aviso" hidden><p>Primero cargá tus datos en «Antes de jugar».</p></div>
+  <div class="modos">
+    <div class="modo-serie">
+      <p><strong>Jugar los 5 en orden.</strong> Empezás por el juego 1 y, al terminar cada uno, pasás al siguiente sin volver acá.</p>
+      <button type="button" class="btn grande" id="btn-serie">Jugar los 5</button>
+    </div>
+    <p style="margin:6px 0 0"><strong>O elegí un juego:</strong></p>
+    <ul class="juegos" id="lista-juegos"></ul>
+  </div>
+</section>
+
+<section class="tarjeta" id="resultados" aria-labelledby="t-resultados">
+  <h2 id="t-resultados">Mis resultados</h2>
+  <p class="ayuda" style="margin:0 0 10px">Quedan guardados en este dispositivo. Son anónimos: no incluyen tus datos personales.</p>
+  <div id="sin-resultados" class="aviso tenue"><p>Todavía no terminaste ningún juego.</p></div>
+  <div class="tabla-envoltura" id="tabla-resultados" hidden>
+    <table class="resultados">
+      <thead><tr><th>Juego</th><th class="num">Último</th><th class="num">Mejor</th><th>Completo</th><th>Dominio</th><th class="num">Veces</th></tr></thead>
+      <tbody id="cuerpo-resultados"></tbody>
+    </table>
+    <div class="acciones"><button type="button" class="btn sec" id="btn-csv">Descargar CSV</button><button type="button" class="btn sec" id="btn-borrar-resultados">Borrar resultados</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><button type="button" class="mc-pie-btn" id="btn-privacidad">Privacidad</button> · <button type="button" class="mc-pie-btn" id="btn-instalar-ayuda">Usar sin conexión</button></p>
+  <p>Un proyecto de la Fundación Darío Donolo.</p>
+  <p><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="license noopener">Licencia CC BY-SA 4.0</a>: podés copiarlo, adaptarlo y compartirlo citando la fuente y manteniendo la misma licencia.</p>
+  <p id="pie-version">Versión 0.90</p>
+</footer>
+</div>
+
+<dialog id="dlg-privacidad" aria-labelledby="t-priv">
+  <div class="dlg-cuerpo">
+    <h2 id="t-priv">Privacidad</h2>
+    <ul>
+      <li>Los juegos son gratuitos, no tienen publicidad, no usan cookies ni rastreadores y no envían datos a ningún servidor.</li>
+      <li>Los datos que cargás en «Antes de jugar» (nombre o alias, edad, sexo, nacionalidad y correo, si los completás) quedan guardados en este dispositivo para no pedírtelos en cada juego. Los borrás cuando quieras con «Borrar mis datos».</li>
+      <li>El correo electrónico es optativo. Si lo cargás, tampoco sale del dispositivo.</li>
+      <li>De cada juego se guarda un resultado anónimo (puntaje, si lo completaste y si alcanzaste el dominio) que ves en «Mis resultados». Podés borrarlo desde ahí.</li>
+      <li>Si compartís el dispositivo, borrá tus datos al terminar.</li>
+    </ul>
+  </div>
+  <div class="dlg-pie"><button type="button" class="btn sec" data-cerrar>Cerrar</button></div>
+</dialog>
+
+<dialog id="dlg-instalar" aria-labelledby="t-inst">
+  <div class="dlg-cuerpo">
+    <h2 id="t-inst">Usar sin conexión</h2>
+    <p>La primera vez que abrís la app con conexión, los cinco juegos quedan guardados en el dispositivo. Desde entonces funcionan aunque no haya señal.</p>
+    <ul>
+      <li><strong>Android (Chrome):</strong> tocá «Instalar en el teléfono» cuando aparezca abajo, o el menú ⋮ → «Instalar aplicación».</li>
+      <li><strong>iPhone / iPad (Safari):</strong> tocá Compartir <span aria-hidden="true">⎋</span> → «Agregar a pantalla de inicio».</li>
+      <li><strong>Computadora (Chrome o Edge):</strong> el ícono de instalar en la barra de direcciones.</li>
+    </ul>
+    <p id="estado-instalacion" class="ayuda"></p>
+  </div>
+  <div class="dlg-pie"><button type="button" class="btn sec" data-cerrar>Cerrar</button></div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var VERSION = "0.90";
+  var SERIE = [{"n": 1, "nombre": "Detectives de la colmena", "sub": "Reina, obrera o zángano"}, {"n": 2, "nombre": "Misión Apiario", "sub": "Elegí el mejor lugar"}, {"n": 3, "nombre": "El Viaje del Néctar", "sub": "De la flor a la miel madura"}, {"n": 4, "nombre": "Guardianes del Microclima", "sub": "El equilibrio de la colmena"}, {"n": 5, "nombre": "Miel en equilibrio", "sub": "Del apiario al cliente"}];
+  var d = document;
+  function $(id){ return d.getElementById(id); }
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function leer(k){ try{ return JSON.parse(localStorage.getItem(k) || "null"); }catch(e){ return null; } }
+  function escribir(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function borrar(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function anunciar(t){ $("anuncio").textContent = ""; setTimeout(function(){ $("anuncio").textContent = t; }, 30); }
+
+  var jugador = leer("mc:jugador");
+  var editando = false;
+
+  /* ---------- lista de juegos ---------- */
+  function pintarJuegos(){
+    var res = leer("mc:resultados") || {};
+    var h = "";
+    SERIE.forEach(function(j){
+      var r = res[String(j.n)];
+      var marca = r ? (r.masteryAchieved ? '<span class="listo">Dominio ✓</span>' : (r.completed ? '<span class="listo parcial">Completo</span>' : "")) : "";
+      h += '<li><a class="juego" href="juegos/' + j.n + '/" data-n="' + j.n + '">' + marca +
+           '<img src="img/juego-' + j.n + '.jpg" alt="">' +
+           '<span class="n">Juego ' + j.n + ' de 5</span><span class="nombre">' + esc(j.nombre) + '</span><p class="sub">' + esc(j.sub) + '</p></a></li>';
+    });
+    $("lista-juegos").innerHTML = h;
+  }
+
+  /* ---------- resultados ---------- */
+  function pintarResultados(){
+    var res = leer("mc:resultados") || {};
+    var claves = Object.keys(res);
+    $("sin-resultados").hidden = claves.length > 0;
+    $("tabla-resultados").hidden = claves.length === 0;
+    if (!claves.length) return;
+    var h = "";
+    SERIE.forEach(function(j){
+      var r = res[String(j.n)];
+      if (!r) { h += "<tr><td>" + j.n + ". " + esc(j.nombre) + '</td><td class="num">—</td><td class="num">—</td><td class="no">—</td><td class="no">—</td><td class="num">0</td></tr>'; return; }
+      h += "<tr><td>" + j.n + ". " + esc(j.nombre) + "</td>" +
+           '<td class="num">' + (r.puntaje == null ? "—" : r.puntaje) + "</td>" +
+           '<td class="num">' + (r.mejor == null ? "—" : r.mejor) + "</td>" +
+           "<td>" + (r.completed ? '<span class="si">sí</span>' : '<span class="no">no</span>') + "</td>" +
+           "<td>" + (r.masteryAchieved ? '<span class="si">sí</span>' : '<span class="no">no</span>') + "</td>" +
+           '<td class="num">' + (r.veces || 1) + "</td></tr>";
+    });
+    $("cuerpo-resultados").innerHTML = h;
+  }
+  function csv(){
+    var res = leer("mc:resultados") || {};
+    var filas = [["juego","nombre","ultimo_puntaje","mejor_puntaje","completo","dominio","veces","fecha","version"]];
+    SERIE.forEach(function(j){
+      var r = res[String(j.n)]; if (!r) return;
+      filas.push([j.n, j.nombre, r.puntaje == null ? "" : r.puntaje, r.mejor == null ? "" : r.mejor, r.completed ? "si" : "no", r.masteryAchieved ? "si" : "no", r.veces || 1, r.fecha || "", r.version || ""]);
+    });
+    var txt = "﻿" + filas.map(function(f){ return f.map(function(c){ c = String(c); if (/^[=+\-@]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(";"); }).join("\r\n");
+    var a = d.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv" }));
+    a.download = "mision-colmena-resultados.csv"; d.body.appendChild(a); a.click(); d.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  /* ---------- formulario ---------- */
+  function validar(dat){
+    var err = [];
+    if (dat.nombre.length < 2) err.push("Escribí al menos 2 caracteres en el nombre o alias.");
+    if (dat.nombre.length > 60) err.push("El nombre o alias tiene un máximo de 60 caracteres.");
+    if (dat.edad !== null && !(Number.isInteger(dat.edad) && dat.edad >= 5 && dat.edad <= 120)) err.push("Si la completás, la edad va en años, entre 5 y 120.");
+    if (dat.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(dat.correo)) err.push("Revisá el correo: falta el arroba o el dominio. También podés dejarlo vacío.");
+    if (!dat.pedagogico) err.push("Marcá la casilla para confirmar que vas a completar cada juego hasta la devolución final.");
+    return err;
+  }
+  function leerFormulario(){
+    var edadTxt = $("f-edad").value.trim();
+    return {
+      nombre: $("f-nombre").value.trim(),
+      edad: edadTxt ? Number(edadTxt) : null,
+      sexo: $("f-sexo").value, nacionalidad: $("f-nacionalidad").value,
+      correo: $("f-correo").value.trim(),
+      pedagogico: $("f-pedagogico").checked
+    };
+  }
+  function cargarFormulario(j){
+    $("f-nombre").value = j ? j.nombre || "" : "";
+    $("f-edad").value = j && j.edad != null ? j.edad : "";
+    $("f-sexo").value = j ? j.sexo || "" : "";
+    $("f-nacionalidad").value = j ? j.nacionalidad || "" : "";
+    $("f-correo").value = j ? j.correo || "" : "";
+    $("f-pedagogico").checked = !!j;
+    revisarEdad();
+  }
+  function revisarEdad(){
+    var e = Number($("f-edad").value);
+    $("aviso-menor").hidden = !(isFinite(e) && e > 0 && e < 18);
+  }
+  $("f-edad").addEventListener("input", revisarEdad);
+
+  function pintarJugador(){
+    var hay = !!(jugador && jugador.nombre);
+    $("saludo").hidden = !hay || editando;
+    $("form-jugador").hidden = hay && !editando;
+    $("btn-cancelar").hidden = !(hay && editando);
+    $("btn-guardar").textContent = hay ? "Guardar cambios" : "Guardar y elegir juego";
+    if (hay) $("saludo-nombre").textContent = jugador.nombre;
+    $("juegos").classList.toggle("bloqueado", !hay);
+    $("aviso-datos").hidden = true;
+    $("confirmar-borrar").hidden = true;
+  }
+
+  $("form-jugador").addEventListener("submit", function(e){
+    e.preventDefault();
+    var dat = leerFormulario();
+    var err = validar(dat);
+    if (err.length) {
+      $("errores").innerHTML = '<div class="aviso mal"><p><strong>Faltan datos para empezar.</strong></p><ul style="margin:4px 0 0;padding-left:20px">' + err.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+      var primero = d.querySelector("#form-jugador .aviso.mal"); if (primero) primero.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    $("errores").innerHTML = "";
+    jugador = { nombre: dat.nombre, edad: dat.edad, sexo: dat.sexo, nacionalidad: dat.nacionalidad, correo: dat.correo, menor: dat.edad !== null && dat.edad < 18, creado: new Date().toISOString() };
+    escribir("mc:jugador", jugador);
+    editando = false;
+    pintarJugador();
+    anunciar("Datos guardados. Elegí cómo querés jugar.");
+    $("juegos").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("btn-editar").addEventListener("click", function(){ editando = true; cargarFormulario(jugador); pintarJugador(); $("f-nombre").focus(); });
+  $("btn-cancelar").addEventListener("click", function(){ editando = false; pintarJugador(); });
+  $("btn-borrar").addEventListener("click", function(){ $("confirmar-borrar").hidden = false; });
+  $("btn-borrar-no").addEventListener("click", function(){ $("confirmar-borrar").hidden = true; });
+  $("btn-borrar-si").addEventListener("click", function(){
+    ["mc:jugador", "mc:resultados", "mc:serie", "mc:modo"].forEach(borrar);
+    jugador = null; editando = false;
+    cargarFormulario(null); pintarJugador(); pintarJuegos(); pintarResultados();
+    $("errores").innerHTML = '<div class="aviso bien"><p>Datos y resultados borrados de este dispositivo.</p></div>';
+    anunciar("Datos y resultados borrados.");
+  });
+
+  /* ---------- elegir cómo jugar ---------- */
+  function sinDatos(){
+    $("aviso-datos").hidden = false;
+    $("jugador").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("f-nombre").focus();
+    anunciar("Primero cargá tus datos.");
+  }
+  $("btn-serie").addEventListener("click", function(){
+    if (!(jugador && jugador.nombre)) { sinDatos(); return; }
+    escribir("mc:modo", "serie");
+    var hechos = leer("mc:serie") || {};
+    var n = 1;
+    while (n < 5 && hechos[String(n)]) n++;
+    if (n === 5 && hechos["5"]) { escribir("mc:serie", {}); n = 1; }   /* ya completó la serie: vuelve a empezar */
+    location.href = "juegos/" + n + "/";
+  });
+  $("lista-juegos").addEventListener("click", function(e){
+    var a = e.target.closest("a.juego"); if (!a) return;
+    if (!(jugador && jugador.nombre)) { e.preventDefault(); sinDatos(); return; }
+    escribir("mc:modo", "uno");
+  });
+
+  $("btn-csv").addEventListener("click", csv);
+  $("btn-borrar-resultados").addEventListener("click", function(){
+    borrar("mc:resultados"); borrar("mc:serie");
+    pintarResultados(); pintarJuegos();
+    anunciar("Resultados borrados.");
+  });
+
+  /* ---------- diálogos ---------- */
+  function abrir(dlg){ if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", ""); }
+  $("btn-privacidad").addEventListener("click", function(){ abrir($("dlg-privacidad")); });
+  $("btn-instalar-ayuda").addEventListener("click", function(){ abrir($("dlg-instalar")); });
+  d.querySelectorAll("[data-cerrar]").forEach(function(b){ b.addEventListener("click", function(){ b.closest("dialog").close(); }); });
+
+  /* ---------- sin conexión e instalación ---------- */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").then(function(){
+        $("estado-instalacion").textContent = "Los juegos ya quedaron guardados en este dispositivo.";
+      }).catch(function(err){
+        console.warn("Misión Colmena: sin modo sin conexión", err);
+        $("estado-instalacion").textContent = "Este navegador no permite guardar la app para usarla sin conexión.";
+      });
+    });
+  }
+  var barra = d.createElement("div");
+  barra.id = "mc-conexion"; barra.setAttribute("role", "status"); barra.hidden = true;
+  barra.innerHTML = '<span id="mc-conexion-txt"></span><button type="button" class="btn" id="mc-instalar" hidden>Instalar en el teléfono</button><button type="button" class="cerrar" aria-label="Cerrar aviso">×</button>';
+  d.body.appendChild(barra);
+  var promptInstalar = null, cerrada = false;
+  barra.querySelector(".cerrar").addEventListener("click", function(){ cerrada = true; barra.hidden = true; });
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); promptInstalar = e; cerrada = false; conexion(); });
+  $("mc-instalar").addEventListener("click", function(){
+    if (!promptInstalar) return;
+    promptInstalar.prompt();
+    promptInstalar.userChoice.then(function(){ promptInstalar = null; conexion(); });
+  });
+  window.addEventListener("appinstalled", function(){ promptInstalar = null; conexion(); });
+  function conexion(){
+    var txt = $("mc-conexion-txt"), btn = $("mc-instalar");
+    if (!navigator.onLine) { txt.textContent = "Sin conexión. Los juegos siguen funcionando y tus resultados quedan guardados en este dispositivo."; btn.hidden = true; barra.hidden = cerrada; }
+    else if (promptInstalar) { txt.textContent = "Podés instalar Misión Colmena para jugar sin conexión."; btn.hidden = false; barra.hidden = cerrada; }
+    else barra.hidden = true;
+  }
+  window.addEventListener("online", function(){ cerrada = false; conexion(); });
+  window.addEventListener("offline", function(){ cerrada = false; conexion(); });
+
+  /* ---------- arranque ---------- */
+  $("pie-version").textContent = "Versión " + VERSION;
+  if (jugador && jugador.nombre) cargarFormulario(jugador);
+  pintarJugador(); pintarJuegos(); pintarResultados(); conexion();
+  if (location.hash === "#resultados" || location.hash === "#juegos") { var s = $(location.hash.slice(1)); if (s) setTimeout(function(){ s.scrollIntoView(); }, 50); }
+})();
+</script>
+</body>
+</html>
