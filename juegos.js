@@ -67,7 +67,7 @@ const JUEGOS = [
     tema: "Apicultura",
     descripcion: "Seis juegos con la abejita Mielina para llegar a primer grado: letras, sonidos, números y trazos.",
     enlace: "https://www.fundaciondd.org.ar/apps/colmenadejuegos",
-    imagen: "imagenes/colmena-de-juegos.svg",
+    imagen: "imagenes/colmena-de-juegos.png",
   },
   {
     nombre: "Circuito de Ingenio 2026",
