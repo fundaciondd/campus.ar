@@ -2,7 +2,7 @@
    Guarda la portada y los cinco juegos en el dispositivo la primera vez que se abre la app con conexión.
    En cada entrega nueva, build.py actualiza VERSION: así los teléfonos reemplazan la copia vieja. */
 
-const VERSION = "0.92";
+const VERSION = "0.93";
 const PREFIJO = "mc-viaje-del-nectar-";   /* propio de cada juego: en GitHub Pages comparten dominio */
 const CACHE = PREFIJO + VERSION;
 

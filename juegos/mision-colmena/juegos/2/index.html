@@ -2285,7 +2285,12 @@ function pintarInforme(){
   pintarQR();
   guardarProgreso();
   avisarPadre({ tipo:"resultado", completed:true, masteryAchieved:p.masteryAchieved, total:p.total });
-  if (window.MC_PUENTE) MC_PUENTE.resultado({ puntaje: p.total, completed: true, masteryAchieved: p.masteryAchieved });
+  /* el resultado se informa una sola vez: volver a pintar el informe (al guardar la reflexión o recargar) no lo repite */
+  if (window.MC_PUENTE && !estado.resultadoInformado){
+    estado.resultadoInformado = true;
+    guardarProgreso();
+    MC_PUENTE.resultado({ puntaje: p.total, completed: true, masteryAchieved: p.masteryAchieved });
+  }
 }
 function filaP(n, v, m){ return "<tr><td>" + n + '</td><td class="num">' + v + '</td><td class="num">' + m + "</td></tr>"; }
 
@@ -2484,6 +2489,7 @@ function arrancar(){
 
   $("#btn-revisar").addEventListener("click", () => {
     estado.revisado = true;
+    estado.resultadoInformado = false;
     estado.simulacion = null;
     anunciar("Podés cambiar el lugar, la orientación y las mejoras. Después se vuelve a simular el año con la misma semilla.");
     ir("decision");

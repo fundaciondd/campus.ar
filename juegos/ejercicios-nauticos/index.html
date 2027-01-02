@@ -780,7 +780,7 @@ function crearSim(e,o){
   S.paso=(dt,m)=>{
     if(S.listo||S.volcado)return;S.t+=dt;
     // rachas
-    if(o.nudos>=15){if(S.t>prox){S.meta=S.meta?0:(o.nudos===20?6:4);if(S.meta)di('Racha: filá un poco.',2.6);prox=S.t+(S.meta?3.6:5+Math.random()*3)}S.racha+=((S.meta||0)-S.racha)*Math.min(1,dt*1.8)}
+    if(o.nudos>=15){if(S.t>prox){S.meta=S.meta?0:(o.nudos===20?6:4);if(S.meta)di(o.auto?'Racha: la vela se fila sola.':'Racha: filá un poco.',2.6);prox=S.t+(S.meta?3.6:5+Math.random()*3)}S.racha+=((S.meta||0)-S.racha)*Math.min(1,dt*1.8)}
     // giro. En la tabla los mandos son relativos al viento y quedan fijos mientras se aprieta.
     let g=0;
     if(e.barco==='tabla'){
@@ -802,10 +802,11 @@ function crearSim(e,o){
     }
     // vela
     const ideal=velaIdeal(S.twa);
-    if(o.auto)S.vela+=(ideal-S.vela)*Math.min(1,dt*3.5);else S.vela=lim(S.vela+((m.filar?1:0)-(m.cazar?1:0))*52*dt,4,88);
+    const alivio=o.auto&&o.nudos>=20?lim(S.escora-38,0,18):0;   // con la vela automática, la tripulación fila sola en las rachas
+    if(o.auto)S.vela+=(ideal+alivio-S.vela)*Math.min(1,dt*3.5);else S.vela=lim(S.vela+((m.filar?1:0)-(m.cazar?1:0))*52*dt,4,88);
     const dif=S.vela-ideal;S.dif=dif;S.flamea=a<34||dif>26;
     const rinde=a<30?0:dif>0?lim(1-(dif-7)/26,0,1):lim(1-(-dif-9)/60,.42,1);
-    S.estado=a<38?'proa al viento':dif>12?'cazá un poco':dif<-13?'filá un poco':'bien regulada';
+    S.estado=a<38?'proa al viento':dif>12&&!alivio?'cazá un poco':dif<-13?'filá un poco':'bien regulada';
     // escora y vuelco
     const F=(S.fuerza()/20)**2*(dif>0?rinde:1+Math.min(.3,-dif/90)),lat=tabla([[0,.1],[40,.9],[50,1],[90,.75],[135,.4],[180,.15]],a);
     const mEsc=44*F*lat;S.escora+=(mEsc-S.escora)*Math.min(1,dt*1.9);

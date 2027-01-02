@@ -2626,11 +2626,11 @@ function renderResultados(){
     el("div",{},[ el("div",{class:"puntaje-grande",text:pts+" / 100"}),
                   el("span",{class:"ayuda",text:"Duración aproximada: "+mins+" minutos."}) ]),
     el("div",{style:"margin-left:auto;display:flex;flex-direction:column;gap:.4rem;align-items:flex-end"},[
-      el("span",{class:"insignia " + (estado.completed?"si":"no"), text:(estado.completed?"completed: sí":"completed: no")}),
-      el("span",{class:"insignia " + (estado.masteryAchieved?"si":"no"), text:(estado.masteryAchieved?"masteryAchieved: sí":"masteryAchieved: no")})
+      el("span",{class:"insignia " + (estado.completed?"si":"no"), text:(estado.completed?"Actividad completa: sí":"Actividad completa: no")}),
+      el("span",{class:"insignia " + (estado.masteryAchieved?"si":"no"), text:(estado.masteryAchieved?"Objetivo alcanzado: sí":"Objetivo alcanzado: no")})
     ])
   ]));
-  cab.appendChild(el("p",{class:"ayuda",text:"completed: completó las cinco fases y abrió esta devolución final. masteryAchieved: completed verdadero, al menos "+CONFIG.masteryThreshold+" puntos, conceptos críticos corregidos y los tres cuadros con humedad igual o inferior a "+num(UMBRALES.argentinaHumedadMax)+" %."}));
+  cab.appendChild(el("p",{class:"ayuda",text:"La actividad está completa cuando terminás las cinco fases y llegás a esta devolución. Para alcanzar el objetivo, además hay que sumar al menos "+CONFIG.masteryThreshold+" puntos, corregir los conceptos críticos y lograr que los tres cuadros tengan "+num(UMBRALES.argentinaHumedadMax)+" % de humedad o menos."}));
   cont.appendChild(cab);
 
   /* bloques */
@@ -2647,7 +2647,7 @@ function renderResultados(){
   /* rúbrica */
   const tr = el("div",{class:"tarjeta"});
   tr.appendChild(el("h3",{text:"Rúbrica por reto"}));
-  tr.appendChild(el("p",{class:"ayuda",text:"Diferencia desempeño inicial, correcciones realizadas y dominio final. La rúbrica se edita en el objeto RUBRICA del código."}));
+  tr.appendChild(el("p",{class:"ayuda",text:"Muestra cómo empezaste cada reto, cuánto corregiste y cómo lo terminaste."}));
   const tw2 = el("div",{class:"tabla-envoltorio"});
   let h2 = '<table><thead><tr><th scope="col">Reto</th><th scope="col">Desempeño inicial</th><th scope="col">Correcciones</th><th scope="col">Dominio final</th><th scope="col">Puntos</th></tr></thead><tbody>';
   RUBRICA.retos.forEach(function(d){

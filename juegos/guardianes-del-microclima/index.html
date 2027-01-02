@@ -692,6 +692,7 @@ footer.pie{margin:24px 0 0;padding:12px 0 0}
       <input type="checkbox" id="fIncluirPersonales">
       <label for="fIncluirPersonales">Incluir mis datos personales en el archivo que descargue. Sin esta marca, el archivo sale anónimo.</label>
     </div>
+    <p class="pista" id="estadoResultado" aria-live="polite"></p>
     <p class="pista" id="estadoDescarga" aria-live="polite"></p>
     <div class="qr-caja" id="cajaQR"></div>
   </div>
@@ -2444,12 +2445,27 @@ function terminar(){
 function urlPublicaValida(){
   return typeof CONFIG.publicGameUrl === "string" && /^https:\/\/[^\s]+$/i.test(CONFIG.publicGameUrl);
 }
+/* El resultado sale solo al terminar, si la persona autorizó el envío. El botón muestra si ya salió o permite reintentar. */
+function pintarEnvio(){
+  const b = $("#btnEnviar"), t = $("#estadoResultado");
+  let s = null;
+  try{ s = JSON.parse(sessionStorage.getItem("mc:sesion") || "null"); }catch(e){ /* sin almacenamiento */ }
+  const hayEnvio = !!(window.ENVIOS_URL && window.MC_ENVIO);
+  const autorizo = hayEnvio && !!(s && s.envio);
+  const pendiente = autorizo && MC_ENVIO.pendientes() > 0;
+  b.style.display = autorizo ? "" : "none";
+  b.disabled = !pendiente;
+  b.textContent = pendiente ? "Enviar resultado" : "Resultado enviado";
+  t.textContent = !hayEnvio ? "" : !autorizo ? "No autorizaste el envío, así que tu resultado quedó solo en este dispositivo."
+    : pendiente ? "Tu resultado todavía no salió. Se envía solo cuando hay conexión, o podés tocar «Enviar resultado»."
+    : "Tu resultado ya se envió.";
+}
+document.addEventListener("mc:envio", pintarEnvio);
 function pintarCompartir(){
   const caja = $("#cajaQR");
   const ok = urlPublicaValida();
   ["btnCompartir","btnCopiar"].forEach(id => { $("#"+id).disabled = !ok; });
-  const envioOk = !!CONFIG.resultsEndpoint && /^https:\/\//i.test(CONFIG.resultsEndpoint);
-  $("#btnEnviar").disabled = !envioOk;
+  pintarEnvio();
   if(!ok){
     caja.innerHTML = '<p class="pista">Para generar el código QR hace falta cargar una dirección pública HTTPS en <code>CONFIG.publicGameUrl</code>. Mientras esté vacía, compartir, copiar enlace y QR quedan deshabilitados a propósito.</p>';
     return;
@@ -2623,22 +2639,7 @@ function iniciar(){
       catch(e){ $("#estadoDescarga").textContent = "Copiá esta dirección: " + CONFIG.publicGameUrl; }
     }
   });
-  $("#btnEnviar").addEventListener("click", async () => {
-    if(!CONFIG.resultsEndpoint || !/^https:\/\//i.test(CONFIG.resultsEndpoint)) return;
-    const inc = estado.consentimiento && CONFIG.sendPersonalData;
-    const cuerpo = datosResultado(inc);
-    $("#estadoDescarga").textContent = "Enviando…";
-    try{
-      const resp = await fetch(CONFIG.resultsEndpoint, {
-        method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(cuerpo)
-      });
-      $("#estadoDescarga").textContent = resp.ok
-        ? ("Resultado enviado" + (inc ? " con tus datos personales." : " en forma anónima."))
-        : "El servidor respondió con error " + resp.status + ". Guardá el JSON y entregalo a mano.";
-    }catch(e){
-      $("#estadoDescarga").textContent = "No se pudo enviar. Guardá el JSON y entregalo a mano.";
-    }
-  });
+  $("#btnEnviar").addEventListener("click", () => { if(window.MC_ENVIO) MC_ENVIO.sincronizar(); });
 
   // atajos de teclado dentro de la ronda
   document.addEventListener("keydown", e => {

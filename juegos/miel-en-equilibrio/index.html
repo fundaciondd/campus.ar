@@ -1946,8 +1946,11 @@ function qrHtml(texto, titulo, pie, variante){
 /* =====================================================================
    7. PANTALLA DE REGISTRO
    ===================================================================== */
-function vistaRegistro(){
+function avisoMenorHtml(){
   const menor = PERSONA.edad !== "" && Number(PERSONA.edad) < CONFIG.minorAgeThreshold;
+  return menor ? '<div class="aviso"><p>Sos menor de ' + CONFIG.minorAgeThreshold + ' años: podés usar un alias o tus iniciales.</p></div>' : '';
+}
+function vistaRegistro(){
   return pasosHtml(0) +
   '<section class="tarjeta">' +
     '<div class="mc-cabecera"><img class="mc-logo" src="' + MC_LOGO_SRC + '" alt=""><div>' + "<h1 id=\"tRegistro\" class=\"mc-portada\">\n      <span class=\"mc-serie\">Misión Colmena: aprender haciendo · Juego 5 de 5</span>\n      Miel en equilibrio\n    </h1>\n    <p class=\"mc-portada-sub\">Del apiario al cliente</p>" + '</div></div>' +
@@ -1980,7 +1983,7 @@ function vistaRegistro(){
         '<p class="pista">Solo se envía si autorizás el envío, más abajo.</p></div>' +
     '</div>' +
 
-    (menor ? '<div class="aviso"><p>Sos menor de ' + CONFIG.minorAgeThreshold + ' años: podés usar un alias o tus iniciales.</p></div>' : '') +
+    '<div id="avisoMenor">' + avisoMenorHtml() + '</div>' +
 
     '<fieldset><legend>Objetivo pedagógico</legend>' +
       '<label class="check"><input type="checkbox" data-campo="aceptoPedagogica" ' + (PERSONA.aceptoPedagogica ? "checked" : "") + '>' +
@@ -3057,7 +3060,7 @@ document.addEventListener("input", ev => {
   if(el.hasAttribute("data-campo")){
     const c = el.getAttribute("data-campo");
     const v = el.type === "checkbox" ? el.checked : el.value;
-    if(c in PERSONA){ PERSONA[c] = v; if(c === "edad") render(true); return; }
+    if(c in PERSONA){ PERSONA[c] = v; if(c === "edad"){ const a = document.getElementById("avisoMenor"); if(a) a.innerHTML = avisoMenorHtml(); } return; }
     if(c === "prodUnidades"){ UI.prodUnidades = enteroSeguro(v, 0, 100000); return; }
     if(c === "granelKg"){ UI.granelKg = enteroSeguro(v, 0, Math.floor(ST.granelG/1000)); const b = document.querySelector('[data-accion="vender-granel"]'); if(b) b.textContent = "Vender " + UI.granelKg + " kg"; return; }
     if(c === "prestamoCred"){ UI.prestamoCred = enteroSeguro(v, 0, Math.floor(PARAM.prestamoMaxCc/100)); return; }
