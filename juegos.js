@@ -78,6 +78,13 @@ const JUEGOS = [
     boton: "Abrir",
   },
   {
+    nombre: "Multiplicados",
+    tema: "Lógica",
+    descripcion: "Corré con una multitud, resolvé la fórmula de cada puerta y elegí la que más la haga crecer.",
+    enlace: "juegos/multiplicados/",
+    imagen: "imagenes/multiplicados.jpg",
+  },
+  {
     nombre: "Entender la dislexia",
     tema: "Inclusión",
     descripcion: "Ponete por un rato en el lugar de quien lee con esfuerzo. Es para conocer y empatizar, no un diagnóstico.",
